@@ -59,9 +59,17 @@
   }
 
   function formatInlineProse(str) {
-    return escapeHtml(str)
+    // Support $$formula$$ blocks, ![caption](src) diagrams, `inline code`, and **bold**
+    let html = escapeHtml(str);
+    html = html.replace(/\$\$([^$\n]+)\$\$/g, (_, f) => `<div class="formula-block">${f.trim()}</div>`);
+    html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => {
+      const cap = alt || '点击放大查看';
+      return `<figure class="q-figure" data-zoom-src="${src}" data-zoom-cap="${cap}"><img class="q-img" src="${src}" alt="${cap}" loading="lazy"><figcaption>${cap}（点击放大）</figcaption></figure>`;
+    });
+    html = html
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    return html;
   }
 
   function formatRichText(str) {
@@ -127,7 +135,12 @@
       const arr = Array.isArray(q.answer) ? q.answer : [q.answer];
       return arr.map((item, i) => (arr.length > 1 ? `(${i + 1}) ${item}` : item)).join('   ');
     }
-    return String(q.answer || '');
+    const shortStr = String(q.answer || '');
+    if (shortStr.includes('![')) {
+      const plain = shortStr.replace(/!\[([^\]]*)\]\([^)]+\)/g, '[图:$1]').replace(/\$\$/g, '').replace(/\*\*/g, '');
+      return plain.length > 120 ? plain.slice(0, 120) + '…' : plain;
+    }
+    return shortStr;
   }
 
   function shuffleArray(arr) {
@@ -989,19 +1002,28 @@
 
   function highlightKeywords(answerText, keywords, userText) {
     const cleanUser = (userText || '').toLowerCase();
-    let html = escapeHtml(answerText);
+    let html = formatRichText(answerText);
     if (!keywords || !keywords.length) return { html, chipsHtml: '' };
 
     const hitSet = new Set();
+    const escapedList = [];
     keywords.forEach((kw) => {
       if (cleanUser && cleanUser.includes(kw.toLowerCase())) {
         hitSet.add(kw);
       }
       const escapedKw = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      if (escapedKw) {
-        html = html.replace(new RegExp(escapedKw, 'gi'), (m) => `<span class="kw-highlight">${m}</span>`);
-      }
+      if (escapedKw) escapedList.push(escapedKw);
     });
+
+    if (escapedList.length) {
+      // Single-pass longest-first regex avoids nested spans when one keyword is a substring of another
+      escapedList.sort((a, b) => b.length - a.length);
+      const kwRe = new RegExp(escapedList.join('|'), 'gi');
+      html = html.split(/(<[^>]+>)/g).map((part) => {
+        if (part.startsWith('<')) return part;
+        return part.replace(kwRe, (m) => `<span class="kw-highlight">${m}</span>`);
+      }).join('');
+    }
 
     const chipsHtml = keywords.map((kw) => {
       const hit = hitSet.has(kw);
@@ -1216,6 +1238,22 @@
     }
     ui.session.index = nextIdx;
     renderPracticeQuestion(direction);
+  }
+
+  function openImageLightbox(src, caption) {
+    const box = $('#img-lightbox');
+    const img = $('#lightbox-img');
+    const cap = $('#lightbox-caption');
+    if (!box || !img) return;
+    img.src = src;
+    img.alt = caption || '';
+    if (cap) cap.textContent = caption || '查看大图（可双指缩放）';
+    box.classList.remove('hidden');
+  }
+
+  function closeImageLightbox() {
+    const box = $('#img-lightbox');
+    if (box) box.classList.add('hidden');
   }
 
   /* ============================================================
@@ -2469,8 +2507,29 @@
       if (e.target === $('#modal-backdrop')) closeModal();
     });
 
+    // Global click delegation for zoomable diagram images + lightbox close
+    document.addEventListener('click', (e) => {
+      const fig = e.target.closest('[data-zoom-src]');
+      if (fig) {
+        openImageLightbox(fig.dataset.zoomSrc, fig.dataset.zoomCap);
+      }
+    });
+    const lbClose = $('#btn-lightbox-close');
+    if (lbClose) lbClose.addEventListener('click', closeImageLightbox);
+    const lbStage = $('#lightbox-stage');
+    if (lbStage) {
+      lbStage.addEventListener('click', (e) => {
+        if (e.target === lbStage) closeImageLightbox();
+      });
+    }
+
     // Keyboard shortcuts (desktop convenience)
     document.addEventListener('keydown', (e) => {
+      const lb = $('#img-lightbox');
+      if (lb && !lb.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeImageLightbox();
+        return;
+      }
       if (!$('#modal-backdrop').classList.contains('hidden')) {
         if (e.key === 'Escape') closeModal();
         return;
@@ -2520,6 +2579,11 @@
     if (appPlugin && typeof appPlugin.addListener === 'function') {
       let lastBackAt = 0;
       appPlugin.addListener('backButton', () => {
+        const lb = $('#img-lightbox');
+        if (lb && !lb.classList.contains('hidden')) {
+          closeImageLightbox();
+          return;
+        }
         if (!$('#modal-backdrop').classList.contains('hidden')) {
           closeModal();
           return;
