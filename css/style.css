@@ -50,8 +50,12 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  --q-font-size: 16px;
+  --q-font-size: 16.5px;
   --opt-font-size: 15px;
+  --exp-font-size: 14px;
+  --meta-font-size: 12px;
+  --code-font-size: 13px;
+  --formula-font-size: 14.5px;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
 }
 
@@ -97,16 +101,28 @@
 [data-font="sm"] {
   --q-font-size: 14.5px;
   --opt-font-size: 14px;
+  --exp-font-size: 13px;
+  --meta-font-size: 11.5px;
+  --code-font-size: 12.5px;
+  --formula-font-size: 13.5px;
 }
 
 [data-font="md"] {
   --q-font-size: 16.5px;
   --opt-font-size: 15px;
+  --exp-font-size: 14px;
+  --meta-font-size: 12px;
+  --code-font-size: 13px;
+  --formula-font-size: 14.5px;
 }
 
 [data-font="lg"] {
   --q-font-size: 19px;
   --opt-font-size: 17px;
+  --exp-font-size: 15.5px;
+  --meta-font-size: 13px;
+  --code-font-size: 14.5px;
+  --formula-font-size: 16px;
 }
 
 /* Reset & Base */
@@ -1196,8 +1212,8 @@ button {
   max-width: 100%;
   white-space: pre;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: var(--code-font-size);
+  line-height: 1.58;
   tab-size: 4;
   text-align: left;
 }
@@ -1239,9 +1255,9 @@ button {
   border: 1px solid var(--primary-border);
   color: var(--text);
   font-family: "Cambria Math", "STIX Two Math", Georgia, ui-serif, serif;
-  font-size: 14.5px;
+  font-size: var(--formula-font-size);
   font-weight: 650;
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   white-space: pre-wrap;
@@ -1657,8 +1673,8 @@ button {
 }
 
 .explanation-text {
-  font-size: 14px;
-  line-height: 1.68;
+  font-size: var(--exp-font-size);
+  line-height: 1.75;
   color: var(--text);
   white-space: pre-wrap;
 }
@@ -2348,6 +2364,33 @@ button {
    TABLET LANDSCAPE & LARGE SCREEN FULL-WIDTH LAYOUT (>= 960px)
    ============================================================ */
 @media (min-width: 960px) {
+  [data-font="sm"] {
+    --q-font-size: 18px;
+    --opt-font-size: 16px;
+    --exp-font-size: 15px;
+    --meta-font-size: 13px;
+    --code-font-size: 14px;
+    --formula-font-size: 16px;
+  }
+
+  [data-font="md"] {
+    --q-font-size: 21px;
+    --opt-font-size: 18.5px;
+    --exp-font-size: 17px;
+    --meta-font-size: 13.5px;
+    --code-font-size: 15px;
+    --formula-font-size: 18px;
+  }
+
+  [data-font="lg"] {
+    --q-font-size: 25px;
+    --opt-font-size: 22px;
+    --exp-font-size: 19.5px;
+    --meta-font-size: 14.5px;
+    --code-font-size: 16.5px;
+    --formula-font-size: 20.5px;
+  }
+
   .app-nav {
     width: 224px;
     padding: 18px 14px;
@@ -2411,7 +2454,122 @@ button {
   .practice-body {
     flex: 1;
     min-width: 0;
-    padding: 22px 28px 36px;
+    padding: 20px 26px 22px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .practice-card-wrap {
+    max-width: 100%;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .question-card {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 36px 32px;
+  }
+
+  .question-card .q-meta-bar {
+    margin-bottom: 18px;
+  }
+
+  .question-card .type-badge,
+  .question-card .meta-pill,
+  .question-card .q-mode-tag {
+    font-size: var(--meta-font-size);
+    padding: 5px 12px;
+    border-radius: 9px;
+  }
+
+  .question-card .q-stem {
+    margin-bottom: 24px;
+    line-height: 1.72;
+  }
+
+  .question-card .options-list {
+    gap: 14px;
+  }
+
+  .question-card .option-btn {
+    min-height: 66px;
+    padding: 16px 20px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
+  .question-card .option-key {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .question-card .judge-btn {
+    min-height: 96px;
+    font-size: 19px;
+  }
+
+  .question-card .text-area {
+    min-height: 130px;
+    font-size: var(--opt-font-size);
+    padding: 14px 16px;
+  }
+
+  .question-card .text-input {
+    font-size: var(--opt-font-size);
+    padding: 13px 16px;
+  }
+
+  .question-card .feedback-panel {
+    margin-top: 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+  }
+
+  .question-card .feedback-banner {
+    padding: 14px 20px;
+    font-size: calc(var(--exp-font-size) + 1px);
+  }
+
+  .question-card .feedback-content {
+    flex: 1;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .question-card .feedback-row {
+    margin-bottom: 0;
+  }
+
+  .question-card .feedback-label {
+    font-size: var(--meta-font-size);
+    margin-bottom: 8px;
+  }
+
+  .question-card .std-answer-text {
+    line-height: 1.78;
+  }
+
+  .question-card .kw-chip {
+    font-size: calc(var(--exp-font-size) - 1.5px);
+    padding: 6px 14px;
+  }
+
+  .question-card .keyword-chips {
+    gap: 9px;
+  }
+
+  .question-card .mistake-notice {
+    margin-top: auto;
+    padding: 12px 16px;
+    font-size: calc(var(--exp-font-size) - 1px);
   }
 
   .practice-tablet-aside {
@@ -2508,6 +2666,60 @@ button {
 
   .aside-grid-wrap .answer-sheet-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Extra-Large Tablet / Full-Screen Desktop (>= 1360px): generous readable textbook scale */
+@media (min-width: 1360px) {
+  [data-font="sm"] {
+    --q-font-size: 20px;
+    --opt-font-size: 18px;
+    --exp-font-size: 16.5px;
+    --meta-font-size: 14px;
+    --code-font-size: 15px;
+    --formula-font-size: 18px;
+  }
+
+  [data-font="md"] {
+    --q-font-size: 24px;
+    --opt-font-size: 21px;
+    --exp-font-size: 19px;
+    --meta-font-size: 14.5px;
+    --code-font-size: 16.5px;
+    --formula-font-size: 20px;
+  }
+
+  [data-font="lg"] {
+    --q-font-size: 28px;
+    --opt-font-size: 25px;
+    --exp-font-size: 22px;
+    --meta-font-size: 16px;
+    --code-font-size: 18.5px;
+    --formula-font-size: 23px;
+  }
+
+  .practice-body {
+    padding: 24px 34px 26px;
+  }
+
+  .question-card {
+    padding: 36px 44px 38px;
+  }
+
+  .question-card .feedback-content {
+    padding: 28px 32px;
+    gap: 22px;
+  }
+
+  .question-card .option-btn {
+    min-height: 74px;
+    padding: 18px 22px;
+  }
+
+  .question-card .option-key {
+    width: 38px;
+    height: 38px;
+    font-size: 16.5px;
   }
 }
 
