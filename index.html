@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4263EB" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="轻舟刷题">
+  <meta name="format-detection" content="telephone=no">
+  <title>轻舟刷题 · 移动端通用刷题助手</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Desktop Sidebar Navigation / Mobile Bottom Tab Bar -->
+    <nav class="app-nav" aria-label="主导航">
+      <div class="nav-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect width="32" height="32" rx="9" fill="currentColor" opacity="0.14"/>
+            <path d="M9 11h9M9 16h12M9 21h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="22.5" cy="21.5" r="5" fill="#12B886"/>
+            <path d="M20.3 21.5l1.5 1.5 3-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>轻舟刷题</strong>
+          <span>通用移动题库</span>
+        </div>
+      </div>
+
+      <div class="nav-items">
+        <button class="nav-btn active" data-tab="home" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <path d="M9 7h6M9 11h6"/>
+            </svg>
+          </span>
+          <span class="nav-label">刷题</span>
+        </button>
+
+        <button class="nav-btn" data-tab="mistakes" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M15 9l-6 6M9 9l6 6"/>
+            </svg>
+            <span class="nav-badge badge-danger hidden" id="nav-badge-mistakes">0</span>
+          </span>
+          <span class="nav-label">错题本</span>
+        </button>
+
+        <button class="nav-btn" data-tab="favorites" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span class="nav-badge badge-warn hidden" id="nav-badge-favorites">0</span>
+          </span>
+          <span class="nav-label">收藏夹</span>
+        </button>
+
+        <button class="nav-btn" data-tab="banks" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="6" rx="2"/>
+              <rect x="3" y="14" width="18" height="6" rx="2"/>
+              <path d="M7 7h.01M7 17h.01"/>
+            </svg>
+          </span>
+          <span class="nav-label">题库</span>
+        </button>
+      </div>
+
+      <div class="nav-footer">
+        <button class="nav-util-btn" id="btn-nav-qr" type="button" title="手机扫码访问">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM20 14v.01M20 20h-3M14 20h.01M20 17h.01"/>
+          </svg>
+          <span>手机扫码</span>
+        </button>
+        <button class="nav-util-btn" id="btn-nav-settings" type="button" title="偏好设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>设置</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="app-main">
+      <!-- Sticky Top Bar -->
+      <header class="top-header">
+        <div class="top-header-left">
+          <button class="bank-switcher-pill" id="btn-switch-bank" type="button" aria-label="切换题库">
+            <span class="bank-dot"></span>
+            <span class="bank-pill-name" id="header-bank-name">加载中...</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+        <div class="top-header-right">
+          <button class="icon-btn" id="btn-top-qr" type="button" title="手机扫码访问" aria-label="手机扫码访问">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM20 14v.01M20 20h-3M14 20h.01M20 17h.01"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-top-theme" type="button" title="切换深浅主题" aria-label="切换深浅主题">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-top-settings" type="button" title="偏好设置" aria-label="偏好设置">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Views -->
+      <main class="views-container">
+        <!-- TAB 1: HOME / PRACTICE HUB -->
+        <section class="tab-view active" id="view-home" aria-label="刷题首页">
+          <div class="hero-card" id="home-hero-card"></div>
+
+          <div class="section-header">
+            <h2 class="section-title">练习范围筛选</h2>
+            <span class="section-hint" id="home-filter-count">全部题目</span>
+          </div>
+          <div class="filter-scroller" id="home-type-filters"></div>
+          <div class="filter-scroller chapter-scroller hidden" id="home-chapter-filters"></div>
+          <div class="filter-scroller section-scroller hidden" id="home-section-filters"></div>
+
+          <div class="section-header">
+            <h2 class="section-title">选择刷题模式</h2>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-card mode-primary" id="btn-mode-sequential" type="button">
+              <div class="mode-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                </svg>
+              </div>
+              <div class="mode-body">
+                <strong>顺序刷题</strong>
+                <span id="mode-seq-desc">从上次进度继续</span>
+              </div>
+              <span class="mode-arrow">→</span>
+            </button>
+
+            <button class="mode-card mode-violet" id="btn-mode-random" type="button">
+              <div class="mode-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 3 21 3 21 8"/>
+                  <line x1="4" y1="20" x2="21" y2="3"/>
+                  <polyline points="21 16 21 21 16 21"/>
+                  <line x1="15" y1="15" x2="21" y2="21"/>
+                  <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+              </div>
+              <div class="mode-body">
+                <strong>随机刷题</strong>
+                <span>打乱顺序查漏补缺</span>
+              </div>
+              <span class="mode-arrow">→</span>
+            </button>
+
+            <button class="mode-card mode-emerald" id="btn-mode-recite" type="button">
+              <div class="mode-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </div>
+              <div class="mode-body">
+                <strong>背题模式</strong>
+                <span>直接显示答案与解析</span>
+              </div>
+              <span class="mode-arrow">→</span>
+            </button>
+
+            <button class="mode-card mode-amber" id="btn-mode-unanswered" type="button">
+              <div class="mode-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15 15"/>
+                </svg>
+              </div>
+              <div class="mode-body">
+                <strong>只刷未做题</strong>
+                <span id="mode-unanswered-desc">精准攻克新题</span>
+              </div>
+              <span class="mode-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="quick-shortcuts">
+            <button class="shortcut-card shortcut-danger" id="btn-quick-mistakes" type="button">
+              <div class="shortcut-left">
+                <span class="shortcut-title">错题本专项</span>
+                <span class="shortcut-sub" id="home-mistakes-sub">暂无错题</span>
+              </div>
+              <span class="shortcut-count" id="home-mistakes-count">0</span>
+            </button>
+            <button class="shortcut-card shortcut-warn" id="btn-quick-favorites" type="button">
+              <div class="shortcut-left">
+                <span class="shortcut-title">收藏夹复习</span>
+                <span class="shortcut-sub" id="home-favorites-sub">重点难点随时看</span>
+              </div>
+              <span class="shortcut-count" id="home-favorites-count">0</span>
+            </button>
+          </div>
+
+          <div class="home-actions-bar">
+            <button class="btn btn-soft" id="btn-home-add-q" type="button">+ 手动录题</button>
+            <button class="btn btn-soft" id="btn-home-import" type="button">导入 Excel / CSV / JSON</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: MISTAKES BOOK -->
+        <section class="tab-view" id="view-mistakes" aria-label="错题本">
+          <div class="view-toolbar-card">
+            <div class="toolbar-top">
+              <div>
+                <h1 class="view-title">错题本</h1>
+                <p class="view-subtitle" id="mistakes-summary">自动收录答错题目，重刷掌握后自动移出</p>
+              </div>
+              <select class="compact-select" id="select-mistake-threshold" aria-label="自动移出规则">
+                <option value="1">答对 1 次移出</option>
+                <option value="2">连对 2 次移出</option>
+                <option value="3">连对 3 次移出</option>
+                <option value="0">仅手动移出</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-primary btn-sm" id="btn-practice-mistakes-seq" type="button">顺序刷错题</button>
+              <button class="btn btn-soft btn-sm" id="btn-practice-mistakes-rand" type="button">随机刷错题</button>
+              <button class="btn btn-soft btn-sm" id="btn-practice-mistakes-recite" type="button">背错题</button>
+              <button class="btn btn-ghost-danger btn-sm" id="btn-clear-mistakes" type="button">清空</button>
+            </div>
+            <div class="filter-row">
+              <select class="compact-select" id="filter-mistakes-scope" aria-label="题库范围">
+                <option value="current">仅当前题库</option>
+                <option value="all">全部题库</option>
+              </select>
+              <select class="compact-select" id="filter-mistakes-type" aria-label="题型筛选">
+                <option value="all">全部题型</option>
+                <option value="single">单选题</option>
+                <option value="multiple">多选题</option>
+                <option value="judge">判断题</option>
+                <option value="fill">填空题</option>
+                <option value="short">简答题</option>
+              </select>
+            </div>
+          </div>
+          <div class="question-list" id="mistakes-list"></div>
+        </section>
+
+        <!-- TAB 3: FAVORITES -->
+        <section class="tab-view" id="view-favorites" aria-label="收藏夹">
+          <div class="view-toolbar-card">
+            <div class="toolbar-top">
+              <div>
+                <h1 class="view-title">题目收藏夹</h1>
+                <p class="view-subtitle" id="favorites-summary">收藏高频考点与易错好题，考前快速过一遍</p>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-primary btn-sm" id="btn-practice-fav-seq" type="button">刷收藏题</button>
+              <button class="btn btn-soft btn-sm" id="btn-practice-fav-recite" type="button">背诵收藏</button>
+            </div>
+            <div class="filter-row">
+              <select class="compact-select" id="filter-fav-scope" aria-label="题库范围">
+                <option value="current">仅当前题库</option>
+                <option value="all">全部题库</option>
+              </select>
+              <select class="compact-select" id="filter-fav-type" aria-label="题型筛选">
+                <option value="all">全部题型</option>
+                <option value="single">单选题</option>
+                <option value="multiple">多选题</option>
+                <option value="judge">判断题</option>
+                <option value="fill">填空题</option>
+                <option value="short">简答题</option>
+              </select>
+            </div>
+          </div>
+          <div class="question-list" id="favorites-list"></div>
+        </section>
+
+        <!-- TAB 4: BANK & QUESTION MANAGER -->
+        <section class="tab-view" id="view-banks" aria-label="题库管理">
+          <div class="view-toolbar-card">
+            <div class="toolbar-top">
+              <div>
+                <h1 class="view-title">题库管理</h1>
+                <p class="view-subtitle">支持多题库切换、手动录题与 Excel / CSV / JSON 批量导入导出</p>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-primary btn-sm" id="btn-bank-add-q" type="button">+ 手动录题</button>
+              <button class="btn btn-soft btn-sm" id="btn-bank-import" type="button">导入题库</button>
+              <button class="btn btn-soft btn-sm" id="btn-bank-export" type="button">导出/备份</button>
+              <button class="btn btn-soft btn-sm" id="btn-bank-new" type="button">+ 新建题库</button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">我的题库</h2>
+          </div>
+          <div class="banks-grid" id="banks-list"></div>
+
+          <div class="section-header">
+            <h2 class="section-title" id="manage-q-heading">当前题库题目</h2>
+            <span class="section-hint" id="manage-q-count">0 题</span>
+          </div>
+          <div class="search-bar-card">
+            <input type="search" id="manage-q-search" class="text-input" placeholder="搜索题干、答案、解析或章节...">
+            <select class="compact-select" id="manage-q-type" aria-label="筛选题型">
+              <option value="all">全部题型</option>
+              <option value="single">单选题</option>
+              <option value="multiple">多选题</option>
+              <option value="judge">判断题</option>
+              <option value="fill">填空题</option>
+              <option value="short">简答题</option>
+            </select>
+          </div>
+          <div class="question-list" id="manage-q-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- FULL-SCREEN PRACTICE / RECITE VIEW -->
+    <div id="practice-view" class="practice-overlay hidden" role="dialog" aria-modal="true" aria-label="刷题界面">
+      <header class="practice-header">
+        <button class="icon-btn" id="btn-practice-back" type="button" aria-label="返回">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <div class="practice-mode-switch" role="group" aria-label="切换做题或背题模式">
+          <button class="seg-btn active" id="btn-seg-quiz" type="button">刷题</button>
+          <button class="seg-btn" id="btn-seg-recite" type="button">背题</button>
+        </div>
+
+        <div class="practice-header-actions">
+          <button class="icon-btn" id="btn-practice-font" type="button" title="调整字号" aria-label="调整字号">
+            <span class="font-btn-label">A</span>
+          </button>
+          <button class="icon-btn star-btn" id="btn-practice-fav" type="button" title="收藏本题" aria-label="收藏本题">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="practice-progress-track">
+        <div class="practice-progress-fill" id="practice-progress-fill"></div>
+      </div>
+
+      <div class="practice-body" id="practice-swipe-area">
+        <div class="practice-card-wrap" id="practice-card-wrap">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+
+      <footer class="practice-footer">
+        <button class="btn btn-soft footer-nav-btn" id="btn-prev-q" type="button">上一题</button>
+        <button class="sheet-trigger-btn" id="btn-open-sheet" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span id="practice-counter">1 / 1</span>
+        </button>
+        <button class="btn btn-primary footer-nav-btn" id="btn-next-q" type="button">下一题</button>
+      </footer>
+    </div>
+
+    <!-- MODAL / BOTTOM SHEET BACKDROP & CONTAINER -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+      <div id="modal-sheet" class="modal-sheet" role="dialog" aria-modal="true">
+        <div class="sheet-handle" aria-hidden="true"><span></span></div>
+        <div class="sheet-header">
+          <h3 id="modal-title">标题</h3>
+          <button class="icon-btn" id="btn-modal-close" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="sheet-body"></div>
+      </div>
+    </div>
+
+    <!-- TOAST STACK -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts (offline-first local vendor + app modules) -->
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script src="./vendor/qrcode.js"></script>
+  <script src="./js/sampleBanks.js"></script>
+  <script src="./js/ceweilaiCBank.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/io.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

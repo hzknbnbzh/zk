@@ -1,0 +1,19 @@
+node_modules/
+www/
+dist/
+release-output/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Android Gradle build outputs & local machine paths
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/local.properties
+android/captures/
+android/.idea/
+android/*.iml
+android/app/*.iml

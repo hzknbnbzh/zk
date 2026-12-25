@@ -1,0 +1,18 @@
+{
+  "name": "轻舟刷题 - 移动端通用刷题助手",
+  "short_name": "轻舟刷题",
+  "description": "适配手机端的通用刷题小软件，支持单选、多选、判断、填空、简答，内置错题本、收藏夹、背题模式与 Excel/CSV/JSON 导入导出。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F6FA",
+  "theme_color": "#4263EB",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

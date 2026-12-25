@@ -1,0 +1,18 @@
+{
+  "name": "qingzhou-quiz-app",
+  "version": "1.0.0",
+  "description": "轻舟刷题 - 安卓移动端通用刷题软件（含策未来 C 语言 860 题库）",
+  "private": true,
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.js",
+    "cap:sync": "npm run prepare:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
