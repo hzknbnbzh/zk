@@ -998,6 +998,69 @@
     }
 
     bindPracticeCardEvents();
+    renderPracticeTabletAside();
+  }
+
+  function renderPracticeTabletAside() {
+    const aside = $('#practice-tablet-aside');
+    const s = ui.session;
+    if (!aside || !s) return;
+    if (window.innerWidth < 960) {
+      aside.innerHTML = '';
+      return;
+    }
+
+    let correct = 0;
+    let wrong = 0;
+    s.queue.forEach((entry) => {
+      const r = s.results[entry.question.id];
+      if (r && r.submitted) {
+        if (r.isCorrect) correct++;
+        else wrong++;
+      }
+    });
+    const unanswered = s.queue.length - correct - wrong;
+
+    aside.innerHTML = `
+      <div class="aside-head">
+        <div class="aside-title-row">
+          <strong>答题卡</strong>
+          <span>${s.index + 1} / ${s.queue.length}</span>
+        </div>
+        <div class="aside-stats">
+          <div class="aside-stat-pill" style="color:var(--success-text);">✓ ${correct}</div>
+          <div class="aside-stat-pill" style="color:var(--danger-text);">✗ ${wrong}</div>
+          <div class="aside-stat-pill" style="color:var(--text-muted);">○ ${unanswered}</div>
+        </div>
+      </div>
+      <div class="aside-grid-wrap">
+        <div class="answer-sheet-grid">
+          ${s.queue.map((entry, idx) => {
+            const r = s.results[entry.question.id];
+            let cls = 'sheet-cell';
+            if (idx === s.index) cls += ' current';
+            if (r && r.submitted) cls += r.isCorrect ? ' correct' : ' wrong';
+            return `<button class="${cls}" data-aside-jump="${idx}" type="button">${idx + 1}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="aside-foot">
+        <button class="btn btn-primary btn-block btn-sm" id="btn-aside-finish" type="button">查看本次练习结算</button>
+      </div>
+    `;
+
+    const curCell = aside.querySelector('.sheet-cell.current');
+    if (curCell && typeof curCell.scrollIntoView === 'function') {
+      curCell.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+    aside.querySelectorAll('[data-aside-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.dataset.asideJump);
+        goToPracticeIndex(target, target >= s.index ? 1 : -1);
+      });
+    });
+    const finishBtn = aside.querySelector('#btn-aside-finish');
+    if (finishBtn) finishBtn.addEventListener('click', openSessionSummaryModal);
   }
 
   function highlightKeywords(answerText, keywords, userText) {
@@ -2555,6 +2618,11 @@
         if (store.state.settings.theme === 'auto') applyPreferences();
       });
     }
+
+    // Re-sync docked tablet answer sheet when rotating tablet portrait <-> landscape
+    window.addEventListener('resize', () => {
+      if (ui.session) renderPracticeTabletAside();
+    });
   }
 
   function registerServiceWorker() {
