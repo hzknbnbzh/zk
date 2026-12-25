@@ -48,6 +48,7 @@ def build():
         "./vendor/qrcode.js",
         "./js/sampleBanks.js",
         "./js/ceweilaiCBank.js",
+        "./js/powerElectronicsBank.js",
         "./js/store.js",
         "./js/io.js",
         "./js/app.js",
