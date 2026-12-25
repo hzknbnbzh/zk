@@ -2195,6 +2195,17 @@
 
         <div class="setting-row">
           <div class="setting-info">
+            <strong>鼠标滚轮上下切题</strong>
+            <span>刷题/背题时上下滚动滚轮快速切换上一题/下一题（长题滚到底部或顶部再切）</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="set-wheel-nav" ${st.wheelNav !== false ? 'checked' : ''}>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
             <strong>填空题忽略英文字母大小写</strong>
             <span>例如输入 co2 与 CO2 均判为正确</span>
           </div>
@@ -2228,6 +2239,9 @@
       });
       body.querySelector('#set-shuffle-opt').addEventListener('change', (e) => {
         store.updateSettings({ shuffleOptions: e.target.checked });
+      });
+      body.querySelector('#set-wheel-nav').addEventListener('change', (e) => {
+        store.updateSettings({ wheelNav: e.target.checked });
       });
       body.querySelector('#set-fill-ci').addEventListener('change', (e) => {
         store.updateSettings({ fillCaseInsensitive: e.target.checked });
@@ -2563,6 +2577,54 @@
         else goToPracticeIndex(ui.session.index - 1, -1);
       }
     }, { passive: true });
+
+    // Mouse wheel up/down question switching (respects internal scrolling on long questions)
+    let lastWheelSwitchAt = 0;
+    let lastInnerScrollAt = 0;
+    swipeArea.addEventListener('wheel', (e) => {
+      if (!ui.session || store.state.settings.wheelNav === false) return;
+      const lb = $('#img-lightbox');
+      if (lb && !lb.classList.contains('hidden')) return;
+      if (!$('#modal-backdrop').classList.contains('hidden')) return;
+      if (e.ctrlKey || e.metaKey) return;
+      if (Math.abs(e.deltaY) < 12 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+      const targetTag = (e.target && e.target.tagName || '').toLowerCase();
+      if (targetTag === 'textarea' || targetTag === 'select') return;
+
+      const now = Date.now();
+      const canScroll = swipeArea.scrollHeight > swipeArea.clientHeight + 6;
+      const atTop = swipeArea.scrollTop <= 2;
+      const atBottom = swipeArea.scrollTop + swipeArea.clientHeight >= swipeArea.scrollHeight - 4;
+
+      if (canScroll) {
+        if (e.deltaY > 0 && !atBottom) {
+          lastInnerScrollAt = now;
+          return;
+        }
+        if (e.deltaY < 0 && !atTop) {
+          lastInnerScrollAt = now;
+          return;
+        }
+        // Brief pause after reaching top/bottom edge so scroll momentum doesn't skip accidentally
+        if (now - lastInnerScrollAt < 260) {
+          return;
+        }
+      }
+
+      if (now - lastWheelSwitchAt < 360) {
+        e.preventDefault();
+        return;
+      }
+
+      e.preventDefault();
+      lastWheelSwitchAt = now;
+      if (e.deltaY > 0) {
+        goToPracticeIndex(ui.session.index + 1, 1);
+      } else {
+        goToPracticeIndex(ui.session.index - 1, -1);
+      }
+    }, { passive: false });
 
     // Modal backdrop close
     $('#btn-modal-close').addEventListener('click', closeModal);

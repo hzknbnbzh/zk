@@ -137,7 +137,8 @@
         autoNextOnCorrect: false,
         mistakeRemoveThreshold: 1,
         fillCaseInsensitive: true,
-        shuffleOptions: false
+        shuffleOptions: false,
+        wheelNav: true
       }
     };
   }
