@@ -686,6 +686,201 @@
     return ui.session.queue[ui.session.index] || null;
   }
 
+  function isDualReciteActive() {
+    return Boolean(
+      ui.session &&
+      ui.session.viewMode === 'recite' &&
+      window.innerWidth >= 960 &&
+      store.state.settings.reciteDualView !== false
+    );
+  }
+
+  function getPracticeStep() {
+    return isDualReciteActive() ? 2 : 1;
+  }
+
+  function stepPractice(deltaDir) {
+    const s = ui.session;
+    if (!s) return;
+    const step = getPracticeStep();
+    if (deltaDir > 0) {
+      const next = s.index + step;
+      if (next >= s.queue.length) {
+        openSessionSummaryModal();
+      } else {
+        goToPracticeIndex(next, 1);
+      }
+    } else {
+      if (s.index <= 0) {
+        showToast('已经是第一题了');
+      } else {
+        goToPracticeIndex(Math.max(0, s.index - step), -1);
+      }
+    }
+  }
+
+  function toggleTabletAside() {
+    const next = !store.state.settings.asideCollapsed;
+    store.updateSettings({ asideCollapsed: next });
+    if (ui.session) {
+      syncPracticeChromeControls();
+      renderPracticeTabletAside();
+    }
+  }
+
+  function toggleReciteDualView() {
+    const next = store.state.settings.reciteDualView === false;
+    store.updateSettings({ reciteDualView: next });
+    if (ui.session) {
+      renderPracticeQuestion();
+      showToast(next ? '已切换为双题并排背题' : '已切换为单题聚焦背题');
+    }
+  }
+
+  function syncPracticeChromeControls() {
+    const s = ui.session;
+    if (!s) return;
+    const isRecite = s.viewMode === 'recite';
+    const isWide = window.innerWidth >= 960;
+    const dualBtn = $('#btn-toggle-dual');
+    if (dualBtn) {
+      const showDualToggle = isRecite && isWide;
+      dualBtn.classList.toggle('hidden', !showDualToggle);
+      const dualOn = store.state.settings.reciteDualView !== false;
+      dualBtn.classList.toggle('active', dualOn);
+      dualBtn.textContent = dualOn ? '双题并排' : '单题模式';
+    }
+
+    const collapsed = Boolean(store.state.settings.asideCollapsed);
+    const aside = $('#practice-tablet-aside');
+    if (aside) aside.classList.toggle('collapsed', collapsed);
+
+    const asideBtn = $('#btn-toggle-aside');
+    const asideLbl = $('#label-toggle-aside');
+    if (asideBtn) asideBtn.classList.toggle('active', !collapsed);
+    if (asideLbl) asideLbl.textContent = collapsed ? '展开答题卡' : '收起答题卡';
+  }
+
+  function buildReciteCardHtml(entry, idx, total) {
+    const { bankId, question: q, displayOptions } = entry;
+    const isFav = store.isFavorite(q.id);
+    const mistakeRec = store.state.mistakes[q.id];
+    const mistakeBadgeHtml = mistakeRec
+      ? `<span class="meta-pill meta-pill-danger">错 ${mistakeRec.wrongCount} 次</span>`
+      : '';
+
+    let stemHtml = formatRichText(q.stem);
+    if (q.type === 'fill') {
+      stemHtml = formatFillStem(q.stem, q.answer, [], true);
+    }
+
+    let bodyHtml = '';
+    if (q.type === 'single' && displayOptions) {
+      bodyHtml = `<div class="options-list">
+        ${displayOptions.map((opt) => {
+          const isStd = opt.origKey === q.answer;
+          return `
+            <button class="option-btn ${isStd ? 'correct' : ''}" disabled type="button">
+              <span class="option-key">${escapeHtml(opt.displayKey)}</span>
+              <span class="option-text">${formatRichText(opt.text)}</span>
+              ${isStd ? '<span class="option-status-tag">✓ 正确</span>' : ''}
+            </button>`;
+        }).join('')}
+      </div>`;
+    } else if (q.type === 'multiple' && displayOptions) {
+      const stdSet = new Set(Array.isArray(q.answer) ? q.answer : []);
+      bodyHtml = `<div class="options-list">
+        ${displayOptions.map((opt) => {
+          const isStd = stdSet.has(opt.origKey);
+          return `
+            <button class="option-btn is-multiple ${isStd ? 'correct' : ''}" disabled type="button">
+              <span class="option-key">${escapeHtml(opt.displayKey)}</span>
+              <span class="option-text">${formatRichText(opt.text)}</span>
+              ${isStd ? '<span class="option-status-tag">✓ 正确答案</span>' : ''}
+            </button>`;
+        }).join('')}
+      </div>`;
+    } else if (q.type === 'judge') {
+      const items = [
+        { val: true, symbol: '✓', label: '正确' },
+        { val: false, symbol: '✗', label: '错误' }
+      ];
+      bodyHtml = `<div class="judge-grid">
+        ${items.map((it) => `
+          <button class="judge-btn ${it.val === q.answer ? 'correct' : ''}" disabled type="button">
+            <span class="judge-symbol">${it.symbol}</span>
+            <span>${it.label}</span>
+          </button>`).join('')}
+      </div>`;
+    }
+
+    let stdAnswerDisplay = formatStandardAnswer(q);
+    if ((q.type === 'single' || q.type === 'multiple') && displayOptions) {
+      const keyMap = {};
+      displayOptions.forEach((o) => { keyMap[o.origKey] = o.displayKey; });
+      if (q.type === 'single') {
+        const match = displayOptions.find((o) => o.origKey === q.answer);
+        if (match) {
+          stdAnswerDisplay = (match.text.includes('```') || match.text.includes('\n'))
+            ? `选项 ${match.displayKey}`
+            : `${match.displayKey}. ${match.text}`;
+        }
+      } else {
+        const mapped = (Array.isArray(q.answer) ? q.answer : []).map((k) => keyMap[k] || k).sort();
+        stdAnswerDisplay = mapped.join('、');
+      }
+    }
+
+    let shortAnsHtml = formatInlineProse(stdAnswerDisplay);
+    let kwChipsHtml = '';
+    if (q.type === 'short') {
+      const kwRes = highlightKeywords(q.answer || '', q.keywords || [], '');
+      shortAnsHtml = kwRes.html;
+      if (kwRes.chipsHtml) {
+        kwChipsHtml = `<div class="feedback-row">
+          <span class="feedback-label">核心得分点</span>
+          <div class="keyword-chips">${kwRes.chipsHtml}</div>
+        </div>`;
+      }
+    }
+
+    return `
+      <article class="question-card">
+        <div class="q-meta-bar">
+          <div class="q-meta-left">
+            <span class="meta-pill" style="font-weight:750;color:var(--primary);border-color:var(--primary-border);background:var(--primary-soft);">第 ${idx + 1} / ${total} 题</span>
+            <span class="type-badge type-${q.type}">${TYPE_LABELS[q.type]}</span>
+            <span class="meta-pill">${escapeHtml(q.chapter || '未分类')}</span>
+            ${q.section && q.section !== q.chapter ? `<span class="meta-pill">${escapeHtml(q.section)}</span>` : ''}
+            ${mistakeBadgeHtml}
+          </div>
+          <button class="card-fav-mini ${isFav ? 'starred' : ''}" data-card-fav-qid="${q.id}" data-card-fav-bid="${bankId}" title="${isFav ? '取消收藏' : '收藏本题'}" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="q-stem">${stemHtml}</div>
+        ${bodyHtml}
+        <div class="feedback-panel">
+          <div class="feedback-banner is-recite">
+            <span>📖 参考答案与解析</span>
+          </div>
+          <div class="feedback-content">
+            <div class="feedback-row">
+              <span class="feedback-label">参考答案</span>
+              <div class="std-answer-text">${shortAnsHtml}</div>
+            </div>
+            ${kwChipsHtml}
+            <div class="feedback-row">
+              <span class="feedback-label">答案解析</span>
+              <div class="explanation-text">${q.explanation ? formatRichText(q.explanation) : '暂无解析（可在题库管理中编辑补充）'}</div>
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }
+
   function renderPracticeQuestion(slideDirection) {
     const s = ui.session;
     const entry = getCurrentEntry();
@@ -693,23 +888,72 @@
 
     const { bankId, question: q, displayOptions } = entry;
     const isRecite = s.viewMode === 'recite';
+    const dualActive = isDualReciteActive();
     const res = s.results[q.id] || null;
     const showAnswer = isRecite || Boolean(res && res.submitted);
 
     // Header controls
     $('#btn-seg-quiz').classList.toggle('active', !isRecite);
     $('#btn-seg-recite').classList.toggle('active', isRecite);
+    syncPracticeChromeControls();
 
     const isFav = store.isFavorite(q.id);
     $('#btn-practice-fav').classList.toggle('starred', isFav);
 
-    const pct = ((s.index + 1) / s.queue.length) * 100;
+    const hasSecond = dualActive && s.index + 1 < s.queue.length;
+    const visibleEnd = hasSecond ? s.index + 2 : s.index + 1;
+    const pct = (visibleEnd / s.queue.length) * 100;
     $('#practice-progress-fill').style.width = `${pct}%`;
-    $('#practice-counter').textContent = `${s.index + 1} / ${s.queue.length}`;
+    $('#practice-counter').textContent = hasSecond
+      ? `${s.index + 1}-${s.index + 2} / ${s.queue.length}`
+      : `${s.index + 1} / ${s.queue.length}`;
 
     $('#btn-prev-q').disabled = s.index === 0;
-    const isLast = s.index === s.queue.length - 1;
-    $('#btn-next-q').textContent = isLast ? (isRecite ? '完成背诵' : '完成结算') : '下一题';
+    const isLast = visibleEnd >= s.queue.length;
+    $('#btn-prev-q').textContent = dualActive ? '上两题' : '上一题';
+    $('#btn-next-q').textContent = isLast
+      ? (isRecite ? '完成背诵' : '完成结算')
+      : (dualActive ? '下两题' : '下一题');
+
+    if (dualActive) {
+      const pair = [entry];
+      if (hasSecond) pair.push(s.queue[s.index + 1]);
+      const wrap = $('#practice-card-wrap');
+      wrap.innerHTML = `
+        <div class="dual-recite-grid ${pair.length === 1 ? 'is-single' : ''}">
+          ${pair.map((item, offset) => buildReciteCardHtml(item, s.index + offset, s.queue.length)).join('')}
+        </div>
+      `;
+
+      if (slideDirection) {
+        wrap.style.transition = 'none';
+        wrap.style.opacity = '0.35';
+        wrap.style.transform = `translateX(${slideDirection > 0 ? 22 : -22}px)`;
+        requestAnimationFrame(() => {
+          wrap.style.transition = 'transform 0.18s ease, opacity 0.18s ease';
+          wrap.style.opacity = '1';
+          wrap.style.transform = 'translateX(0)';
+        });
+      }
+
+      $('#practice-swipe-area').scrollTop = 0;
+      if (s.persistSeqBankId) store.setLastIndex(s.persistSeqBankId, s.index);
+
+      wrap.querySelectorAll('[data-card-fav-qid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.cardFavQid;
+          const bid = btn.dataset.cardFavBid;
+          const nowFav = store.toggleFavorite(bid, qid);
+          btn.classList.toggle('starred', nowFav);
+          if (qid === q.id) $('#btn-practice-fav').classList.toggle('starred', nowFav);
+          updateGlobalChrome();
+          showToast(nowFav ? '⭐ 已加入收藏夹' : '已取消收藏');
+        });
+      });
+
+      renderPracticeTabletAside();
+      return;
+    }
 
     // Mistake meta badge
     const mistakeRec = store.state.mistakes[q.id];
@@ -1021,11 +1265,21 @@
     });
     const unanswered = s.queue.length - correct - wrong;
 
+    const dualActive = isDualReciteActive();
+    const hasSecond = dualActive && s.index + 1 < s.queue.length;
+    const countLabel = hasSecond
+      ? `${s.index + 1}-${s.index + 2} / ${s.queue.length}`
+      : `${s.index + 1} / ${s.queue.length}`;
+
+    aside.classList.toggle('collapsed', Boolean(store.state.settings.asideCollapsed));
     aside.innerHTML = `
       <div class="aside-head">
         <div class="aside-title-row">
           <strong>答题卡</strong>
-          <span>${s.index + 1} / ${s.queue.length}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span>${countLabel}</span>
+            <button class="aside-collapse-btn" id="btn-aside-collapse" type="button" title="收起答题卡">»</button>
+          </div>
         </div>
         <div class="aside-stats">
           <div class="aside-stat-pill" style="color:var(--success-text);">✓ ${correct}</div>
@@ -1038,7 +1292,7 @@
           ${s.queue.map((entry, idx) => {
             const r = s.results[entry.question.id];
             let cls = 'sheet-cell';
-            if (idx === s.index) cls += ' current';
+            if (idx === s.index || (hasSecond && idx === s.index + 1)) cls += ' current';
             if (r && r.submitted) cls += r.isCorrect ? ' correct' : ' wrong';
             return `<button class="${cls}" data-aside-jump="${idx}" type="button">${idx + 1}</button>`;
           }).join('')}
@@ -1053,6 +1307,8 @@
     if (curCell && typeof curCell.scrollIntoView === 'function') {
       curCell.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
+    const collapseBtn = aside.querySelector('#btn-aside-collapse');
+    if (collapseBtn) collapseBtn.addEventListener('click', toggleTabletAside);
     aside.querySelectorAll('[data-aside-jump]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = Number(btn.dataset.asideJump);
@@ -2543,13 +2799,14 @@
       updateGlobalChrome();
       showToast(nowFav ? '⭐ 已加入收藏夹' : '已取消收藏');
     });
-    $('#btn-prev-q').addEventListener('click', () => {
-      if (ui.session) goToPracticeIndex(ui.session.index - 1, -1);
+    $('#btn-toggle-aside').addEventListener('click', toggleTabletAside);
+    $('#btn-toggle-dual').addEventListener('click', toggleReciteDualView);
+    $('#btn-prev-q').addEventListener('click', () => stepPractice(-1));
+    $('#btn-next-q').addEventListener('click', () => stepPractice(1));
+    $('#btn-open-sheet').addEventListener('click', () => {
+      if (window.innerWidth >= 960) toggleTabletAside();
+      else openAnswerSheetModal();
     });
-    $('#btn-next-q').addEventListener('click', () => {
-      if (ui.session) goToPracticeIndex(ui.session.index + 1, 1);
-    });
-    $('#btn-open-sheet').addEventListener('click', openAnswerSheetModal);
 
     // Touch swipe navigation on mobile practice screen
     const swipeArea = $('#practice-swipe-area');
@@ -2573,8 +2830,8 @@
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-        if (dx < 0) goToPracticeIndex(ui.session.index + 1, 1);
-        else goToPracticeIndex(ui.session.index - 1, -1);
+        if (dx < 0) stepPractice(1);
+        else stepPractice(-1);
       }
     }, { passive: true });
 
@@ -2620,9 +2877,9 @@
       e.preventDefault();
       lastWheelSwitchAt = now;
       if (e.deltaY > 0) {
-        goToPracticeIndex(ui.session.index + 1, 1);
+        stepPractice(1);
       } else {
-        goToPracticeIndex(ui.session.index - 1, -1);
+        stepPractice(-1);
       }
     }, { passive: false });
 
@@ -2665,10 +2922,10 @@
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        goToPracticeIndex(ui.session.index + 1, 1);
+        stepPractice(1);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        goToPracticeIndex(ui.session.index - 1, -1);
+        stepPractice(-1);
       } else if (e.key === 'Escape') {
         closePracticeSession();
       }
@@ -2681,9 +2938,17 @@
       });
     }
 
-    // Re-sync docked tablet answer sheet when rotating tablet portrait <-> landscape
+    // Re-sync layout when rotating tablet portrait <-> landscape across 960px breakpoint
+    let wasWide = window.innerWidth >= 960;
     window.addEventListener('resize', () => {
-      if (ui.session) renderPracticeTabletAside();
+      if (!ui.session) return;
+      const isNowWide = window.innerWidth >= 960;
+      if (isNowWide !== wasWide) {
+        wasWide = isNowWide;
+        renderPracticeQuestion();
+      } else {
+        renderPracticeTabletAside();
+      }
     });
   }
 

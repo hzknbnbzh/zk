@@ -138,7 +138,9 @@
         mistakeRemoveThreshold: 1,
         fillCaseInsensitive: true,
         shuffleOptions: false,
-        wheelNav: true
+        wheelNav: true,
+        asideCollapsed: false,
+        reciteDualView: true
       }
     };
   }
