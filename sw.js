@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qingzhou-quiz-v9';
+const CACHE_NAME = 'qingzhou-quiz-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -37,18 +37,31 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/')) return;
   if (event.request.method !== 'GET') return;
 
+  // Network-first for app shell (HTML/CSS/JS) so updates apply immediately; fallback to cache offline
+  const isAppShell = url.pathname === '/' || /\.(html|css|js|json)$/i.test(url.pathname);
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return res;
+    isAppShell
+      ? fetch(event.request)
+          .then((res) => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            }
+            return res;
+          })
+          .catch(() => caches.match(event.request))
+      : caches.match(event.request).then((cached) => {
+          const networkFetch = fetch(event.request)
+            .then((res) => {
+              if (res && res.status === 200 && res.type === 'basic') {
+                const copy = res.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+              }
+              return res;
+            })
+            .catch(() => cached);
+          return cached || networkFetch;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
   );
 });
