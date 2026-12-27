@@ -50,6 +50,7 @@ def build():
         "./js/ceweilaiCBank.js",
         "./js/powerElectronicsBank.js",
         "./js/peCalcDrawBank.js",
+        "./js/engineeringEthicsBank.js",
         "./js/store.js",
         "./js/io.js",
         "./js/app.js",
