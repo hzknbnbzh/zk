@@ -17,6 +17,8 @@
     manageSearch: '',
     manageType: 'all',
     manageLimit: 50,
+    atlasLoaded: false,
+    atlasFullscreen: false,
     session: null,
     autoNextTimer: null
   };
@@ -245,6 +247,27 @@
     else if (ui.activeTab === 'mistakes') renderMistakesView();
     else if (ui.activeTab === 'favorites') renderFavoritesView();
     else if (ui.activeTab === 'banks') renderBanksView();
+    else if (ui.activeTab === 'atlas') ensureAtlasLoaded();
+  }
+
+  function ensureAtlasLoaded() {
+    const iframe = $('#atlas-iframe');
+    if (!iframe) return;
+    if (!ui.atlasLoaded) {
+      iframe.src = './assets/plc-atlas/index.html';
+      ui.atlasLoaded = true;
+    }
+  }
+
+  function setAtlasFullscreen(flag) {
+    ui.atlasFullscreen = Boolean(flag);
+    const view = $('#view-atlas');
+    const exitBtn = $('#btn-atlas-exit-fs');
+    const fsBtn = $('#btn-atlas-fullscreen');
+    if (view) view.classList.toggle('is-fullscreen', ui.atlasFullscreen);
+    if (exitBtn) exitBtn.classList.toggle('hidden', !ui.atlasFullscreen);
+    if (fsBtn) fsBtn.textContent = ui.atlasFullscreen ? '退出全屏' : '全屏查看';
+    document.body.style.overflow = ui.atlasFullscreen ? 'hidden' : '';
   }
 
   /* ============================================================
@@ -2615,6 +2638,21 @@
     $('#btn-quick-favorites').addEventListener('click', () => switchTab('favorites'));
     $('#btn-home-add-q').addEventListener('click', () => openQuestionEditorModal(store.state.activeBankId, null));
     $('#btn-home-import').addEventListener('click', openImportModal);
+    const openAtlasHomeBtn = $('#btn-home-open-atlas');
+    if (openAtlasHomeBtn) {
+      openAtlasHomeBtn.addEventListener('click', () => {
+        switchTab('atlas');
+        setAtlasFullscreen(true);
+      });
+    }
+    const atlasFsBtn = $('#btn-atlas-fullscreen');
+    if (atlasFsBtn) {
+      atlasFsBtn.addEventListener('click', () => setAtlasFullscreen(!ui.atlasFullscreen));
+    }
+    const atlasExitFsBtn = $('#btn-atlas-exit-fs');
+    if (atlasExitFsBtn) {
+      atlasExitFsBtn.addEventListener('click', () => setAtlasFullscreen(false));
+    }
 
     // Mistakes tab controls
     $('#select-mistake-threshold').addEventListener('change', (e) => {
@@ -2907,6 +2945,10 @@
 
     // Keyboard shortcuts (desktop convenience)
     document.addEventListener('keydown', (e) => {
+      if (ui.atlasFullscreen && e.key === 'Escape') {
+        setAtlasFullscreen(false);
+        return;
+      }
       const lb = $('#img-lightbox');
       if (lb && !lb.classList.contains('hidden')) {
         if (e.key === 'Escape') closeImageLightbox();
@@ -2974,6 +3016,10 @@
     if (appPlugin && typeof appPlugin.addListener === 'function') {
       let lastBackAt = 0;
       appPlugin.addListener('backButton', () => {
+        if (ui.atlasFullscreen) {
+          setAtlasFullscreen(false);
+          return;
+        }
         const lb = $('#img-lightbox');
         if (lb && !lb.classList.contains('hidden')) {
           closeImageLightbox();
