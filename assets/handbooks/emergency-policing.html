@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>突发事件处置警务 · 分类考点精讲与备考交互笔记</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #52627a;
+      --text-light: #7c8da6;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy: #143054;
+      --navy-dark: #0c1f38;
+      --navy-soft: #e8eff8;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --sidebar-w: 276px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-alt: #162238;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-light: #64748b;
+      --border: #22314a;
+      --border-strong: #314566;
+
+      --navy: #60a5fa;
+      --navy-dark: #070d18;
+      --navy-soft: #1a2d4c;
+      --blue: #60a5fa;
+      --blue-soft: #172554;
+
+      --red: #f87171;
+      --red-soft: #3b141a;
+      --orange: #fb923c;
+      --orange-soft: #3a1f10;
+      --amber: #fbbf24;
+      --amber-bg: #3b2a0c;
+      --green: #34d399;
+      --green-soft: #0c2e24;
+      --teal: #2dd4bf;
+      --teal-soft: #0f2d2c;
+      --purple: #a78bfa;
+      --purple-soft: #261b47;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      padding: 20px 20px 16px;
+      background: linear-gradient(135deg, #0f2544 0%, #1c3f6e 100%);
+      color: #fff;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .progress-box {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .progress-header strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 24px;
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      padding: 8px 12px 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      margin: 2px 0;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .nav-link.active .nav-num {
+      background: var(--navy);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    [data-theme="dark"] .nav-link.active .nav-num {
+      color: #0b1220;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--surface-alt);
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Area */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(17, 27, 46, 0.88);
+    }
+
+    .menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 380px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 34px 8px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 15px;
+      display: none;
+      padding: 2px 5px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--blue);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    [data-theme="dark"] .pill.active {
+      color: #0b1220;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--blue);
+      background: var(--surface-alt);
+    }
+
+    .btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    /* Content Container */
+    .content {
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 28px 64px;
+    }
+
+    /* Hero Exam Dashboard */
+    .hero {
+      background: linear-gradient(135deg, #0f2544 0%, #1b3d6d 55%, #1e4b85 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 13.5px;
+      max-width: 640px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .score-label {
+      font-size: 12px;
+      color: #bfdbfe;
+      margin-bottom: 2px;
+    }
+
+    .score-val {
+      font-size: 21px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .score-sub {
+      font-size: 11.5px;
+      color: #dbeafe;
+      opacity: 0.85;
+    }
+
+    .score-bar {
+      display: flex;
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.14);
+      gap: 2px;
+    }
+
+    .score-bar .seg-1 { width: 50%; background: #38bdf8; }
+    .score-bar .seg-2 { width: 40%; background: #fbbf24; }
+    .score-bar .seg-3 { width: 10%; background: #f87171; }
+
+    .score-legend {
+      display: flex;
+      gap: 18px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #dbeafe;
+      flex-wrap: wrap;
+    }
+
+    .score-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Section Header */
+    .module-section {
+      margin-bottom: 34px;
+      scroll-margin-top: 84px;
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .module-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .module-tag {
+      color: #0b1220;
+    }
+
+    .module-header h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .module-subtitle {
+      margin-left: auto;
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    /* Knowledge Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .card.mastered {
+      border-left: 4px solid var(--green);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-core {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .badge-important {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .badge-know {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .badge-supplement {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .card.mastered .check-btn {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .card-body {
+      padding: 18px 20px;
+    }
+
+    /* Original Note Cue Banner */
+    .note-cue {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      border-left: 3px solid #f59e0b;
+    }
+
+    .note-cue-label {
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--red-soft);
+      color: var(--red);
+      border-left: 3px solid var(--red);
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+
+    .info-box {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-soft);
+      color: var(--navy);
+      border-left: 3px solid var(--blue);
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+
+    /* Cloze / Memorization Masking */
+    .kw {
+      font-weight: 700;
+      color: var(--red);
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: all 0.16s;
+    }
+
+    .kw-blue {
+      font-weight: 700;
+      color: var(--blue);
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: all 0.16s;
+    }
+
+    body.cloze-mode .kw,
+    body.cloze-mode .kw-blue {
+      background: var(--text);
+      color: transparent !important;
+      cursor: pointer;
+      user-select: none;
+      padding: 1px 5px;
+    }
+
+    body.cloze-mode .kw.revealed,
+    body.cloze-mode .kw-blue.revealed {
+      background: var(--amber-bg);
+      color: var(--red) !important;
+      user-select: text;
+    }
+
+    body.cloze-mode .kw-blue.revealed {
+      color: var(--blue) !important;
+    }
+
+    /* Grids & Lists */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .sub-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+
+    .sub-box h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .sub-box ul, .clean-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sub-box li, .clean-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+      font-size: 13.8px;
+    }
+
+    .sub-box li::before, .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .num-list {
+      list-style: none;
+      counter-reset: item;
+    }
+
+    .num-list li {
+      counter-increment: item;
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 9px;
+      font-size: 14px;
+    }
+
+    .num-list li::before {
+      content: counter(item, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 23px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lvl-chip {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .lvl-1 { background: #dc2626; }
+    .lvl-2 { background: #ea580c; }
+    .lvl-3 { background: #eab308; color: #1e293b; }
+    .lvl-4 { background: #2563eb; }
+
+    /* Process Flow Chips */
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .flow-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .flow-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .flow-arrow {
+      color: var(--text-light);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Tag Cloud */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag-pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tag-pill.red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    [data-theme="dark"] .diagram-box {
+      background: #eef3f9;
+      border-color: var(--border-strong);
+    }
+
+    [data-theme="dark"] .diagram-caption {
+      color: #475569;
+    }
+
+    .diagram-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    /* Collapsible Details */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 12px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 11px 15px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+
+    summary::after {
+      content: "展开 ▾";
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    details[open] summary::after {
+      content: "收起 ▴";
+    }
+
+    .details-body {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Highlight Quote Banner (16-char motto) */
+    .motto-banner {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 22px;
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .motto-year {
+      font-size: 12.5px;
+      color: #fecaca;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .motto-text {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+    }
+
+    /* Quiz Section */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .quiz-type {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: all 0.14s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--blue);
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .quiz-explain {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--blue);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .quiz-explain.show {
+      display: block;
+    }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-score {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    /* Search Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    /* Highlighted search term */
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Overlay for mobile sidebar */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 35;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+      .main {
+        margin-left: 0;
+      }
+      .menu-btn {
+        display: inline-flex;
+      }
+      .topbar {
+        padding: 10px 16px;
+      }
+      .content {
+        padding: 18px 16px 48px;
+      }
+      .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .sidebar, .topbar, .check-btn, .sidebar-backdrop, #mod-quiz {
+        display: none !important;
+      }
+      .main {
+        margin-left: 0 !important;
+      }
+      .content {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      body.cloze-mode .kw, body.cloze-mode .kw-blue {
+        background: transparent !important;
+        color: #b91c1c !important;
+      }
+      details[open] summary::after, summary::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="sidebar-backdrop" id="backdrop"></div>
+
+<div class="app-shell">
+  <!-- Left Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-eyebrow">🛡️ 警务考试复习系统</div>
+      <div class="brand-title">突发事件处置警务</div>
+      <div class="brand-sub">36页课件 · 全量分类精讲版</div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-header">
+        <span>复习掌握进度</span>
+        <strong id="progressText">0 / 21 考点</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-group-label">六大分类模块</div>
+      <a class="nav-link active" href="#mod-1">
+        <span class="nav-num">01</span>
+        <span>基础概述与应急体系</span>
+        <span class="nav-badge">6</span>
+      </a>
+      <a class="nav-link" href="#mod-2">
+        <span class="nav-num">02</span>
+        <span>风险评估与应急预案</span>
+        <span class="nav-badge">6</span>
+      </a>
+      <a class="nav-link" href="#mod-3">
+        <span class="nav-num">03</span>
+        <span>现场秩序维护与征用 ★</span>
+        <span class="nav-badge">2</span>
+      </a>
+      <a class="nav-link" href="#mod-4">
+        <span class="nav-num">04</span>
+        <span>核生化与涉爆专项处置</span>
+        <span class="nav-badge">2</span>
+      </a>
+      <a class="nav-link" href="#mod-5">
+        <span class="nav-num">05</span>
+        <span>信息发布与媒体管理</span>
+        <span class="nav-badge">2</span>
+      </a>
+      <a class="nav-link" href="#mod-6">
+        <span class="nav-num">06</span>
+        <span>必背拓展与书本补充</span>
+        <span class="nav-badge">3</span>
+      </a>
+
+      <div class="nav-group-label" style="margin-top: 10px;">考前验收</div>
+      <a class="nav-link" href="#mod-quiz">
+        <span class="nav-num">✓</span>
+        <span>高频考点自测题（10题）</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main">
+    <!-- Top Sticky Bar -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜索考点（如：80米、反比、一案三制、沙林、第13条）..." />
+        <button class="search-clear" id="searchClear" title="清空">×</button>
+      </div>
+
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-filter="all">全部</button>
+        <button class="pill" data-filter="core">★ 核心必背</button>
+        <button class="pill" data-filter="important">重点理解</button>
+        <button class="pill" data-filter="know">了解即可</button>
+        <button class="pill" data-filter="unmastered">未掌握</button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="btn" id="clozeBtn" title="隐藏红色/蓝色关键词用于背诵自测">🙈 挖空背诵</button>
+        <button class="btn" id="themeBtn" title="切换深浅色主题">🌙 夜间</button>
+        <button class="btn" onclick="window.print()" title="打印或导出PDF">🖨️ 打印</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Hero Banner -->
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>突发事件处置警务 · 考点分类整理</h1>
+            <p class="hero-desc">完整收录课堂笔记与全部 36 页课件内容，按知识逻辑重组为六大模块，完整保留每一条划重点提示与书本页码批注，支持挖空自测与掌握度打卡。</p>
+          </div>
+        </div>
+
+        <div class="score-grid">
+          <div class="score-card">
+            <div class="score-label">单选题</div>
+            <div class="score-val">50 分</div>
+            <div class="score-sub">1分 × 50题（基础概念/数字）</div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">不定项选择题</div>
+            <div class="score-val">40 分</div>
+            <div class="score-sub">2分 × 20题（分类/措施/原则）</div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">案例分析题</div>
+            <div class="score-val">10 分</div>
+            <div class="score-sub">综合运用（职责/流程/处置）</div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">卷面总分</div>
+            <div class="score-val">100 分</div>
+            <div class="score-sub">客观题占 90% · 精准记忆为王</div>
+          </div>
+        </div>
+
+        <div class="score-bar" aria-label="题型分值占比">
+          <div class="seg-1" title="单选 50%"></div>
+          <div class="seg-2" title="不定项 40%"></div>
+          <div class="seg-3" title="案例 10%"></div>
+        </div>
+        <div class="score-legend">
+          <span><i class="dot" style="background:#38bdf8"></i> 单选 50%</span>
+          <span><i class="dot" style="background:#fbbf24"></i> 不定项 40%</span>
+          <span><i class="dot" style="background:#f87171"></i> 案例 10%</span>
+          <span style="margin-left:auto; opacity:0.9;">💡 提示：点击右上角「挖空背诵」可遮盖关键词，点击单个黑块即可偷看答案</span>
+        </div>
+      </section>
+
+      <div class="empty-state" id="emptyState">
+        <div style="font-size:28px; margin-bottom:8px;">🔎</div>
+        <div style="font-weight:700; margin-bottom:4px;">未找到匹配的考点</div>
+        <div style="font-size:13px;">请尝试更换搜索词或切换上方筛选标签。</div>
+      </div>
+
+      <!-- ==================== MODULE 1 ==================== -->
+      <section class="module-section" id="mod-1">
+        <div class="module-header">
+          <span class="module-tag">模块 01</span>
+          <h2>第一章 · 突发事件处置警务概述</h2>
+          <span class="module-subtitle">概念 · 分类分级 · 一案三制 · 公安职责</span>
+        </div>
+
+        <!-- 1.1 -->
+        <article class="card" data-id="c-1-1" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">1.1 突发事件的概念</span>
+              <span class="badge badge-core">★ 核心必背</span>
+            </div>
+            <button class="check-btn" data-check="c-1-1">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>概念</div>
+            <p><strong>《突发事件应对法》第二条：</strong>突发事件是指<span class="kw">突然发生</span>，造成或者可能造成<span class="kw">严重社会危害</span>，需要采取<span class="kw-blue">应急处置措施</span>予以应对的<span class="kw">自然灾害、事故灾难、公共卫生事件和社会安全事件</span>。</p>
+          </div>
+        </article>
+
+        <!-- 1.2 -->
+        <article class="card" data-id="c-1-2" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">1.2 突发事件的四种类型及包含内容</span>
+              <span class="badge badge-core">★ 不定项高频</span>
+            </div>
+            <button class="check-btn" data-check="c-1-2">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>四种类型，各自有什么</div>
+            <div class="grid-2">
+              <div class="sub-box">
+                <h4>🌊 自然灾害事件（7项）</h4>
+                <ul>
+                  <li><span class="kw-blue">水旱灾害</span></li>
+                  <li><span class="kw-blue">气象灾害</span></li>
+                  <li><span class="kw-blue">地震灾害</span></li>
+                  <li><span class="kw-blue">地质灾害</span></li>
+                  <li><span class="kw-blue">海洋灾害</span></li>
+                  <li><span class="kw-blue">生物灾害</span></li>
+                  <li><span class="kw-blue">森林草原火灾</span></li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <h4>🏥 公共卫生事件（5项）</h4>
+                <ul>
+                  <li><span class="kw-blue">传染病疫情</span></li>
+                  <li><span class="kw-blue">群体性不明原因疾病</span></li>
+                  <li><span class="kw-blue">食品安全和职业危害</span></li>
+                  <li><span class="kw-blue">动物疫情</span></li>
+                  <li>其他严重影响公众健康和生命安全的事件</li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <h4>🚧 事故灾难事件（PPT列3项）</h4>
+                <ul>
+                  <li><span class="kw-blue">交通运输事故</span></li>
+                  <li><span class="kw-blue">公共设施和设备事故</span></li>
+                  <li><span class="kw-blue">环境污染和生态破坏事件</span></li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <h4>🛡️ 社会安全事件（4项）</h4>
+                <ul>
+                  <li><span class="kw-blue">恐怖袭击事件</span></li>
+                  <li><span class="kw-blue">经济安全事件</span></li>
+                  <li><span class="kw-blue">涉外突发事件</span></li>
+                  <li><span class="kw-blue">群体性事件</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="info-box">💡 <strong>区分技巧：</strong>「动物疫情、食品安全」属<strong>公共卫生事件</strong>；「生物灾害、森林草原火灾」属<strong>自然灾害事件</strong>；「环境污染和生态破坏」属<strong>事故灾难事件</strong>；「经济安全、涉外突发」属<strong>社会安全事件</strong>。</div>
+          </div>
+        </article>
+
+        <!-- 1.3 -->
+        <article class="card" data-id="c-1-3" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">1.3 突发事件的分级标准与分级响应机制</span>
+              <span class="badge badge-core">★ 核心必背</span>
+            </div>
+            <button class="check-btn" data-check="c-1-3">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>四个等级的划分跟严重性程度成<strong>反比</strong> ｜ 每一级是由谁（政府）来进行主导管理</div>
+            <p style="margin-bottom:10px;"><strong>划分依据：</strong>按照突发事件的<span class="kw">性质、严重程度、可控性和影响范围</span>等因素分为四级（从高到低依次为Ⅰ、Ⅱ、Ⅲ、Ⅳ级）：</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>级别</th>
+                    <th>威胁程度</th>
+                    <th>波及范围与后果特征</th>
+                    <th>主导管理/响应政府</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="lvl-chip lvl-1">Ⅰ级</span></td>
+                    <td><strong>特别重大</strong></td>
+                    <td>规模极大，后果极其严重，至请求中央政府增援和协助方可控制。</td>
+                    <td>由<span class="kw">发生地省级政府</span>统一领导和协调；必要时（超出地方处理能力范围或影响全国的）由<span class="kw">国务院</span>统一领导和协调。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="lvl-chip lvl-2">Ⅱ级</span></td>
+                    <td><strong>重大</strong></td>
+                    <td>规模大，后果特别严重，发生在一市以内或是波及两个市以上。</td>
+                    <td>需要动用<span class="kw">省级</span>有关部门力量方可控制。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="lvl-chip lvl-3">Ⅲ级</span></td>
+                    <td><strong>较大</strong></td>
+                    <td>后果严重，影响范围大，发生在一个县以内或是波及两个县以上，超出县级政府应对能力。</td>
+                    <td>需要动用<span class="kw">市级</span>有关部门力量方可控制。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="lvl-chip lvl-4">Ⅳ级</span></td>
+                    <td><strong>一般</strong></td>
+                    <td>影响局限在基层范围。</td>
+                    <td>可被<span class="kw">县级政府</span>所控制。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alert-box">⚠️ <strong>高频易错点：</strong>等级序号（Ⅰ→Ⅳ）与严重程度成<strong>反比</strong>！Ⅰ级最严重，Ⅳ级最轻；对应主导层级从下往上记：<strong>一般→县、较大→市、重大→省、特别重大→省（必要时国务院）</strong>。</div>
+          </div>
+        </article>
+
+        <!-- 1.4 -->
+        <article class="card" data-id="c-1-4" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">1.4 突发事件应急体系（“一案三制”）</span>
+              <span class="badge badge-core">★ 核心必背</span>
+            </div>
+            <button class="check-btn" data-check="c-1-4">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>一案三制包括哪些的三制？</div>
+            <p><strong>“一案”</strong>即<span class="kw">应急预案</span>；<strong>“三制”</strong>即<span class="kw">体制、机制、法制</span>。</p>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 760 275" width="740" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+                <!-- Title -->
+                <rect x="210" y="10" width="340" height="38" rx="8" fill="#143054"/>
+                <text x="380" y="34" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">★ 突发事件应急体系（一案三制）</text>
+                <!-- Connectors -->
+                <line x1="380" y1="48" x2="380" y2="66" stroke="#64748b" stroke-width="2"/>
+                <line x1="80" y1="66" x2="680" y2="66" stroke="#64748b" stroke-width="2"/>
+                <line x1="80" y1="66" x2="80" y2="84" stroke="#64748b" stroke-width="2"/>
+                <line x1="215" y1="66" x2="215" y2="84" stroke="#64748b" stroke-width="2"/>
+                <line x1="455" y1="66" x2="455" y2="84" stroke="#64748b" stroke-width="2"/>
+                <line x1="680" y1="66" x2="680" y2="84" stroke="#64748b" stroke-width="2"/>
+
+                <!-- 1. 预案 -->
+                <rect x="30" y="84" width="100" height="32" rx="6" fill="#1d4ed8"/>
+                <text x="80" y="105" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">一案 · 预案</text>
+                <rect x="30" y="124" width="100" height="135" rx="8" fill="#dbeafe" stroke="#3b82f6"/>
+                <text x="80" y="185" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">应急预案</text>
+                <text x="80" y="206" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">体系</text>
+
+                <!-- 2. 体制 -->
+                <rect x="148" y="84" width="134" height="32" rx="6" fill="#15803d"/>
+                <text x="215" y="105" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">三制① · 体制</text>
+                <rect x="148" y="124" width="63" height="135" rx="7" fill="#dcfce7" stroke="#22c55e"/>
+                <text x="179" y="176" fill="#14532d" font-size="12.5" font-weight="700" text-anchor="middle">应急</text>
+                <text x="179" y="195" fill="#14532d" font-size="12.5" font-weight="700" text-anchor="middle">管理</text>
+                <text x="179" y="214" fill="#14532d" font-size="12.5" font-weight="700" text-anchor="middle">体制</text>
+                <rect x="219" y="124" width="63" height="135" rx="7" fill="#ffedd5" stroke="#f97316"/>
+                <text x="250" y="176" fill="#7c2d12" font-size="12.5" font-weight="700" text-anchor="middle">应急</text>
+                <text x="250" y="195" fill="#7c2d12" font-size="12.5" font-weight="700" text-anchor="middle">队伍</text>
+                <text x="250" y="214" fill="#7c2d12" font-size="12.5" font-weight="700" text-anchor="middle">体系</text>
+
+                <!-- 3. 机制 -->
+                <rect x="300" y="84" width="310" height="32" rx="6" fill="#0f766e"/>
+                <text x="455" y="105" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">三制② · 机制</text>
+
+                <rect x="300" y="124" width="56" height="100" rx="6" fill="#f3e8ff" stroke="#9333ea"/>
+                <text x="328" y="160" fill="#581c87" font-size="12" font-weight="700" text-anchor="middle">宣传</text>
+                <text x="328" y="178" fill="#581c87" font-size="12" font-weight="700" text-anchor="middle">培训</text>
+                <text x="328" y="196" fill="#581c87" font-size="12" font-weight="700" text-anchor="middle">体系</text>
+
+                <rect x="363" y="124" width="56" height="100" rx="6" fill="#fef9c3" stroke="#eab308"/>
+                <text x="391" y="160" fill="#713f12" font-size="12" font-weight="700" text-anchor="middle">应急</text>
+                <text x="391" y="178" fill="#713f12" font-size="12" font-weight="700" text-anchor="middle">平台</text>
+                <text x="391" y="196" fill="#713f12" font-size="12" font-weight="700" text-anchor="middle">体系</text>
+
+                <rect x="426" y="124" width="56" height="100" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="454" y="160" fill="#0c4a6e" font-size="12" font-weight="700" text-anchor="middle">监测</text>
+                <text x="454" y="178" fill="#0c4a6e" font-size="12" font-weight="700" text-anchor="middle">预警</text>
+                <text x="454" y="196" fill="#0c4a6e" font-size="12" font-weight="700" text-anchor="middle">体系</text>
+
+                <rect x="489" y="124" width="56" height="100" rx="6" fill="#ccfbf1" stroke="#0d9488"/>
+                <text x="517" y="160" fill="#134e4a" font-size="12" font-weight="700" text-anchor="middle">风险</text>
+                <text x="517" y="178" fill="#134e4a" font-size="12" font-weight="700" text-anchor="middle">评估</text>
+                <text x="517" y="196" fill="#134e4a" font-size="12" font-weight="700" text-anchor="middle">体系</text>
+
+                <rect x="552" y="124" width="58" height="100" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="581" y="160" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">应急</text>
+                <text x="581" y="178" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">保障</text>
+                <text x="581" y="196" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">体系</text>
+
+                <!-- 底层科技支撑 -->
+                <rect x="300" y="230" width="310" height="29" rx="6" fill="#84cc16"/>
+                <text x="455" y="249" fill="#1a2e05" font-size="12.5" font-weight="700" text-anchor="middle">底层支撑：科技支撑体系</text>
+
+                <!-- 4. 法制 -->
+                <rect x="630" y="84" width="100" height="32" rx="6" fill="#0369a1"/>
+                <text x="680" y="105" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">三制③ · 法制</text>
+                <rect x="630" y="124" width="100" height="135" rx="8" fill="#cffafe" stroke="#06b6d4"/>
+                <text x="680" y="185" fill="#164e63" font-size="13.5" font-weight="700" text-anchor="middle">政策法规</text>
+                <text x="680" y="206" fill="#164e63" font-size="13.5" font-weight="700" text-anchor="middle">体系</text>
+              </svg>
+              <div class="diagram-caption">图 1-1 突发事件应急体系（一案三制）构成图</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1.5 -->
+        <article class="card" data-id="c-1-5" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">1.5 应急管理中公安机关与其他部门的关系</span>
+              <span class="badge badge-core">★ 核心必背</span>
+            </div>
+            <button class="check-btn" data-check="c-1-5">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>公安机关和其他部门是什么关系？</div>
+            <div class="grid-3">
+              <div class="sub-box">
+                <h4>🅰️ 共同接受统一领导</h4>
+                <p style="font-size:13.5px;">与各应急职能部门在党委、政府统一指挥下协同开展工作，共同接受<span class="kw">统一领导</span>。</p>
+              </div>
+              <div class="sub-box">
+                <h4>🅱️ 提供治安秩序保障</h4>
+                <p style="font-size:13.5px;">公安机关为其他部门提供<span class="kw">治安秩序保障</span>，确保救援、医疗、交通等专业处置顺利推进。</p>
+              </div>
+              <div class="sub-box">
+                <h4>🅲 承担先期处置职能</h4>
+                <p style="font-size:13.5px;">公安机关在<span class="kw">先期处置</span>工作中承担重要职能，为其他部门工作做好准备。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1.6 -->
+        <article class="card" data-id="c-1-6" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">1.6 公安机关突发事件处置的基本职责 ★</span>
+              <span class="badge badge-core">★ PPT标星必背</span>
+            </div>
+            <button class="check-btn" data-check="c-1-6">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>公安机关处置的基本职责（PPT 带红星 ★ 标记）</div>
+            <ol class="num-list">
+              <li><span class="kw">维护、恢复</span>突发事件现场<span class="kw">治安秩序</span>，及时、果断制止混乱；</li>
+              <li><span class="kw">保护公共安全</span>，及时辨识危险，迅速排除险情，<span class="kw">全力抢救生命</span>；</li>
+              <li>依法进行处置<span class="kw-blue">指挥、协调、配合、行动</span>，行使公安职权；</li>
+              <li><span class="kw">搜集、分析、汇报</span>现场相关信息，<span class="kw">收集固定相关证据</span>；</li>
+              <li>参与突发事件<span class="kw-blue">调查、善后工作</span>。</li>
+            </ol>
+            <div class="info-box">🧠 <strong>五字口诀速记：</strong><strong>维</strong>（维稳秩序）· <strong>救</strong>（排险救命）· <strong>行</strong>（依法行权）· <strong>证</strong>（情报取证）· <strong>善</strong>（调查善后）。</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== MODULE 2 ==================== -->
+      <section class="module-section" id="mod-2">
+        <div class="module-header">
+          <span class="module-tag">模块 02</span>
+          <h2>风险评估与应急预案体系</h2>
+          <span class="module-subtitle">风险内涵 · 预案分类流转 · 编制原则 · 完整目录 · 演练</span>
+        </div>
+
+        <!-- 2.1 -->
+        <article class="card" data-id="c-2-1" data-level="know">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">2.1 风险与突发事件风险（概念与内涵）</span>
+              <span class="badge badge-know">了解即可</span>
+            </div>
+            <button class="check-btn" data-check="c-2-1">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>了解（顺带）一下即可</div>
+
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="sub-box">
+                <h4>风险的含义</h4>
+                <p style="font-size:13.5px;">指在特定条件下，未来结果的<span class="kw-blue">不确定性</span>，可能带来损失、收益或无影响。</p>
+              </div>
+              <div class="sub-box">
+                <h4>风险的本质</h4>
+                <p style="font-size:13.5px;">“<span class="kw">可能性（概率） × 影响程度（后果）</span>”的复合概念。</p>
+              </div>
+              <div class="sub-box">
+                <h4>风险的四大特性</h4>
+                <div class="tag-row">
+                  <span class="tag-pill">客观性</span>
+                  <span class="tag-pill">普遍性</span>
+                  <span class="tag-pill">可变性</span>
+                  <span class="tag-pill">可控性</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box" style="margin-bottom:12px;">
+              <h4>突发事件风险 · 概念</h4>
+              <p style="font-size:13.8px;">指特定区域或群体在一定时间内，由于<span class="kw">自然灾害、事故灾难、公共卫生事件、社会安全事件</span>等各类突发事件的发生可能性，与事件发生后可能造成的<span class="kw">人员伤亡、财产损失、公共秩序混乱、社会稳定受冲击等</span>严重社会危害程度相结合，形成的一种<span class="kw">潜在危害状态</span>。</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>突发事件风险 · 三维内涵</h4>
+              <ol class="num-list" style="margin-bottom:0;">
+                <li><span class="kw-blue">可能性维度</span>：突发事件发生的概率；</li>
+                <li><span class="kw-blue">危害程度维度</span>：事件发生后对“<span class="kw">人、物、秩序、稳定</span>”的综合影响；</li>
+                <li><span class="kw-blue">动态性特征</span>：风险会随时间、空间、要素变化而改变。</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.2 -->
+        <article class="card" data-id="c-2-2" data-level="important">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">2.2 资源调查与风险评估</span>
+              <span class="badge badge-important">重点对比</span>
+            </div>
+            <button class="check-btn" data-check="c-2-2">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>风险评估与资源调查</div>
+            <div class="grid-2">
+              <div class="sub-box">
+                <h4>📋 资源调查</h4>
+                <p style="font-size:14px;">调查<span class="kw">可用应急资源种类和数量</span>（摸清家底：有什么、有多少）。</p>
+              </div>
+              <div class="sub-box">
+                <h4>📊 风险评估</h4>
+                <p style="font-size:14px;">评估<span class="kw">资源满足应急需求的能力和效率</span>（研判缺口：够不够、快不快）。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.3 -->
+        <article class="card" data-id="c-2-3" data-level="know">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">2.3 应急预案的分类与体系流转</span>
+              <span class="badge badge-know">理解体系</span>
+            </div>
+            <button class="check-btn" data-check="c-2-3">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>了解一下，问题不大，比较简单 ｜ 理解一下，明白体系如何流转</div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="sub-box">
+                <h4>📜 法律依据（《突发事件应对法》第26条）</h4>
+                <ul>
+                  <li><strong>国务院</strong>：制定国家<span class="kw">总体应急预案</span>，组织制定国家<span class="kw">专项应急预案</span>；</li>
+                  <li><strong>国务院有关部门</strong>：制定国家<span class="kw">部门应急预案</span>并报国务院备案；</li>
+                  <li><strong>地方各级政府及县级以上有关部门</strong>：结合上级预案与实际制定相应预案并按规定备案。</li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <h4>🏛️ 按制定主体划分（两大类）</h4>
+                <ul>
+                  <li><span class="kw">政府及其部门应急预案</span>：包括总体应急预案、专项应急预案、部门应急预案等；</li>
+                  <li><span class="kw">单位和基层组织应急预案</span>：包括企事业单位、村民委员会、居民委员会、社会组织等编制的应急预案。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 760 275" width="740" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+                <rect x="275" y="6" width="210" height="32" rx="6" fill="#143054"/>
+                <text x="380" y="27" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">国家应急预案体系</text>
+
+                <!-- Group headers -->
+                <rect x="20" y="48" width="120" height="24" rx="5" fill="#dc2626"/>
+                <text x="80" y="64" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">国家应急预案</text>
+                <rect x="165" y="48" width="445" height="24" rx="5" fill="#2563eb"/>
+                <text x="387" y="64" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">地方应急预案（省 → 市 → 县三级联动）</text>
+
+                <!-- Row 1: 总体 -->
+                <rect x="20" y="84" width="120" height="36" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="80" y="106" fill="#991b1b" font-size="12.5" font-weight="700" text-anchor="middle">国家总体应急预案</text>
+
+                <rect x="165" y="84" width="125" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="227" y="106" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">省级总体应急预案</text>
+
+                <rect x="315" y="84" width="125" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="377" y="106" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">市级总体应急预案</text>
+
+                <rect x="465" y="84" width="125" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="527" y="106" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">县级总体应急预案</text>
+
+                <!-- Row 2: 专项 -->
+                <rect x="20" y="136" width="120" height="36" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="80" y="158" fill="#991b1b" font-size="12.5" font-weight="700" text-anchor="middle">国家专项应急预案</text>
+
+                <rect x="165" y="136" width="125" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="227" y="158" fill="#0c4a6e" font-size="12.5" font-weight="700" text-anchor="middle">省级专项应急预案</text>
+
+                <rect x="315" y="136" width="125" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="377" y="158" fill="#0c4a6e" font-size="12.5" font-weight="700" text-anchor="middle">市级专项应急预案</text>
+
+                <rect x="465" y="136" width="125" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="527" y="158" fill="#0c4a6e" font-size="12.5" font-weight="700" text-anchor="middle">县级专项应急预案</text>
+
+                <!-- Row 3: 部门 -->
+                <rect x="20" y="188" width="120" height="36" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="80" y="210" fill="#991b1b" font-size="12.5" font-weight="700" text-anchor="middle">国家部门应急预案</text>
+
+                <rect x="165" y="188" width="125" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+                <text x="227" y="210" fill="#14532d" font-size="12.5" font-weight="700" text-anchor="middle">省级部门应急预案</text>
+
+                <rect x="315" y="188" width="125" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+                <text x="377" y="210" fill="#14532d" font-size="12.5" font-weight="700" text-anchor="middle">市级部门应急预案</text>
+
+                <rect x="465" y="188" width="125" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+                <text x="527" y="210" fill="#14532d" font-size="12.5" font-weight="700" text-anchor="middle">县级部门应急预案</text>
+
+                <!-- Right: 乡镇街道基层 -->
+                <rect x="625" y="95" width="115" height="116" rx="8" fill="#fef3c7" stroke="#d97706"/>
+                <text x="682" y="133" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">乡镇、街道</text>
+                <text x="682" y="153" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">基层自治组织</text>
+                <text x="682" y="173" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">应急预案</text>
+
+                <!-- Bottom: 企事业单位 & 重大活动 -->
+                <rect x="120" y="238" width="210" height="30" rx="6" fill="#f3e8ff" stroke="#7c3aed"/>
+                <text x="225" y="258" fill="#5b21b6" font-size="12.5" font-weight="700" text-anchor="middle">企事业单位应急预案</text>
+
+                <rect x="400" y="238" width="210" height="30" rx="6" fill="#f3e8ff" stroke="#7c3aed"/>
+                <text x="505" y="258" fill="#5b21b6" font-size="12.5" font-weight="700" text-anchor="middle">重大活动应急预案</text>
+
+                <!-- Arrows horizontal -->
+                <path d="M140 102 H165 M290 102 H315 M440 102 H465 M590 102 L625 135" stroke="#64748b" stroke-width="1.6" fill="none"/>
+                <path d="M140 154 H165 M290 154 H315 M440 154 H465 M590 154 H625" stroke="#64748b" stroke-width="1.6" fill="none"/>
+                <path d="M140 206 H165 M290 206 H315 M440 206 H465 M590 206 L625 175" stroke="#64748b" stroke-width="1.6" fill="none"/>
+                <!-- Vertical links -->
+                <path d="M80 120 V136 M80 172 V188 M227 120 V136 M227 172 V188 M377 120 V136 M377 172 V188 M527 120 V136 M527 172 V188" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <path d="M227 224 V238 M527 224 V238 M330 253 H400" stroke="#94a3b8" stroke-width="1.5"/>
+              </svg>
+              <div class="diagram-caption">图 2-1 国家应急预案体系纵横衔接与流转关系图（纵向到底、横向到边）</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.4 -->
+        <article class="card" data-id="c-2-4" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">2.4 预案编制的基本原则（八项原则）</span>
+              <span class="badge badge-core">★ 不定项高频</span>
+            </div>
+            <button class="check-btn" data-check="c-2-4">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>预案编制的基本原则（以下标红 4 项为原 PPT 标红重点）</div>
+            <div class="grid-2">
+              <div class="sub-box">
+                <ul>
+                  <li><strong>合法性</strong>：预案应符合国家相关法律法规和政策要求。</li>
+                  <li><strong>科学性</strong>：预案编制要基于科学研究。</li>
+                  <li><span class="kw">实用性（PPT标红）</span>：预案应针对可能发生的事件，具有实际可操作性。</li>
+                  <li><span class="kw">可操作性（PPT标红）</span>：预案的措施和程序应具体明确，易于理解和执行。</li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <ul>
+                  <li><strong>系统性</strong>：预案应全面考虑事件的各个方面，包括预防、响应、恢复等。</li>
+                  <li><strong>灵活性</strong>：预案应能够适应变化的情况，允许适时调整。</li>
+                  <li><span class="kw">参与性（PPT标红）</span>：预案编制应鼓励多方参与，包括政府、企业、社区和公众。</li>
+                  <li><span class="kw">协调性（PPT标红）</span>：预案应与相关应急预案相衔接，确保行动一致性。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.5 -->
+        <article class="card" data-id="c-2-5" data-level="important">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">2.5 预案内容结构与完整目录</span>
+              <span class="badge badge-important">重点理解</span>
+            </div>
+            <button class="check-btn" data-check="c-2-5">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>整个预案完整目录</div>
+
+            <div class="sub-box" style="margin-bottom:14px;">
+              <h4>🏛️ 国家突发公共事件总体应急预案 · 七大核心框架（课件结构图）</h4>
+              <div class="table-wrap" style="margin-top:8px;">
+                <table>
+                  <thead>
+                    <tr><th style="width:130px;">一级框架</th><th>包含子项</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1. 总则</strong></td><td>编制目的、编制依据、分类分级、适用范围、工作原则、应急预案体系</td></tr>
+                    <tr><td><strong>2. 组织体系</strong></td><td>领导机构、办事机构、工作机构、地方机构（协同对接：<span class="kw-blue">专家组</span>）</td></tr>
+                    <tr><td><strong>3. 运行机制</strong></td><td>
+                      ① <strong>预测与预警</strong>：预测、监测、预警；<br/>
+                      ② <strong>应急处置与救援</strong>：信息报告、先期处置、指挥协调、处置措施、紧急状态、应急结束；<br/>
+                      ③ <strong>恢复与重建</strong>：善后处置、调查与评估、恢复重建；<br/>
+                      ④ <strong>信息发布与舆论引导</strong>
+                    </td></tr>
+                    <tr><td><strong>4. 应急保障</strong></td><td>人力保障、财力保障、物资保障、医疗卫生保障、交通运输保障、人员防护、通信保障、公共设施、科技支撑</td></tr>
+                    <tr><td><strong>5. 监督管理</strong></td><td>预案演练、宣传和培训、责任与奖惩</td></tr>
+                    <tr><td><strong>6. 附则</strong></td><td>预案管理与更新、解释部门、实施时间等</td></tr>
+                    <tr><td><strong>7. 附件</strong></td><td>突发事件分级标准（试行）、专项应急预案目录、部门应急预案目录</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <details open>
+              <summary>📑 预案内容结构 · 12 个关键部分（完整目录明细）</summary>
+              <div class="details-body">
+                <ol class="num-list" style="margin-bottom:0;">
+                  <li><span class="kw-blue">编制说明</span>：阐述预案编制的背景、目的、依据和范围。</li>
+                  <li><span class="kw-blue">应急组织结构和职责</span>：明确应急指挥体系、各参与单位和个人的职责。</li>
+                  <li><span class="kw-blue">风险评估</span>：识别和分析可能发生的突发事件及其风险，评估可能造成的危害程度和影响范围。</li>
+                  <li><span class="kw-blue">预防和应急准备</span>：包括预防措施、应急资源准备、培训和演练计划。</li>
+                  <li><span class="kw-blue">监测和预警</span>：建立监测机制和预警系统，以便及时发现和报告潜在风险。</li>
+                  <li><span class="kw-blue">应急响应和处置</span>：详细描述突发事件发生时的应急行动，包括应急程序、操作流程、资源调配、通讯联络等。</li>
+                  <li><span class="kw-blue">信息发布和通知</span>：制定信息发布策略，确保在突发事件中及时、准确地向公众和内部人员传达信息。</li>
+                  <li><span class="kw-blue">后期处置和恢复</span>：规划事件后的恢复工作，包括人员安置、设施修复和心理援助等。</li>
+                  <li><span class="kw-blue">培训和演练</span>：规定定期进行应急响应培训和演练，以提高应急处置能力。</li>
+                  <li><span class="kw-blue">评估和修订</span>：建立定期评估和修订预案的机制，确保预案的持续适用性和有效性。</li>
+                  <li><span class="kw-blue">附件</span>：包括相关表格、清单、通讯联络表、相关法律法规和标准、其他支持性文件。</li>
+                  <li><span class="kw-blue">附录</span>：可能包括相关研究和分析报告、历史事件案例分析、术语解释等。</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 2.6 -->
+        <article class="card" data-id="c-2-6" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">2.6 预案演练的作用与方法</span>
+              <span class="badge badge-core">★ 核心必背</span>
+            </div>
+            <button class="check-btn" data-check="c-2-6">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>演练的方法，作用</div>
+            <div class="grid-2">
+              <div class="sub-box">
+                <h4>🎯 预案演练的五大作用</h4>
+                <ol class="num-list" style="margin-bottom:0;">
+                  <li><span class="kw">检验预案</span>：查找预案中存在的问题，完善预案，提高实用性和可操作性。</li>
+                  <li><span class="kw">完善准备</span>：检查应急队伍、物资、装备、技术等准备情况，查漏补缺。</li>
+                  <li><span class="kw">锻炼队伍</span>：增强组织/参与单位和人员对预案的熟悉程度，提高处置能力。</li>
+                  <li><span class="kw">磨合机制</span>：明确职责任务，理顺工作关系，完善应急机制。</li>
+                  <li><span class="kw">科普宣教</span>：普及应急知识，提高公众风险防范意识和自救互救能力。</li>
+                </ol>
+              </div>
+              <div class="sub-box">
+                <h4>🔄 预案演练的五步方法（闭环流程）</h4>
+                <ol class="num-list" style="margin-bottom:0;">
+                  <li><span class="kw">计划</span>：明确演练需求，提出演练基本构思和初步安排。</li>
+                  <li><span class="kw">准备</span>：完成策划，编制总体方案及附件，开展培训和预演，做好保障安排。</li>
+                  <li><span class="kw">实施</span>：按总体方案完成各项演练活动，为评估总结收集信息。</li>
+                  <li><span class="kw">评估</span>：评估总结参与单位在应急准备方面的问题和不足，明确改进重点，提出改进计划。</li>
+                  <li><span class="kw">改进</span>：按改进计划实施落实，并对改进效果进行监督检查。</li>
+                </ol>
+              </div>
+            </div>
+            <div class="flow-steps" style="margin-top:12px;">
+              <span class="flow-node"><span class="flow-idx">1</span>计划</span><span class="flow-arrow">→</span>
+              <span class="flow-node"><span class="flow-idx">2</span>准备</span><span class="flow-arrow">→</span>
+              <span class="flow-node"><span class="flow-idx">3</span>实施</span><span class="flow-arrow">→</span>
+              <span class="flow-node"><span class="flow-idx">4</span>评估</span><span class="flow-arrow">→</span>
+              <span class="flow-node"><span class="flow-idx">5</span>改进</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== MODULE 3 ==================== -->
+      <section class="module-section" id="mod-3">
+        <div class="module-header">
+          <span class="module-tag">模块 03</span>
+          <h2>突发事件现场秩序维护与紧急征用权 ★</h2>
+          <span class="module-subtitle">三大现场措施 · 法律紧急征用范围</span>
+        </div>
+
+        <!-- 3.1 -->
+        <article class="card" data-id="c-3-1" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">3.1 突发事件现场秩序维护（三大措施 ★）</span>
+              <span class="badge badge-core">★ 案例+不定项重点</span>
+            </div>
+            <button class="check-btn" data-check="c-3-1">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原PPT标记：</span>带蓝星 ★ 重点章节 —— 01 现场管制措施 · 02 禁止聚众措施 · 03 制止违法犯罪措施</div>
+            <div class="grid-3">
+              <div class="sub-box">
+                <h4>🚧 1. 现场管制措施（5项）</h4>
+                <ol class="num-list" style="margin-bottom:0;">
+                  <li><span class="kw-blue">封闭</span>现场周边地区及相关道路</li>
+                  <li>设置<span class="kw-blue">临时警戒线</span>，划定警戒区域</li>
+                  <li>控制现场<span class="kw-blue">制高点</span>，占据有利地形</li>
+                  <li>实行区域性<span class="kw-blue">临时交通管制</span></li>
+                  <li><span class="kw-blue">查验</span>现场行人身份证件，<span class="kw-blue">盘查</span>嫌疑人员</li>
+                </ol>
+              </div>
+              <div class="sub-box">
+                <h4>📣 2. 禁止聚众措施（5项）</h4>
+                <ol class="num-list" style="margin-bottom:0;">
+                  <li>责令<span class="kw">无关人员</span>立即离开现场</li>
+                  <li>责令<span class="kw">聚集人群</span>立即解散</li>
+                  <li>对<span class="kw">不听警告、质疑滞留</span>现场人员可<span class="kw-blue">强行带离现场</span></li>
+                  <li>对正<span class="kw">预备犯罪、实施犯罪或非法携带凶器、有重大犯罪嫌疑人</span>，依法采取相应强制措施</li>
+                  <li>对<span class="kw">无视警告、拒不离去</span>的人群，可使用<span class="kw-blue">警棍、水枪</span>等必要警用装备强行驱散</li>
+                </ol>
+              </div>
+              <div class="sub-box">
+                <h4>⚖️ 3. 制止违法犯罪措施（3项）</h4>
+                <ol class="num-list" style="margin-bottom:0;">
+                  <li>对<span class="kw">正在预备犯罪、实施犯罪和犯罪后逃跑的</span>，或有伪造、毁灭证据的，或非法携带武器、爆炸物、管制刀具的，或有<span class="kw">重大犯罪嫌疑</span>的人员，可以<span class="kw">先行拘留</span>。</li>
+                  <li>对<span class="kw">现场违法犯罪嫌疑人员</span>进行<span class="kw-blue">人身搜查</span>。</li>
+                  <li>对<span class="kw">可能隐藏犯罪嫌疑人</span>或者藏匿武器、凶器的处所进行<span class="kw-blue">搜查</span>。</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3.2 -->
+        <article class="card" data-id="c-3-2" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">3.2 紧急情况下的征用权（法律依据对比）</span>
+              <span class="badge badge-core">★ 笔记手打必考</span>
+            </div>
+            <button class="check-btn" data-check="c-3-2">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记原文：</span>人民警察法中第13条：交通工具，通讯工具，场地建筑物，在紧急情况之下，人民警察可以征用；依据反恐法、突发事件应对法，还可以征用的包括：单位和个人的设备、设施、物资等财产</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:220px;">法律依据</th>
+                    <th>紧急情况下可征用对象范围</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>《人民警察法》第 13 条</strong></td>
+                    <td><span class="kw">交通工具</span>、<span class="kw">通讯工具</span>、<span class="kw">场地建筑物</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>《反恐怖主义法》<br/>《突发事件应对法》</strong></td>
+                    <td>除上述外，还可以征用：<span class="kw">单位和个人的设备、设施、物资等财产</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="alert-box">⚠️ <strong>命题陷阱提醒：</strong>审题务必看清题干问的是“《人民警察法》第13条”（仅限<strong>交通、通讯、场地建筑物</strong>），还是问“依据《反恐法》《突发事件应对法》”（扩展至<strong>设备、设施、物资等财产</strong>）！</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== MODULE 4 ==================== -->
+      <section class="module-section" id="mod-4">
+        <div class="module-header">
+          <span class="module-tag">模块 04</span>
+          <h2>第四/五章 · 核生化与可疑爆炸装置专项处置</h2>
+          <span class="module-subtitle">沙林毒剂 · 三种射线与穿透力 · 涉爆封控与排爆流程 · 起爆原理</span>
+        </div>
+
+        <!-- 4.1 -->
+        <article class="card" data-id="c-4-1" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">4.1 核生化事件处置：沙林（GB）毒剂 & 三种核辐射射线</span>
+              <span class="badge badge-core">★ 单选/不定项高频</span>
+            </div>
+            <button class="check-btn" data-check="c-4-1">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>沙林毒剂特性，防护 ｜ 自然界中存在的三种射线（包括内照射、外照射） ｜ 不同辐射穿透力</div>
+
+            <div class="grid-2" style="margin-bottom:16px;">
+              <div class="sub-box">
+                <h4>☠️ 沙林（GB）· 理化与毒理特性</h4>
+                <ul>
+                  <li>外观：<span class="kw">无色、无味液体</span>；<span class="kw-blue">易与水混溶</span>；</li>
+                  <li>挥发性：<span class="kw">挥发度大，存留不持久</span>；</li>
+                  <li>散布方式：主要以<span class="kw">气溶胶或蒸气态</span>散布；</li>
+                  <li>症状程度：临床症状严重程度取决于<span class="kw-blue">染毒量</span>；</li>
+                  <li>吸收途径：通过<span class="kw">呼吸道迅速吸收</span>；</li>
+                  <li>发作时间：毒性在<span class="kw-blue">几分钟至几小时内</span>发作，取决于浓度。</li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <h4>🦺 沙林（GB）· 防护与洗消要点</h4>
+                <ul>
+                  <li>液滴未立刻蒸发时有<span class="kw">接触危险</span>，并最终加大呼吸危险程度；</li>
+                  <li><span class="kw">高温环境</span>会增加其毒性（尤其<span class="kw">通过皮肤</span>）；</li>
+                  <li>必备装备：佩戴<span class="kw">防毒面具</span>和<span class="kw">防护服</span>；</li>
+                  <li>应急洗消：若怀疑沙林染毒，应立即对<span class="kw">衣服和皮肤消毒</span>（注意：接触后 <span class="kw">30 分钟</span>内，衣服仍可释放出沙林气体！）。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 style="font-size:15px; margin-bottom:8px;">☢️ 自然界三种射线：照射途径与穿透力对比</h4>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>射线种类</th>
+                    <th>照射危害途径</th>
+                    <th>穿透力排序</th>
+                    <th>有效屏蔽材料</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>α（阿尔法）射线</strong></td>
+                    <td>只有进入人体内部才会造成损伤 → <span class="kw">内照射</span></td>
+                    <td>最弱</td>
+                    <td>一张<span class="kw">纸</span>即可挡住</td>
+                  </tr>
+                  <tr>
+                    <td><strong>β（贝塔）射线</strong></td>
+                    <td><span class="kw">既造成内照射，又造成外照射</span></td>
+                    <td>中等</td>
+                    <td>可穿透纸，<span class="kw">铝</span>板可挡住</td>
+                  </tr>
+                  <tr>
+                    <td><strong>γ（伽玛）射线</strong></td>
+                    <td>主要从人体外对人体造成损伤 → <span class="kw">外照射</span></td>
+                    <td>最强</td>
+                    <td>可穿透纸和铝，需厚<span class="kw">混凝土</span>阻挡</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 680 185" width="660" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+                <!-- Labels -->
+                <text x="65" y="55" fill="#166534" font-size="14" font-weight="700" text-anchor="middle">α 阿尔法射线</text>
+                <text x="65" y="102" fill="#1d4ed8" font-size="14" font-weight="700" text-anchor="middle">β 贝塔射线</text>
+                <text x="65" y="149" fill="#c2410c" font-size="14" font-weight="700" text-anchor="middle">γ 伽玛射线</text>
+
+                <!-- Paper barrier -->
+                <text x="230" y="22" fill="#475569" font-size="13.5" font-weight="700" text-anchor="middle">纸</text>
+                <rect x="223" y="32" width="14" height="138" rx="3" fill="#fef3c7" stroke="#ca8a04" stroke-width="1.5"/>
+
+                <!-- Aluminum barrier -->
+                <text x="390" y="22" fill="#475569" font-size="13.5" font-weight="700" text-anchor="middle">铝</text>
+                <rect x="378" y="32" width="24" height="138" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+
+                <!-- Concrete barrier -->
+                <text x="570" y="22" fill="#475569" font-size="13.5" font-weight="700" text-anchor="middle">混凝土</text>
+                <rect x="542" y="32" width="56" height="138" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+
+                <!-- Alpha arrow (stops at paper) -->
+                <line x1="125" y1="50" x2="213" y2="50" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="222,50 208,42 208,58" fill="#16a34a"/>
+                <text x="307" y="54" fill="#166534" font-size="12.5" font-weight="700" text-anchor="middle">（仅内照射）</text>
+
+                <!-- Beta arrow (passes paper, stops at aluminum) -->
+                <line x1="125" y1="97" x2="368" y2="97" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="377,97 363,89 363,105" fill="#2563eb"/>
+                <text x="472" y="101" fill="#1d4ed8" font-size="12.5" font-weight="700" text-anchor="middle">（内+外照射）</text>
+
+                <!-- Gamma arrow (passes paper & Al, stops inside concrete) -->
+                <line x1="125" y1="144" x2="554" y2="144" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="564,144 550,136 550,152" fill="#ea580c"/>
+                <text x="640" y="148" fill="#c2410c" font-size="12.5" font-weight="700" text-anchor="middle">（外照射）</text>
+              </svg>
+              <div class="diagram-caption">图 4-1 三种电离辐射穿透力对比示意图（纸 → 铝 → 混凝土）</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4.2 -->
+        <article class="card" data-id="c-4-2" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">4.2 可疑爆炸装置的处置：现场封控、14步流程与起爆原理</span>
+              <span class="badge badge-core">★ 核心必背</span>
+            </div>
+            <button class="check-btn" data-check="c-4-2">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>掌握不同爆炸装置起爆原理（同时涵盖现场封控精确距离与处置一般流程）</div>
+
+            <div class="sub-box" style="margin-bottom:14px;">
+              <h4>🚧 1. 现场封控核心要求（必背数字！）</h4>
+              <ul>
+                <li>及时疏散群众和无关人员，撤离路线应尽可能远离可疑爆炸物，对涉爆现场进行封锁和控制；</li>
+                <li>划定现场安全范围，使用醒目标志围控，严禁无关人员进入、不准在附近逗留；对外围道路和路口实施交通管制；</li>
+                <li><strong>警戒半径</strong>：至少在 <span class="kw">80 米以上</span>；大于 <span class="kw">1 公斤梯恩梯（TNT）当量</span>的炸药，警戒半径在 <span class="kw">200 米以上</span>；最好以围观群众看不到处置爆炸装置的距离为宜；</li>
+                <li><strong>绝对禁令</strong>：警戒范围内不准<span class="kw">抽烟、通信联络</span>（防明火及无线电遥控信号引爆）。</li>
+              </ul>
+            </div>
+
+            <div class="sub-box" style="margin-bottom:14px;">
+              <h4>⚙️ 2. 爆炸装置处置的一般流程（14步顺序）</h4>
+              <div class="flow-steps">
+                <span class="flow-node"><span class="flow-idx">1</span>现场封控</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">2</span>现场待命救援</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">3</span>现场访问</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">4</span>现场预处理</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">5</span><span class="kw">架设频率干扰仪</span></span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">6</span>现场观测</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">7</span>现场技术固定</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">8</span>现场搜爆</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">9</span>排爆准备</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">10</span><span class="kw">架设X射线探测器</span></span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">11</span>现场试验</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">12</span>现场处理</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">13</span>转移处理</span><span class="flow-arrow">→</span>
+                <span class="flow-node"><span class="flow-idx">14</span>移交现场</span>
+              </div>
+              <div class="info-box" style="margin-top:10px;">🧠 <strong>阶段分段助记：</strong>封控待命访问 → 预处理+干扰仪+观测+固定 → 搜爆+排爆准备+X射线探测 → 试验+处理+转移+移交。</div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 760 274" width="740" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+                <text x="380" y="22" fill="#dc2626" font-size="16" font-weight="800" text-anchor="middle">爆炸装置的类型与起爆机构分类</text>
+
+                <!-- Root bracket -->
+                <path d="M12 132 H26 V80 H42 M26 132 V183 H42" stroke="#64748b" stroke-width="1.8" fill="none"/>
+
+                <!-- Col 1: 火起爆 / 电起爆 -->
+                <rect x="42" y="62" width="114" height="36" rx="7" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="99" y="85" fill="#991b1b" font-size="13.5" font-weight="700" text-anchor="middle">火起爆装置</text>
+
+                <rect x="42" y="165" width="114" height="36" rx="7" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="99" y="188" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">电起爆装置</text>
+
+                <!-- Col 2: 单一机构 / 组合机构 -->
+                <path d="M156 183 H178 V120 H198 M178 183 V232 H198" stroke="#64748b" stroke-width="1.8" fill="none"/>
+
+                <rect x="198" y="102" width="100" height="36" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="248" y="125" fill="#0c4a6e" font-size="13" font-weight="700" text-anchor="middle">单一机构</text>
+
+                <rect x="198" y="214" width="132" height="38" rx="7" fill="#f3e8ff" stroke="#7c3aed"/>
+                <text x="264" y="238" fill="#5b21b6" font-size="12.5" font-weight="700" text-anchor="middle">组合机构（复合机构）</text>
+
+                <!-- Col 3: 普通机构 / 特殊机构 -->
+                <path d="M298 120 H322 V62 H342 M322 120 V155 H342" stroke="#64748b" stroke-width="1.8" fill="none"/>
+
+                <rect x="342" y="44" width="164" height="34" rx="7" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="424" y="66" fill="#14532d" font-size="12.5" font-weight="700" text-anchor="middle">普通机构 —— 按钮开关</text>
+
+                <rect x="342" y="138" width="94" height="34" rx="7" fill="#fef3c7" stroke="#d97706"/>
+                <text x="389" y="160" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">特殊机构</text>
+
+                <!-- Col 4: 7 special mechanisms -->
+                <path d="M436 155 H462 M462 92 V248 M462 92 H480 M462 118 H480 M462 144 H480 M462 170 H480 M462 196 H480 M462 222 H480 M462 248 H480" stroke="#64748b" stroke-width="1.6" fill="none"/>
+
+                <g font-size="12.5" font-weight="700" fill="#1e293b">
+                  <rect x="480" y="80" width="90" height="23" rx="5" fill="#fff7ed" stroke="#f97316"/>
+                  <text x="525" y="96" text-anchor="middle">拉发</text>
+
+                  <rect x="480" y="106" width="90" height="23" rx="5" fill="#fff7ed" stroke="#f97316"/>
+                  <text x="525" y="122" text-anchor="middle">松发</text>
+
+                  <rect x="480" y="132" width="90" height="23" rx="5" fill="#fff7ed" stroke="#f97316"/>
+                  <text x="525" y="148" text-anchor="middle">压发</text>
+
+                  <rect x="480" y="158" width="90" height="23" rx="5" fill="#fff7ed" stroke="#f97316"/>
+                  <text x="525" y="174" text-anchor="middle">振动</text>
+
+                  <rect x="480" y="184" width="90" height="23" rx="5" fill="#fff7ed" stroke="#f97316"/>
+                  <text x="525" y="200" text-anchor="middle">定时</text>
+
+                  <rect x="480" y="210" width="90" height="23" rx="5" fill="#fff7ed" stroke="#f97316"/>
+                  <text x="525" y="226" text-anchor="middle">遥控</text>
+
+                  <rect x="480" y="236" width="90" height="23" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+                  <text x="525" y="252" fill="#991b1b" text-anchor="middle">传感器</text>
+                </g>
+
+                <!-- Col 5: 4 sensors -->
+                <path d="M570 248 H596 M596 174 V254 M596 174 H614 M596 201 H614 M596 228 H614 M596 254 H614" stroke="#dc2626" stroke-width="1.6" fill="none"/>
+                <g font-size="12.5" font-weight="700" fill="#991b1b">
+                  <rect x="614" y="162" width="118" height="23" rx="5" fill="#fef2f2" stroke="#ef4444"/>
+                  <text x="673" y="178" text-anchor="middle">光控传感器</text>
+                  <rect x="614" y="189" width="118" height="23" rx="5" fill="#fef2f2" stroke="#ef4444"/>
+                  <text x="673" y="205" text-anchor="middle">声控传感器</text>
+                  <rect x="614" y="216" width="118" height="23" rx="5" fill="#fef2f2" stroke="#ef4444"/>
+                  <text x="673" y="232" text-anchor="middle">磁控传感器</text>
+                  <rect x="614" y="242" width="118" height="23" rx="5" fill="#fef2f2" stroke="#ef4444"/>
+                  <text x="673" y="258" text-anchor="middle">温控传感器</text>
+                </g>
+              </svg>
+              <div class="diagram-caption">图 4-2 爆炸装置类型与起爆原理树状图（传感器四大类：光、声、磁、温）</div>
+            </div>
+
+            <div class="sub-box">
+              <h4>🧨 3. 起爆机构核心要点速记</h4>
+              <ul>
+                <li><strong>按起爆方式</strong>分为：<span class="kw">火起爆装置</span>、<span class="kw">电起爆装置</span>；</li>
+                <li><strong>电起爆装置</strong>分为：<span class="kw-blue">单一机构</span> 与 <span class="kw-blue">组合机构（复合机构）</span>；</li>
+                <li><strong>单一机构</strong>细分为：<span class="kw-blue">普通机构（按钮开关）</span> 与 <span class="kw-blue">特殊机构</span>（<span class="kw">拉发、松发、压发、振动、定时、遥控、传感器</span>）；</li>
+                <li><strong>传感器起爆</strong>四大触发源：<span class="kw">光控、声控、磁控、温控</span>。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== MODULE 5 ==================== -->
+      <section class="module-section" id="mod-5">
+        <div class="module-header">
+          <span class="module-tag">模块 05</span>
+          <h2>突发事件信息发布、舆情与媒体管理</h2>
+          <span class="module-subtitle">信息发布作用 · 正/负面新闻 · 现场媒体处置</span>
+        </div>
+
+        <!-- 5.1 -->
+        <article class="card" data-id="c-5-1" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">5.1 信息发布的作用 & 现场正/负面新闻</span>
+              <span class="badge badge-core">★ 不定项高频</span>
+            </div>
+            <button class="check-btn" data-check="c-5-1">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="sub-box" style="margin-bottom:14px;">
+              <h4>📢 一、信息发布的概念与两大作用</h4>
+              <p style="font-size:13.8px; margin-bottom:8px;"><strong>概念：</strong>是指人与人之间<span class="kw-blue">转移信息的过程</span>，简称沟通，有时称为交往、交流、人际沟通等。</p>
+              <ol class="num-list" style="margin-bottom:0;">
+                <li>使社会公众<span class="kw">正确认识突发事件</span>；</li>
+                <li>增进突发事件<span class="kw">相关主体之间的理解</span>。</li>
+              </ol>
+            </div>
+
+            <div class="grid-2">
+              <div class="sub-box">
+                <h4>✅ 现场正面新闻的六大作用</h4>
+                <div class="tag-row">
+                  <span class="tag-pill"><span class="kw-blue">确认信息</span></span>
+                  <span class="tag-pill"><span class="kw-blue">通报情况</span></span>
+                  <span class="tag-pill"><span class="kw-blue">防谣辟谣</span></span>
+                  <span class="tag-pill"><span class="kw-blue">引导认识</span></span>
+                  <span class="tag-pill"><span class="kw-blue">警示提醒</span></span>
+                  <span class="tag-pill"><span class="kw-blue">鼓舞教育</span></span>
+                </div>
+              </div>
+              <div class="sub-box">
+                <h4>⚠️ 现场负面新闻（概念 · 特点 · 危害）</h4>
+                <ul>
+                  <li><strong>概念</strong>：具有新闻价值，但有悖于社会和谐稳定、有悖于公众追求和理想目标的事实（如人为事故、自然灾害、犯罪行为、社会丑恶现象等）。</li>
+                  <li><strong>四大特点</strong>：<span class="kw">背向性、冲突性、刺激性、突发性</span>。</li>
+                  <li><strong>两大危害</strong>：① 对<span class="kw">社会秩序的破坏与瓦解</span>；② 对<span class="kw">社会消极情绪的煽动</span>。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5.2 -->
+        <article class="card" data-id="c-5-2" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">5.2 信息发布的现场处置 —— 媒体与围观群众管理措施</span>
+              <span class="badge badge-core">★ 核心必背</span>
+            </div>
+            <button class="check-btn" data-check="c-5-2">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提示：</span>政府统一进行管理</div>
+            <ol class="num-list">
+              <li><strong>把握尺度（“两不能”）</strong>：面对媒体和公众的采访、拍摄、提问，<span class="kw">既不能听任其在现场进行无限制的采访拍摄，也不能简单地进行卡封堵塞</span>。</li>
+              <li><strong>疏导机制（“三方式”）</strong>：应当通过在<span class="kw">警戒线外设立新闻联络点</span>、<span class="kw">安排专门发言人</span>、<span class="kw">适时召开新闻发布会</span>等方式正确处理与媒体的公共关系。</li>
+              <li><strong>职责分工（“一统一”）</strong>：新闻发布工作，由<span class="kw">政府统一部署</span>，<span class="kw">公安机关参与协调</span>。</li>
+            </ol>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== MODULE 6 ==================== -->
+      <section class="module-section" id="mod-6">
+        <div class="module-header">
+          <span class="module-tag">模块 06</span>
+          <h2>必背拓展要点与书本补充批注</h2>
+          <span class="module-subtitle">十六字总要求 · 书本第143页 · 心肺复苏操作</span>
+        </div>
+
+        <!-- 6.1 -->
+        <article class="card" data-id="c-6-1" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">6.1 习近平总书记 2017 年重要指示（总要求）</span>
+              <span class="badge badge-core">★ 单选送分题</span>
+            </div>
+            <button class="check-btn" data-check="c-6-1">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记原文：</span>习近平总书记2017：对党忠诚，服务人民，执法公正，纪律严明</div>
+            <div class="motto-banner">
+              <div class="motto-year">习近平总书记 2017 年对公安工作提出的“十六字”总要求</div>
+              <div class="motto-text"><span class="kw" style="color:#fff;">对党忠诚 · 服务人民 · 执法公正 · 纪律严明</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6.2 -->
+        <article class="card" data-id="c-6-2" data-level="core">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">6.2 书本第 143 页重点补充批注</span>
+              <span class="badge badge-core">★ 笔记高亮标注</span>
+            </div>
+            <button class="check-btn" data-check="c-6-2">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记高亮「书本」：</span>143页 —— 第一点前补充：风险评估、事态研判与信息报送</div>
+            <p>翻阅教材<strong>第 143 页</strong>，在原有第一点之前务必补充记忆前置环节：</p>
+            <div class="tag-row" style="margin-top:10px;">
+              <span class="tag-pill red"><span class="kw">① 风险评估</span></span>
+              <span class="tag-pill red"><span class="kw">② 事态研判</span></span>
+              <span class="tag-pill red"><span class="kw">③ 信息报送</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6.3 -->
+        <article class="card" data-id="c-6-3" data-level="important">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-title">6.3 心肺复苏（CPR）正确操作手法</span>
+              <span class="badge badge-supplement">笔记点名 + 标准参数速查</span>
+            </div>
+            <button class="check-btn" data-check="c-6-3">○ 标记已掌握</button>
+          </div>
+          <div class="card-body">
+            <div class="note-cue"><span class="note-cue-label">📝 原笔记提醒：</span>心肺复苏正确操作手法（原图无对应 PPT，下方按国家/AHA 通用急救标准补充核心考点参数供备考速查）</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th style="width:170px;">考核维度</th><th>标准操作规范（成人基础生命支持）</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>抢救黄金时间</strong></td><td>心脏骤停后 <span class="kw">4~6 分钟</span>（黄金 4 分钟）</td></tr>
+                  <tr><td><strong>判断与呼救</strong></td><td>确认环境安全 → 轻拍双肩、大声呼唤判断意识 → 5~10 秒内检查呼吸与颈动脉搏动 → 立即呼叫 120 并取 AED</td></tr>
+                  <tr><td><strong>操作顺序</strong></td><td><span class="kw">C - A - B</span>（C 胸外按压 → A 开放气道 → B 人工呼吸）</td></tr>
+                  <tr><td><strong>按压部位</strong></td><td><span class="kw">胸骨中下 1/3 交界处</span>（两乳头连线中点），患者仰卧于硬质平面</td></tr>
+                  <tr><td><strong>按压手法</strong></td><td>双手掌根重叠、十指相扣、掌根紧贴胸壁、双臂伸直垂直向下用力，每次按压后让胸廓充分回弹</td></tr>
+                  <tr><td><strong>按压深度</strong></td><td><span class="kw">5 ~ 6 厘米</span>（成人）</td></tr>
+                  <tr><td><strong>按压频率</strong></td><td><span class="kw">100 ~ 120 次/分钟</span></td></tr>
+                  <tr><td><strong>开放气道</strong></td><td>仰头抬颏法（怀疑颈椎损伤用推举下颌法），清除口腔异物</td></tr>
+                  <tr><td><strong>按压与通气比</strong></td><td><span class="kw">30 : 2</span>（30 次胸外按压 + 2 次人工呼吸，每次吹气约 1 秒见胸廓隆起）</td></tr>
+                  <tr><td><strong>循环评估</strong></td><td>每完成 <span class="kw">5 个循环</span>（约 2 分钟）重新评估呼吸与脉搏</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== INTERACTIVE QUIZ ==================== -->
+      <section class="module-section" id="mod-quiz">
+        <div class="module-header">
+          <span class="module-tag">考前验收</span>
+          <h2>高频易错自测题（10题实战演练）</h2>
+          <span class="module-subtitle">覆盖单选 + 不定项 · 提交即看解析</span>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="quiz-footer">
+          <button class="btn active" id="submitQuizBtn">✓ 提交批改并查看解析</button>
+          <button class="btn" id="resetQuizBtn">↺ 重置重新作答</button>
+          <span class="quiz-score" id="quizScore"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  // ====== 1. Persistence: Mastered Cards ======
+  const STORAGE_KEY = 'police_emergency_mastered_v1';
+  let masteredSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+  const cards = Array.from(document.querySelectorAll('.card[data-id]'));
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+
+  function syncMasteredUI() {
+    cards.forEach(card => {
+      const id = card.dataset.id;
+      const btn = card.querySelector('.check-btn');
+      const isDone = masteredSet.has(id);
+      card.classList.toggle('mastered', isDone);
+      if (btn) btn.textContent = isDone ? '✓ 已掌握' : '○ 标记已掌握';
+    });
+    const total = cards.length;
+    const done = cards.filter(c => masteredSet.has(c.dataset.id)).length;
+    progressText.textContent = `${done} / ${total} 考点`;
+    progressFill.style.width = `${Math.round((done / total) * 100)}%`;
+    applyFilters();
+  }
+
+  document.querySelectorAll('.check-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.check;
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+      syncMasteredUI();
+    });
+  });
+
+  // ====== 2. Search & Filter ======
+  let currentFilter = 'all';
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const emptyState = document.getElementById('emptyState');
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    searchClear.style.display = q ? 'block' : 'none';
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const level = card.dataset.level;
+      const isMastered = masteredSet.has(card.dataset.id);
+      let matchFilter = true;
+      if (currentFilter === 'unmastered') matchFilter = !isMastered;
+      else if (currentFilter !== 'all') matchFilter = level === currentFilter;
+
+      const text = card.innerText.toLowerCase();
+      const matchSearch = !q || text.includes(q);
+
+      const show = matchFilter && matchSearch;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount++;
+    });
+
+    // Hide module sections if all their cards are hidden
+    document.querySelectorAll('.module-section').forEach(sec => {
+      if (sec.id === 'mod-quiz') return;
+      const secCards = sec.querySelectorAll('.card[data-id]');
+      const anyVisible = Array.from(secCards).some(c => !c.classList.contains('hidden'));
+      sec.style.display = anyVisible ? '' : 'none';
+    });
+
+    emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    applyFilters();
+    searchInput.focus();
+  });
+
+  document.querySelectorAll('#filterPills .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentFilter = pill.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  // ====== 3. Cloze Memorization Mode ======
+  const clozeBtn = document.getElementById('clozeBtn');
+  clozeBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('cloze-mode');
+    clozeBtn.classList.toggle('active', on);
+    clozeBtn.textContent = on ? '👁️ 显示答案' : '🙈 挖空背诵';
+    if (!on) {
+      document.querySelectorAll('.kw.revealed, .kw-blue.revealed').forEach(el => el.classList.remove('revealed'));
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('cloze-mode')) return;
+    if (e.target.classList.contains('kw') || e.target.classList.contains('kw-blue')) {
+      e.target.classList.toggle('revealed');
+    }
+  });
+
+  // ====== 4. Dark / Light Theme ======
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('police_theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️ 日间';
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('police_theme', 'light');
+      themeBtn.textContent = '🌙 夜间';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('police_theme', 'dark');
+      themeBtn.textContent = '☀️ 日间';
+    }
+  });
+
+  // ====== 5. Mobile Sidebar & Scroll Spy ======
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('backdrop');
+  const menuBtn = document.getElementById('menuBtn');
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('open');
+  }
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    backdrop.classList.toggle('open');
+  });
+  backdrop.addEventListener('click', closeSidebar);
+
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  navLinks.forEach(link => link.addEventListener('click', closeSidebar));
+
+  const sections = Array.from(document.querySelectorAll('.module-section'));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+      }
+    });
+  }, { rootMargin: '-18% 0px -65% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // ====== 6. Mini Quiz Engine (10 High-Frequency Questions) ======
+  const quizData = [
+    {
+      type: '单选',
+      multi: false,
+      q: '1. 突发事件分为Ⅰ、Ⅱ、Ⅲ、Ⅳ四个等级，关于等级划分与严重性程度的关系，下列正确的是（  ）。',
+      opts: ['A. 成正比，Ⅳ级最严重', 'B. 成反比，Ⅰ级最严重（特别重大）', 'C. 无对应关系，按发生时间划分', 'D. Ⅲ级由省级政府主导控制'],
+      ans: [1],
+      exp: '四个等级序号与严重程度成反比：Ⅰ级（特别重大）最严重，Ⅳ级（一般）最轻；Ⅲ级（较大）动用市级部门力量控制。'
+    },
+    {
+      type: '单选',
+      multi: false,
+      q: '2. 我国突发事件应急体系“一案三制”中的“三制”是指（  ）。',
+      opts: ['A. 体制、机制、法制', 'B. 预案、体制、法制', 'C. 制度、机制、管制', 'D. 指挥制、责任制、保障制'],
+      ans: [0],
+      exp: '“一案三制”指：一案（应急预案），三制（应急管理体制、运行机制、法制）。'
+    },
+    {
+      type: '单选',
+      multi: false,
+      q: '3. 根据《突发事件应对法》分类，“食品安全和职业危害”“动物疫情”属于哪一类突发事件？（  ）',
+      opts: ['A. 自然灾害事件', 'B. 事故灾难事件', 'C. 公共卫生事件', 'D. 社会安全事件'],
+      ans: [2],
+      exp: '公共卫生事件包括：传染病疫情、群体性不明原因疾病、食品安全和职业危害、动物疫情、其他严重影响公众健康和生命安全的事件。'
+    },
+    {
+      type: '不定项',
+      multi: true,
+      q: '4. 依据《人民警察法》第13条，在紧急情况下人民警察可以优先征用的是（  ）。',
+      opts: ['A. 交通工具', 'B. 通讯工具', 'C. 场地建筑物', 'D. 单位和个人的普通商品物资'],
+      ans: [0, 1, 2],
+      exp: '注意区分！《人民警察法》第13条明确规定的是“交通工具、通讯工具、场地建筑物”；而“单位和个人的设备、设施、物资等财产”是依据《反恐法》《突发事件应对法》的扩展征用范围。'
+    },
+    {
+      type: '单选',
+      multi: false,
+      q: '5. 自然界中存在 α、β、γ 三种射线，其中既造成内照射、又造成外照射，且可用铝板挡住的是（  ）。',
+      opts: ['A. α（阿尔法）射线', 'B. β（贝塔）射线', 'C. γ（伽玛）射线', 'D. X 射线'],
+      ans: [1],
+      exp: 'α 射线仅内照射（纸可挡）；β 射线既内照射又外照射（铝可挡）；γ 射线主要外照射（需混凝土挡）。'
+    },
+    {
+      type: '单选',
+      multi: false,
+      q: '6. 可疑爆炸装置现场封控时，一般警戒半径至少应在（  ）以上；大于 1 公斤 TNT 当量的炸药，警戒半径应在（  ）以上。',
+      opts: ['A. 50米；150米', 'B. 80米；200米', 'C. 100米；300米', 'D. 80米；150米'],
+      ans: [1],
+      exp: '警戒半径至少在 80 米以上；大于 1 公斤梯恩梯当量的炸药，警戒半径在 200 米以上，且警戒范围内不准抽烟、通信联络。'
+    },
+    {
+      type: '不定项',
+      multi: true,
+      q: '7. 关于沙林（GB）毒剂的特性与防护，下列说法正确的有（  ）。',
+      opts: ['A. 无色、无味液体，易与水混溶', 'B. 挥发度大，存留不持久，主要通过呼吸道迅速吸收', 'C. 高温环境会增加其通过皮肤的毒性', 'D. 接触后 30 分钟内，染毒衣服仍可释放出沙林气体'],
+      ans: [0, 1, 2, 3],
+      exp: '以上四项均完全符合课件关于沙林（GB）的特性与防护描述，应佩戴防毒面具和防护服并立即消毒衣服与皮肤。'
+    },
+    {
+      type: '不定项',
+      multi: true,
+      q: '8. 下列属于爆炸装置“特殊机构”中传感器起爆方式的有（  ）。',
+      opts: ['A. 光控', 'B. 声控', 'C. 磁控', 'D. 温控'],
+      ans: [0, 1, 2, 3],
+      exp: '特殊机构包括拉发、松发、压发、振动、定时、遥控和传感器，其中传感器细分为光控、声控、磁控、温控四类。'
+    },
+    {
+      type: '不定项',
+      multi: true,
+      q: '9. 关于突发事件现场负面新闻的特点，下列正确的有（  ）。',
+      opts: ['A. 背向性', 'B. 冲突性', 'C. 刺激性', 'D. 突发性'],
+      ans: [0, 1, 2, 3],
+      exp: '现场负面新闻的四大特点：背向性、冲突性、刺激性、突发性；两大危害：破坏瓦解社会秩序、煽动社会消极情绪。'
+    },
+    {
+      type: '单选',
+      multi: false,
+      q: '10. 突发事件现场新闻发布工作的领导与协同关系是（  ）。',
+      opts: ['A. 公安机关统一部署，政府参与协调', 'B. 政府统一部署，公安机关参与协调', 'C. 现场媒体自主采访发布，公安负责警戒', 'D. 一律卡封堵塞，待事件结束后统一通报'],
+      ans: [1],
+      exp: '新闻发布工作由政府统一部署、公安机关参与协调；面对媒体既不能无限制听任，也不能简单卡封堵塞，应在警戒线外设新闻联络点。'
+    }
+  ];
+
+  const quizContainer = document.getElementById('quizContainer');
+  const userAnswers = quizData.map(() => new Set());
+  let submitted = false;
+
+  function renderQuiz() {
+    quizContainer.innerHTML = quizData.map((item, qi) => {
+      const optsHtml = item.opts.map((opt, oi) => {
+        let cls = 'quiz-opt';
+        const picked = userAnswers[qi].has(oi);
+        const isCorrect = item.ans.includes(oi);
+        if (!submitted) {
+          if (picked) cls += ' selected';
+        } else {
+          if (isCorrect) cls += ' correct';
+          else if (picked && !isCorrect) cls += ' wrong';
+        }
+        return `<div class="${cls}" data-q="${qi}" data-o="${oi}">
+          <span>${item.multi ? (picked ? '☑' : '☐') : (picked ? '◉' : '○')}</span>
+          <span>${opt}</span>
+        </div>`;
+      }).join('');
+
+      return `<div class="quiz-item">
+        <div class="quiz-q"><span class="quiz-type">${item.type}</span><span>${item.q}</span></div>
+        <div class="quiz-options">${optsHtml}</div>
+        <div class="quiz-explain ${submitted ? 'show' : ''}"><strong>解析：</strong>${item.exp}</div>
+      </div>`;
+    }).join('');
+
+    quizContainer.querySelectorAll('.quiz-opt').forEach(el => {
+      el.addEventListener('click', () => {
+        if (submitted) return;
+        const qi = Number(el.dataset.q);
+        const oi = Number(el.dataset.o);
+        if (quizData[qi].multi) {
+          if (userAnswers[qi].has(oi)) userAnswers[qi].delete(oi);
+          else userAnswers[qi].add(oi);
+        } else {
+          userAnswers[qi].clear();
+          userAnswers[qi].add(oi);
+        }
+        renderQuiz();
+      });
+    });
+  }
+
+  document.getElementById('submitQuizBtn').addEventListener('click', () => {
+    submitted = true;
+    let right = 0;
+    quizData.forEach((item, qi) => {
+      const picked = [...userAnswers[qi]].sort().join(',');
+      const ans = [...item.ans].sort().join(',');
+      if (picked === ans) right++;
+    });
+    document.getElementById('quizScore').textContent = `本次得分：${right} / ${quizData.length} 题正确`;
+    renderQuiz();
+  });
+
+  document.getElementById('resetQuizBtn').addEventListener('click', () => {
+    submitted = false;
+    userAnswers.forEach(s => s.clear());
+    document.getElementById('quizScore').textContent = '';
+    renderQuiz();
+  });
+
+  // Init
+  syncMasteredUI();
+  renderQuiz();
+</script>
+</body>
+</html>

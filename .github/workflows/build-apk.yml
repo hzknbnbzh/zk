@@ -1,8 +1,8 @@
-name: Build Android APK
+name: Build Android APK (Public Safety & Policing)
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ public-safety ]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: 编译轻舟刷题安卓 APK
+    name: 编译轻舟刷题·公共安全与警务专版 APK
     runs-on: ubuntu-latest
 
     steps:
@@ -33,13 +33,13 @@ jobs:
             android/**/*.gradle*
             android/gradle/wrapper/gradle-wrapper.properties
 
-      - name: 安装依赖并同步题库与前端资源到安卓工程
+      - name: 安装依赖并同步题库与复习手册到安卓工程
         run: |
           npm install
           npm run prepare:web
           npx cap sync android
 
-      - name: 编译安卓 APK（兼容华为 HarmonyOS / EMUI 及各品牌安卓）
+      - name: 编译安卓 APK（独立包名 com.qingzhou.quiz.safety，与原版共存）
         run: |
           cd android
           chmod +x gradlew
@@ -48,27 +48,30 @@ jobs:
       - name: 重命名 APK 产物
         run: |
           mkdir -p release-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk "release-output/QingZhou-Quiz-Android.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-output/QingZhou-Quiz-PublicSafety.apk"
           ls -lh release-output/
 
       - name: 上传 Workflow 构建产物（Artifact）
         uses: actions/upload-artifact@v4
         with:
-          name: qingzhou-quiz-android-apk
-          path: release-output/QingZhou-Quiz-Android.apk
+          name: qingzhou-quiz-public-safety-apk
+          path: release-output/QingZhou-Quiz-PublicSafety.apk
           retention-days: 30
 
-      - name: 发布到 GitHub Releases（华为手机可直接点链接下载安装，免解压）
+      - name: 发布到独立 GitHub Release（不覆盖原工科版 latest）
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: 轻舟刷题 · 安卓安装包（全题库 + PLC S7-1200 全套12题独立图集）
+          tag_name: public-safety-latest
+          name: 轻舟刷题·警务专版（公共安全管理 255 题 + 突发事件处置警务 + 原版复习手册）
           body: |
-            ### 华为 / 安卓手机及平板安装说明
-            1. 在手机/平板浏览器打开本页面，直接点击下方 **`QingZhou-Quiz-Android.apk`** 下载安装。
-            2. 内置 **4 套专项题库**（C 语言 860 题 + 电力电子期末简答 18 题 + 电力电子计算与作图 9 题含 13 张高清图 + 工程伦理 60 题）+ **西门子 S7-1200 PLC 全套 12 题独立图集**（24 张高清接线图与梯形图，支持独立 Tab 查看与一键全屏缩放）。
-            3. 支持平板横屏全屏分栏、可收缩答题卡、背题左右双题并排、滚轮切题及点击看大图。
-          files: release-output/QingZhou-Quiz-Android.apk
-          make_latest: true
+            ### 华为 / 安卓手机及平板安装说明（独立安装包，可与原工科版共存）
+            1. 在手机/平板浏览器打开本页面，直接点击下方 **`QingZhou-Quiz-PublicSafety.apk`** 下载安装。
+            2. 内置纯净双科题库（不含旧工科题库）：
+               - **《公共安全管理》255 题**（单选 160 + 多选 50 + 判断 8 + 填空 7 + 简答 18 + 论述 6 + 案例 6，含 96 题历史错题标签与详解）
+               - **《突发事件处置警务》31 题**（10 道高频易错自测题 + 6 大模块 21 张核心考点背诵卡）
+            3. 内置独立 **「复习手册」** 模块，可一键切换查阅两份原版交互复习手册（10 章精讲、8 组数字速记、13 组易混辨析、96 道历史错题表、21 张精讲卡挖空背诵与流程图）。
+            4. 独立包名 `com.qingzhou.quiz.safety`，与原版 `com.qingzhou.quiz` 互不冲突、可同机共存。
+          files: release-output/QingZhou-Quiz-PublicSafety.apk
+          make_latest: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

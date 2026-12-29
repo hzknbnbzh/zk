@@ -1,7 +1,7 @@
 {
   "name": "qingzhou-quiz-app",
   "version": "1.0.0",
-  "description": "轻舟刷题 - 安卓移动端通用刷题软件（含策未来 C 语言 860 题库）",
+  "description": "轻舟刷题·警务专版（内置公共安全管理 255 题 + 突发事件处置警务 31 题与双科原版复习手册）",
   "private": true,
   "scripts": {
     "prepare:web": "node scripts/prepare-web.js",

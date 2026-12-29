@@ -17,7 +17,8 @@
     manageSearch: '',
     manageType: 'all',
     manageLimit: 50,
-    atlasLoaded: false,
+    activeHandbook: 'safety',
+    handbookLoaded: { safety: false, policing: false },
     atlasFullscreen: false,
     session: null,
     autoNextTimer: null
@@ -250,12 +251,47 @@
     else if (ui.activeTab === 'atlas') ensureAtlasLoaded();
   }
 
-  function ensureAtlasLoaded() {
-    const iframe = $('#atlas-iframe');
-    if (!iframe) return;
-    if (!ui.atlasLoaded) {
-      iframe.src = './assets/plc-atlas/index.html';
-      ui.atlasLoaded = true;
+  const HANDBOOK_CONFIG = {
+    safety: {
+      iframeId: '#hb-iframe-safety',
+      btnId: '#btn-hb-safety',
+      url: './assets/handbooks/public-safety.html'
+    },
+    policing: {
+      iframeId: '#hb-iframe-policing',
+      btnId: '#btn-hb-policing',
+      url: './assets/handbooks/emergency-policing.html'
+    }
+  };
+
+  function ensureAtlasLoaded(targetKey) {
+    const key = targetKey && HANDBOOK_CONFIG[targetKey] ? targetKey : ui.activeHandbook;
+    ui.activeHandbook = key;
+
+    Object.keys(HANDBOOK_CONFIG).forEach((k) => {
+      const cfg = HANDBOOK_CONFIG[k];
+      const iframe = $(cfg.iframeId);
+      const btn = $(cfg.btnId);
+      const isActive = k === key;
+      if (btn) {
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      }
+      if (iframe) {
+        iframe.classList.toggle('hidden', !isActive);
+      }
+    });
+
+    const activeCfg = HANDBOOK_CONFIG[key];
+    const activeIframe = $(activeCfg.iframeId);
+    if (activeIframe && !ui.handbookLoaded[key]) {
+      const inlineMap = global.__INLINE_HANDBOOKS__;
+      if (inlineMap && typeof inlineMap[key] === 'string' && inlineMap[key].length > 0) {
+        activeIframe.srcdoc = inlineMap[key];
+      } else {
+        activeIframe.src = activeCfg.url;
+      }
+      ui.handbookLoaded[key] = true;
     }
   }
 
@@ -2638,12 +2674,31 @@
     $('#btn-quick-favorites').addEventListener('click', () => switchTab('favorites'));
     $('#btn-home-add-q').addEventListener('click', () => openQuestionEditorModal(store.state.activeBankId, null));
     $('#btn-home-import').addEventListener('click', openImportModal);
-    const openAtlasHomeBtn = $('#btn-home-open-atlas');
-    if (openAtlasHomeBtn) {
-      openAtlasHomeBtn.addEventListener('click', () => {
+    const openHbSafetyBtn = $('#btn-home-open-hb-safety');
+    if (openHbSafetyBtn) {
+      openHbSafetyBtn.addEventListener('click', () => {
+        ui.activeHandbook = 'safety';
         switchTab('atlas');
+        ensureAtlasLoaded('safety');
         setAtlasFullscreen(true);
       });
+    }
+    const openHbPolicingBtn = $('#btn-home-open-hb-policing');
+    if (openHbPolicingBtn) {
+      openHbPolicingBtn.addEventListener('click', () => {
+        ui.activeHandbook = 'policing';
+        switchTab('atlas');
+        ensureAtlasLoaded('policing');
+        setAtlasFullscreen(true);
+      });
+    }
+    const hbSafetyTabBtn = $('#btn-hb-safety');
+    if (hbSafetyTabBtn) {
+      hbSafetyTabBtn.addEventListener('click', () => ensureAtlasLoaded('safety'));
+    }
+    const hbPolicingTabBtn = $('#btn-hb-policing');
+    if (hbPolicingTabBtn) {
+      hbPolicingTabBtn.addEventListener('click', () => ensureAtlasLoaded('policing'));
     }
     const atlasFsBtn = $('#btn-atlas-fullscreen');
     if (atlasFsBtn) {

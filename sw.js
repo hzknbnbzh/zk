@@ -1,18 +1,17 @@
-const CACHE_NAME = 'qingzhou-quiz-v12';
+const CACHE_NAME = 'qingzhou-quiz-public-safety-v1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/icon.svg',
-  './assets/plc-atlas/index.html',
+  './assets/handbooks/public-safety.html',
+  './assets/handbooks/emergency-policing.html',
   './css/style.css',
   './vendor/xlsx.full.min.js',
   './vendor/qrcode.js',
   './js/sampleBanks.js',
-  './js/ceweilaiCBank.js',
-  './js/powerElectronicsBank.js',
-  './js/peCalcDrawBank.js',
-  './js/engineeringEthicsBank.js',
+  './js/publicSafetyBank.js',
+  './js/emergencyPolicingBank.js',
   './js/store.js',
   './js/io.js',
   './js/app.js'

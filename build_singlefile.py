@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-将轻舟刷题所有静态资源（CSS、SheetJS、QRCode、业务 JS、图标）打包为单个离线 HTML 文件，
-方便直接发送到手机（微信/QQ/AirDrop）或部署到任意静态空间。
+将轻舟刷题·警务专版所有静态资源（CSS、SheetJS、QRCode、公管与警务双题库、双科原版复习手册、图标）
+打包为单个离线 HTML 文件，方便直接发送到手机（微信/QQ/AirDrop）离线完整使用。
 """
 
 import base64
+import json
 import os
 import re
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DIST_DIR = os.path.join(APP_DIR, "dist")
-OUTPUT_FILE = os.path.join(DIST_DIR, "轻舟刷题-单文件离线版.html")
+OUTPUT_FILE = os.path.join(DIST_DIR, "轻舟刷题-公共安全与警务-单文件离线版.html")
 
 
 def read_text(rel_path):
@@ -21,7 +22,7 @@ def read_text(rel_path):
 
 def escape_script_tag(js_code):
     # Prevent accidental </script> termination inside inline scripts
-    return js_code.replace("</script>", "<\\/script>")
+    return js_code.replace("</script>", "<\\/script>").replace("</SCRIPT>", "<\\/SCRIPT>")
 
 
 def build():
@@ -42,37 +43,32 @@ def build():
         f"<style>\n{css}\n</style>",
     )
 
+    # Embed both standalone review handbooks for 100% offline srcdoc rendering
+    inline_handbooks = {
+        "safety": read_text("assets/handbooks/public-safety.html"),
+        "policing": read_text("assets/handbooks/emergency-policing.html"),
+    }
+    hb_json = escape_script_tag(json.dumps(inline_handbooks, ensure_ascii=False))
+    inline_hb_script = f"<script>\nwindow.__INLINE_HANDBOOKS__ = {hb_json};\n</script>\n"
+
     # Inline scripts in exact load order
     script_files = [
         "./vendor/xlsx.full.min.js",
         "./vendor/qrcode.js",
         "./js/sampleBanks.js",
-        "./js/ceweilaiCBank.js",
-        "./js/powerElectronicsBank.js",
-        "./js/peCalcDrawBank.js",
-        "./js/engineeringEthicsBank.js",
+        "./js/publicSafetyBank.js",
+        "./js/emergencyPolicingBank.js",
         "./js/store.js",
         "./js/io.js",
         "./js/app.js",
     ]
-    for src in script_files:
+    for idx, src in enumerate(script_files):
         rel = src.lstrip("./")
         content = escape_script_tag(read_text(rel))
-        # Embed diagram PNGs as data URIs for the standalone single-file HTML
-        if rel == "js/peCalcDrawBank.js":
-            diag_dir = os.path.join(APP_DIR, "assets", "pe-diagrams")
-            if os.path.isdir(diag_dir):
-                for fname in sorted(os.listdir(diag_dir)):
-                    if fname.endswith(".png"):
-                        with open(os.path.join(diag_dir, fname), "rb") as imgf:
-                            b64 = base64.b64encode(imgf.read()).decode("ascii")
-                        content = content.replace(
-                            f"assets/pe-diagrams/{fname}",
-                            f"data:image/png;base64,{b64}",
-                        )
         tag = f'<script src="{src}"></script>'
         assert tag in html, f"Expected tag not found: {tag}"
-        html = html.replace(tag, f"<script>\n{content}\n</script>", 1)
+        prefix = inline_hb_script if idx == 0 else ""
+        html = html.replace(tag, f"{prefix}<script>\n{content}\n</script>", 1)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(html)

@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'qingzhou_quiz_state_v1';
+  const STORAGE_KEY = 'qingzhou_quiz_public_safety_v1';
 
   const TYPE_LABELS = {
     single: '单选题',

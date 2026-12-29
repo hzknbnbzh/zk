@@ -1,6 +1,6 @@
 {
-  "appId": "com.qingzhou.quiz",
-  "appName": "轻舟刷题",
+  "appId": "com.qingzhou.quiz.safety",
+  "appName": "轻舟刷题·警务",
   "webDir": "www",
   "android": {
     "allowMixedContent": true,
