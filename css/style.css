@@ -718,6 +718,11 @@ button {
   transition: transform 0.14s ease, box-shadow 0.18s ease;
 }
 
+.atlas-banner-card.atlas-banner-order {
+  background: linear-gradient(135deg, #3B1D5E 0%, #5B2C86 100%);
+  box-shadow: 0 8px 22px rgba(59, 29, 94, 0.22);
+}
+
 .atlas-banner-card.atlas-banner-policing {
   background: linear-gradient(135deg, #0F4C5C 0%, #1B6B7A 100%);
   box-shadow: 0 8px 22px rgba(15, 76, 92, 0.22);
@@ -3081,6 +3086,12 @@ button {
     width: 38px;
     height: 38px;
     font-size: 16.5px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .handbook-banners-grid.handbook-banners-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

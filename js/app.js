@@ -17,8 +17,8 @@
     manageSearch: '',
     manageType: 'all',
     manageLimit: 50,
-    activeHandbook: 'safety',
-    handbookLoaded: { safety: false, policing: false },
+    activeHandbook: 'order',
+    handbookLoaded: { order: false, safety: false, policing: false },
     atlasFullscreen: false,
     session: null,
     autoNextTimer: null
@@ -252,6 +252,11 @@
   }
 
   const HANDBOOK_CONFIG = {
+    order: {
+      iframeId: '#hb-iframe-order',
+      btnId: '#btn-hb-order',
+      url: './assets/handbooks/public-order-cases.html'
+    },
     safety: {
       iframeId: '#hb-iframe-safety',
       btnId: '#btn-hb-safety',
@@ -2674,6 +2679,15 @@
     $('#btn-quick-favorites').addEventListener('click', () => switchTab('favorites'));
     $('#btn-home-add-q').addEventListener('click', () => openQuestionEditorModal(store.state.activeBankId, null));
     $('#btn-home-import').addEventListener('click', openImportModal);
+    const openHbOrderBtn = $('#btn-home-open-hb-order');
+    if (openHbOrderBtn) {
+      openHbOrderBtn.addEventListener('click', () => {
+        ui.activeHandbook = 'order';
+        switchTab('atlas');
+        ensureAtlasLoaded('order');
+        setAtlasFullscreen(true);
+      });
+    }
     const openHbSafetyBtn = $('#btn-home-open-hb-safety');
     if (openHbSafetyBtn) {
       openHbSafetyBtn.addEventListener('click', () => {
@@ -2691,6 +2705,10 @@
         ensureAtlasLoaded('policing');
         setAtlasFullscreen(true);
       });
+    }
+    const hbOrderTabBtn = $('#btn-hb-order');
+    if (hbOrderTabBtn) {
+      hbOrderTabBtn.addEventListener('click', () => ensureAtlasLoaded('order'));
     }
     const hbSafetyTabBtn = $('#btn-hb-safety');
     if (hbSafetyTabBtn) {

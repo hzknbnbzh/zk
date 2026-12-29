@@ -11,7 +11,7 @@ import re
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DIST_DIR = os.path.join(APP_DIR, "dist")
-OUTPUT_FILE = os.path.join(DIST_DIR, "轻舟刷题-公共安全与警务-单文件离线版.html")
+OUTPUT_FILE = os.path.join(DIST_DIR, "轻舟刷题-警务三科合一-单文件离线版.html")
 
 
 def read_text(rel_path):
@@ -43,8 +43,9 @@ def build():
         f"<style>\n{css}\n</style>",
     )
 
-    # Embed both standalone review handbooks for 100% offline srcdoc rendering
+    # Embed all three standalone review handbooks for 100% offline srcdoc rendering
     inline_handbooks = {
+        "order": read_text("assets/handbooks/public-order-cases.html"),
         "safety": read_text("assets/handbooks/public-safety.html"),
         "policing": read_text("assets/handbooks/emergency-policing.html"),
     }
@@ -56,6 +57,7 @@ def build():
         "./vendor/xlsx.full.min.js",
         "./vendor/qrcode.js",
         "./js/sampleBanks.js",
+        "./js/publicOrderCasesBank.js",
         "./js/publicSafetyBank.js",
         "./js/emergencyPolicingBank.js",
         "./js/store.js",

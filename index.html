@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="轻舟刷题·警务">
   <meta name="format-detection" content="telephone=no">
-  <title>轻舟刷题·警务 · 公共安全管理与突发事件处置警务</title>
+  <title>轻舟刷题·警务 · 治安查处 / 公共安全 / 突发事件警务</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="apple-touch-icon" href="./assets/icon.svg">
   <link rel="manifest" href="./manifest.json">
@@ -29,7 +29,7 @@
         </div>
         <div class="brand-text">
           <strong>轻舟刷题·警务</strong>
-          <span>公管 · 警务专版</span>
+          <span>三科合一专版</span>
         </div>
       </div>
 
@@ -247,7 +247,21 @@
             <button class="btn btn-soft" id="btn-home-import" type="button">导入 Excel / CSV / JSON</button>
           </div>
 
-          <div class="handbook-banners-grid">
+          <div class="handbook-banners-grid handbook-banners-3">
+            <button class="atlas-banner-card atlas-banner-order" id="btn-home-open-hb-order" type="button">
+              <div class="atlas-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/>
+                  <path d="M9 12h6M12 9v6"/>
+                </svg>
+              </div>
+              <div class="atlas-banner-body">
+                <strong>《治安案件查处》A/B 卷考前手册</strong>
+                <span>高频数字表 · 办案红线 · 调解论述 · 4大案例 · 处罚决定书模板</span>
+              </div>
+              <span class="atlas-banner-cta">进入手册 →</span>
+            </button>
+
             <button class="atlas-banner-card" id="btn-home-open-hb-safety" type="button">
               <div class="atlas-banner-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -398,8 +412,9 @@
                 </svg>
               </button>
               <div class="handbook-seg-switch" role="tablist" aria-label="切换复习手册">
-                <button class="hb-seg-btn active" id="btn-hb-safety" data-hb="safety" type="button" role="tab" aria-selected="true">公共安全手册</button>
-                <button class="hb-seg-btn" id="btn-hb-policing" data-hb="policing" type="button" role="tab" aria-selected="false">突发事件警务</button>
+                <button class="hb-seg-btn active" id="btn-hb-order" data-hb="order" type="button" role="tab" aria-selected="true">治安查处</button>
+                <button class="hb-seg-btn" id="btn-hb-safety" data-hb="safety" type="button" role="tab" aria-selected="false">公共安全</button>
+                <button class="hb-seg-btn" id="btn-hb-policing" data-hb="policing" type="button" role="tab" aria-selected="false">突发警务</button>
               </div>
             </div>
             <div class="atlas-bar-actions">
@@ -407,7 +422,8 @@
             </div>
           </div>
           <div class="atlas-frame-wrap">
-            <iframe id="hb-iframe-safety" class="atlas-iframe" title="公共安全管理 · 期末复习手册与 255 题交互刷题系统" src="about:blank"></iframe>
+            <iframe id="hb-iframe-order" class="atlas-iframe" title="治安案件查处 · A/B卷高频考点精讲与备考手册" src="about:blank"></iframe>
+            <iframe id="hb-iframe-safety" class="atlas-iframe hidden" title="公共安全管理 · 期末复习手册与 255 题交互刷题系统" src="about:blank"></iframe>
             <iframe id="hb-iframe-policing" class="atlas-iframe hidden" title="突发事件处置警务 · 分类考点精讲与备考交互笔记" src="about:blank"></iframe>
           </div>
         </section>
@@ -514,6 +530,7 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/qrcode.js"></script>
   <script src="./js/sampleBanks.js"></script>
+  <script src="./js/publicOrderCasesBank.js"></script>
   <script src="./js/publicSafetyBank.js"></script>
   <script src="./js/emergencyPolicingBank.js"></script>
   <script src="./js/store.js"></script>

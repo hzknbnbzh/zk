@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>治安案件查处 · A/B卷高频考点精讲与备考手册</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --navy: #1e3a5f;
+      --navy-soft: #e0eaf5;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --navy: #93c5fd;
+      --navy-soft: rgba(59, 130, 246, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 14.5px;
+      padding-bottom: 48px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    [data-theme="dark"] .topbar { background: rgba(30, 41, 59, 0.92); }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 160px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 30px 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--blue); }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+    .search-clear.show { display: inline; }
+
+    .toolbar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 14px 2px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1b365d 0%, #2b5876 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(27, 54, 93, 0.22);
+    }
+    .hero h1 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { font-size: 13px; color: rgba(255, 255, 255, 0.88); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .stat-box strong { display: block; font-size: 15px; }
+    .stat-box span { font-size: 11.5px; color: rgba(255, 255, 255, 0.82); }
+
+    .quick-nav {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .qnav-a {
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .qnav-a:hover { border-color: var(--blue); color: var(--blue); }
+
+    .section-hdr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-tag {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .section-hdr h2 { font-size: 16.5px; font-weight: 800; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card.mastered { border-left: 4px solid var(--green); opacity: 0.88; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .card-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .card-title { font-weight: 800; font-size: 15px; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .badge-a { background: var(--blue-soft); color: var(--blue); }
+    .badge-b { background: var(--red-soft); color: var(--red); }
+    .badge-both { background: var(--purple-soft); color: var(--purple); }
+    .badge-num { background: var(--amber-soft); color: var(--amber); }
+
+    .check-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-btn.done {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .card ul { padding-left: 18px; margin: 6px 0; }
+    .card li { margin: 4px 0; }
+
+    .kw {
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+    .kw-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+    body.cloze-on .kw:not(.revealed),
+    body.cloze-on .kw-blue:not(.revealed) {
+      background: #1e293b;
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+    }
+    [data-theme="dark"] body.cloze-on .kw:not(.revealed),
+    [data-theme="dark"] body.cloze-on .kw-blue:not(.revealed) {
+      background: #cbd5e1;
+      color: transparent;
+    }
+
+    .tip-box {
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .law-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 480px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    .sub-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .sub-box h4 { font-size: 13.5px; margin-bottom: 5px; color: var(--navy); }
+
+    .template-doc {
+      background: var(--surface-alt);
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .template-doc .doc-title {
+      text-align: center;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .template-doc .doc-no {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .hidden { display: none !important; }
+    .progress-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="搜索考点（如：4000、约束带、辅警、听证、调解、蔡某、24小时）..." />
+      <button id="searchClear" class="search-clear" type="button">×</button>
+    </div>
+    <div class="toolbar-btns">
+      <button id="clozeBtn" class="btn" type="button" title="遮盖关键词背诵，点击黑块可偷看">🙈 挖空背诵</button>
+      <button id="themeBtn" class="btn" type="button">🌙 夜间</button>
+    </div>
+    <span class="progress-line" id="progressText">掌握 0 / 16</span>
+  </header>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="pill active" data-filter="all" type="button">全部模块</button>
+    <button class="pill" data-filter="both" type="button">★ A/B 共同核心</button>
+    <button class="pill" data-filter="a" type="button">A 卷重点</button>
+    <button class="pill" data-filter="b" type="button">B 卷重点</button>
+    <button class="pill" data-filter="unmastered" type="button">未掌握</button>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <h1>治安案件查处 · A/B 卷考前一体化复习手册</h1>
+      <p>完整整合 A 卷讲义、手写 1203 真题批注与 B 卷全部核心考点，统一校准至新《治安管理处罚法》及《公安机关办理行政案件程序规定》课堂口径，支持关键词挖空背诵与掌握打卡。</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>单选 + 多选 + 情境</strong><span>A/B 卷客观题全覆盖</span></div>
+        <div class="stat-box"><strong>听证范围 + 治安调解</strong><span>A 卷简答 &amp; B 卷论述</span></div>
+        <div class="stat-box"><strong>4 大核心案例</strong><span>赌博 / 盗窃 / 饭店 / 机关冲突</span></div>
+        <div class="stat-box"><strong>处罚决定书模板</strong><span>8 要素顺序口诀直接套用</span></div>
+      </div>
+    </section>
+
+    <nav class="quick-nav">
+      <a class="qnav-a" href="#sec-nums">01 高频数字铁律</a>
+      <a class="qnav-a" href="#sec-basic">02 原则管辖与法益</a>
+      <a class="qnav-a" href="#sec-proc">03 办案程序红线</a>
+      <a class="qnav-a" href="#sec-punish">04 裁量听证与执行</a>
+      <a class="qnav-a" href="#sec-qual">05 高频行为定性</a>
+      <a class="qnav-a" href="#sec-essay">06 简答与论述背诵</a>
+      <a class="qnav-a" href="#sec-cases">07 四大案例分析</a>
+      <a class="qnav-a" href="#sec-doc">08 处罚决定书模板</a>
+    </nav>
+
+    <!-- ==================== 01 高频数字铁律 ==================== -->
+    <div class="section-hdr" id="sec-nums"><span class="sec-tag">模块 01</span><h2>新《治安管理处罚法》必背数字与期限速查表</h2></div>
+    <article class="card" data-id="po-01" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">1.1 一表背完所有金额、时间、年龄陷阱</span>
+          <span class="badge badge-num">必背数字</span>
+          <span class="badge badge-both">A/B 通考</span>
+        </div>
+        <button class="check-btn" data-check="po-01" type="button">○ 掌握</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>考点项目</th><th>现行课堂口径（新法）</th><th>常见干扰项 / 陷阱提醒</th></tr></thead>
+          <tbody>
+            <tr><td>当场处罚（简易程序）</td><td>警告或 <span class="kw">500 元以下</span>罚款；<span class="kw-blue">24 小时内</span>报所属公安机关备案</td><td>旧法 200 元；当场处罚<strong>不能省略</strong>口头告知与听取陈述申辩</td></tr>
+            <tr><td>派出所决定权限（第109条）</td><td>警告、<span class="kw">1000 元以下</span>罚款（B卷：狗咬人罚 500 可用派出所名义）</td><td>旧法 500 元；拘留与超 1000 元罚款须县级以上公安机关决定</td></tr>
+            <tr><td>听证门槛（第117条）</td><td>吊销许可证件、<span class="kw">4000 元以上</span>罚款、责令停业整顿、可能拘留的未成年人</td><td>B卷嫖娼拘留 10 天罚 1500 <strong>不能听证</strong>；A卷罚 3000 也不听证</td></tr>
+            <tr><td>听证申请与受理期限</td><td>告知后 <span class="kw">3 日内</span>申请；公安机关收到后 <span class="kw">2 日内</span>决定是否受理</td><td>放弃后在法定期限内又申请的<strong>应当受理</strong>；可委托 1~2 名代理人</td></tr>
+            <tr><td>传唤询问查证期限</td><td>一般不超过 <span class="kw">8 小时</span>；情况复杂可能拘留不超过 <span class="kw">24 小时</span></td><td>不得连续传唤变相拘禁；26 小时明显违法</td></tr>
+            <tr><td>行政拘留期限</td><td>分 1~5 日、5~10 日、10~15 日；单次最高 <span class="kw">15 日</span>，合并最长不超 <span class="kw">20 日</span></td><td>多行为分别决定、合并执行</td></tr>
+            <tr><td>不属于管辖移送 / 决定书送达</td><td>不属本单位管辖 <span class="kw">24 小时内</span>移送；无法当场宣告的 <span class="kw">2 日内</span>送达</td><td>次日送达决定书<strong>合法</strong>，不是程序错误！</td></tr>
+            <tr><td>罚款缴纳与加处</td><td>收到决定书起 <span class="kw">15 日内</span>缴纳；逾期每日加处 <span class="kw-blue">3%</span> 罚款</td><td>确有困难可批准暂缓或分期，<strong>绝不能</strong>少缴、免缴、打折</td></tr>
+            <tr><td>暂缓拘留担保与变动报告</td><td>担保人不履责罚 <span class="kw">3000 元以下</span>；保证金每日 <span class="kw">200 元</span>；变动 <span class="kw">24 小时内</span>报告</td><td>变动报告陷阱：是 24 小时，<strong>不是 48 小时</strong>！</td></tr>
+            <tr><td>行政复议与行政诉讼</td><td>复议期限 <span class="kw">60 日</span>（找本级政府）；直接行政诉讼 <span class="kw">6 个月</span></td><td>不是必须先复议；复议可口头申请；诉讼不是 3 个月</td></tr>
+            <tr><td>体育比赛“足球流氓”禁入</td><td>责令 <span class="kw">6 个月至 1 年</span>（A卷笔记曾写 12 个月）不得进入同类赛场</td><td>违禁进入的当场<strong>强行带离</strong>，可处 5 日以下拘留或 1000 元以下罚款</td></tr>
+            <tr><td>未成年人年龄界线</td><td>不满 14 不罚；14~18 <span class="kw">应当</span>从轻减轻；询问/告知不满 <span class="kw">18 周岁</span>通知监护人</td><td>旧法询问为 16 周岁，新法/1203 练习卷统一强调 18 周岁</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- ==================== 02 原则、管辖与法益 ==================== -->
+    <div class="section-hdr" id="sec-basic"><span class="sec-tag">模块 02</span><h2>法律依据、基本原则、法益分类与管辖</h2></div>
+    <article class="card" data-id="po-02" data-tag="a">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">2.1 法律依据与治安管理处罚五项基本原则</span>
+          <span class="badge badge-a">A 卷单选 1-2</span>
+        </div>
+        <button class="check-btn" data-check="po-02" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>法律依据：</strong>√ <span class="kw-blue">《治安管理处罚法》</span>、<span class="kw-blue">《行政处罚法》</span>；× 《治安管理处罚条例》（2005 年前旧法已废止）。</li>
+        <li><strong>五大基本原则（书 P10-12，常出三对一错）：</strong>
+          ① <span class="kw">行为与处罚法定</span>；② <span class="kw">以事实为依据、行为与处罚相当（过罚相当）</span>；③ <span class="kw">公开、公正</span>；④ <span class="kw">尊重和保障人权</span>；⑤ <span class="kw">教育与处罚相结合</span>。
+        </li>
+      </ul>
+    </article>
+
+    <article class="card" data-id="po-03" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">2.2 五类侵害法益辨析 &amp; 案件管辖规则</span>
+          <span class="badge badge-both">A 卷单选 3/8/多选 10 · B 卷</span>
+        </div>
+        <button class="check-btn" data-check="po-03" type="button">○ 掌握</button>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>五类侵犯法益（书 P17 高频辨析）</h4>
+          <ul>
+            <li><strong>扰乱公共秩序：</strong>寻衅滋事、结伙斗殴（广场斗殴）、派出所殴打民警/阻碍执法。</li>
+            <li><strong>妨害公共安全：</strong>非法携带管制器具、危险物质管理违法等。</li>
+            <li><strong>侵犯人身权利：</strong>殴打他人、故意伤害、强制猥亵、侮辱、侵犯隐私、长期虐待/遗弃、<strong>私拆他人信件</strong>（B卷✓）、驱使动物伤害他人。</li>
+            <li><strong>侵犯财产权利：</strong>盗窃、诈骗、哄抢、抢夺、敲诈勒索、故意损毁公私财物（注：抢劫主要侵害财产、次要侵害人身）。</li>
+            <li><strong>妨害社会管理：</strong>遛狗不拴绳咬人、旅店不登记、黄赌毒、收购/窝藏赃物。</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>案件管辖 &amp; 治安纠纷边界</h4>
+          <ul>
+            <li><strong>一般管辖：</strong>违法行为发生地为主，居住地公安机关可管辖（如打架、扰乱秩序）。</li>
+            <li><strong>专属管辖（黄赌毒）：</strong><span class="kw">卖淫嫖娼、赌博、吸毒</span><strong>只能由行为发生地</strong>公安机关管辖，居住地不管！（便于取证、一锅端、源头治理）。</li>
+            <li><strong>旅店业监管边界：</strong>不登记/不报危险品/不报通缉犯归公安罚；<span class="kw-blue">节假日哄抬物价</span>归市场监管局管。</li>
+            <li><strong>治安纠纷边界（B卷）：</strong>宅基地纠纷（× 民事/土地行政）；<span class="kw">私拆信件</span>（✓ 治安违法）；鼻子打出血未达轻伤（✓ 治安案件）。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 03 办案程序红线 ==================== -->
+    <div class="section-hdr" id="sec-proc"><span class="sec-tag">模块 03</span><h2>办案程序铁律（受案 / 辅警 / 传唤 / 检查 / 扣押 / 证据）</h2></div>
+    <article class="card" data-id="po-04" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">3.1 受案移送 &amp; 辅警职权绝对红线（《程序规定》第 52 条）</span>
+          <span class="badge badge-both">A/B 卷案例必考</span>
+        </div>
+        <button class="check-btn" data-check="po-04" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>受案来源：</strong>报案、控告、举报、群众扭送、违法嫌疑人主动投案（以及上级交办、其他机关移送）。</li>
+        <li><strong>受案处理：</strong>属本单位管辖→制作<span class="kw-blue">受案登记表</span>和<span class="kw-blue">受案回执</span>并交报案人；不属本单位管辖→先紧急控制嫌疑人/保护现场，并在 <span class="kw">24 小时内</span>移送有管辖权单位并告知；不属治安违法的告知并说明理由。</li>
+        <li><strong>辅警“能做 vs 严禁”：</strong>
+          <ul>
+            <li>√ <strong>1 名民警带领 + 全程录音录像</strong>可做辅助工作：<span class="kw-blue">接报案登记、受案登记、信息采集、调解协助、送达法律文书</span>。</li>
+            <li>× <strong>绝对禁止</strong>：单独执法、办理案件、<span class="kw">询问、调查取证、检查、勘验、辨认、传唤、扣押、实施强制措施、作出处罚决定</span>（必须 <span class="kw">2 名以上</span>人民警察办理！）。</li>
+          </ul>
+        </li>
+      </ul>
+    </article>
+
+    <article class="card" data-id="po-05" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">3.2 传唤、询问查证与证据采信规则</span>
+          <span class="badge badge-both">A 卷 9/19 · B 卷必考</span>
+        </div>
+        <button class="check-btn" data-check="po-05" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>对象红线（B卷）：</strong>只能传唤违法嫌疑人，<span class="kw">证人绝对不能传唤</span>（只能通知或上门询问）；报假警称自己偷单车可依法<span class="kw-blue">传唤询问</span>。</li>
+        <li><strong>口头传唤 vs 强制传唤：</strong>现场发现违法嫌疑人，出示<span class="kw-blue">人民警察证</span>可口头传唤并在笔录注明；仅对<span class="kw">无正当理由不接受或逃避传唤</span>的可强制传唤（<strong>未抗拒不得强制传唤</strong>，仅因“不配合”不得直接戴手铐/用警械！）。</li>
+        <li><strong>告知与通知（高频坑）：</strong>将传唤的<span class="kw">原因和依据</span>告知被传唤人本人；将传唤的<span class="kw">原因和处所</span>及时通知其家属（不是只通知家属，也不是把依据通知家属！）。</li>
+        <li><strong>询问场所与用语：</strong>必须在公安机关<span class="kw">办案场所（询问室）</span>个别询问并全程同步录音录像，不得在派出所办公室询问；行政案件一律用<span class="kw">“询问”</span>不用“讯问”。</li>
+        <li><strong>证据排除与补强：</strong>
+          <ul>
+            <li>一律排除：殴打、刑讯逼供、威胁、引诱、欺骗等非法方法取得的证据；<strong>只有本人陈述无其他证据</strong>不能处罚；无本人陈述但其他证据充分可以处罚。</li>
+            <li>瑕疵可补强：个别询问多人但记录时间有误、笔录漏签后补签（注：未个别询问、醉酒/昏迷状态取证<strong>不可补强</strong>）。</li>
+            <li>笔录签字须写明：“以上笔录我看过（向我宣读过），与我说的相符”。</li>
+          </ul>
+        </li>
+      </ul>
+    </article>
+
+    <article class="card" data-id="po-06" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">3.3 检查、扣押、收缴、追缴与善意第三人</span>
+          <span class="badge badge-both">A 卷核心 · B 卷吸毒/刀具</span>
+        </div>
+        <button class="check-btn" data-check="po-06" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>入户检查公民住所（如赌博案）：</strong>必须 <span class="kw">2 名以上民警</span> + 出示<span class="kw">人民警察证 + 县级以上公安机关开具的检查证</span> + 制作检查笔录（检查人、被检查人、见证人签名）。赌博不属于“确有必要立即检查”例外。</li>
+        <li><strong>安全检查 / 人身检查：</strong>对查获到案嫌疑人安全检查不需要检查证；现场发现吸毒需<span class="kw-blue">搜集作案工具、人身检查、请求支援带回派出所</span>，<strong>不能当场处罚</strong>；检查女性身体由女性工作人员进行。</li>
+        <li><strong>现场刀具/赌资赌具先扣押后收缴：</strong>现场查获管制刀具、赌具赌资必须先依法<span class="kw">扣押</span>（开具扣押决定书与清单），<strong>不得未经法定程序当场收缴或销毁</strong>；事后依法收缴违禁品、赌具赌资、本人所有作案工具。</li>
+        <li><strong>追缴与善意第三人：</strong>违法所得财物依法<span class="kw-blue">追缴</span>退还被害人；随身携带合法借款/无关手机<span class="kw">不得扣押、收缴或追缴</span>；<span class="kw">善意第三人</span>不知情取得的合法还债款项<strong>不得追缴</strong>，只能向违法行为人追缴或责令退赔。</li>
+      </ul>
+    </article>
+
+    <!-- ==================== 04 裁量、听证与执行 ==================== -->
+    <div class="section-hdr" id="sec-punish"><span class="sec-tag">模块 04</span><h2>处罚裁量、告知听证与执行（暂缓 / 终结 / 强戒）</h2></div>
+    <article class="card" data-id="po-07" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">4.1 治安处罚种类、从轻/从重与未成年人不执行拘留</span>
+          <span class="badge badge-both">A 卷多选 2-4/12 · B 卷</span>
+        </div>
+        <button class="check-btn" data-check="po-07" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>五类治安管理处罚：</strong>警告、罚款、行政拘留、吊销公安机关发放的许可证件、限期出境/驱逐出境。<strong>不属于治安处罚：</strong><span class="kw">训诫</span>（B卷）、收缴赌资（强制措施）、司法拘留、刑事拘留、食药消防拘留。</li>
+        <li><strong>特殊主体裁量（必考“应当 vs 可以”）：</strong>
+          已满 14 不满 18 周岁→<span class="kw">应当</span>从轻或减轻；不满 14 周岁→不予处罚责令监护人严加管教；精神病人/智力残疾人不能辨认或控制自己行为→不予处罚；盲人、又聋又哑→<span class="kw">可以</span>从轻、减轻或不予处罚。
+        </li>
+        <li><strong>从轻/减轻/不予处罚（第20条）：</strong>情节轻微；主动消除或减轻违法后果；取得被害人谅解；主动投案如实陈述；立功表现。</li>
+        <li><strong>从重处罚（第22条，含手写新法修正）：</strong>有较严重后果；教唆、胁迫、诱骗他人；对报案人/控告人/举报人/证人打击报复；<span class="kw">六个月内曾受过治安管理处罚或一年内因同类违法受两次以上公安行政处罚</span>（A卷旧笔记写三个月/一年，手写明确修正为此口径）；阻碍民警执法；冒充军警招摇撞骗；涉未成年人淫秽/吸毒；刑罚执行完毕3年内或缓刑期间违法。</li>
+        <li><strong>四类应当拘留但不执行拘留（第23条）：</strong>① 已满 14 不满 16 ② 已满 16 不满 18 初次违法 ③ 70 周岁以上 ④ <span class="kw">怀孕或哺乳自己不满 1 周岁婴儿</span>。注意：①②③ 情节严重、影响恶劣的<strong>可以执行</strong>；④ <strong>无论多严重均不执行</strong>！</li>
+      </ul>
+    </article>
+
+    <article class="card" data-id="po-08" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">4.2 处罚前告知、暂缓拘留担保、终结执行与强戒不折抵</span>
+          <span class="badge badge-both">A 卷 13/14/18 · B 卷</span>
+        </div>
+        <button class="check-btn" data-check="po-08" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>告知阶段权利（处罚决定作出前）：</strong>仅有<span class="kw">陈述权、申辩权</span>（符合听证条件的还有<span class="kw">听证权</span>）；此时<strong>没有</strong>复议权、诉讼权！不得因陈述申辩或听证加重处罚。</li>
+        <li><strong>暂缓执行行政拘留条件：</strong>① 依法申请行政复议或提起行政诉讼（或参加高考/子女出生/近亲属病危死亡等法定情形）② 提出<span class="kw-blue">担保人</span>或交纳每日 <span class="kw">200 元保证金</span> ③ <span class="kw">暂缓执行不致发生社会危险</span>，经公安机关批准。</li>
+        <li><strong>担保人 4 条件（1203 案例2）：</strong>① 与本案无牵连 ② 享有政治权利、人身自由未受限制 ③ 在当地有常住户口和固定住所 ④ 有能力履行担保义务。不履责处 <span class="kw">3000 元以下</span>罚款。</li>
+        <li><strong>终结强制执行（《程序规定》第211条）：</strong><span class="kw-blue">人死了</span>（无遗产无义务承担人）、<span class="kw-blue">公司没了</span>（法人终止无财产）、<span class="kw-blue">标的灭失</span>、决定被撤销。</li>
+        <li><strong>调查结束 4 种处理（第113条）：</strong>依法处罚、不予处罚、涉嫌犯罪移送追刑责、有其他违法同时通知或移送主管机关。</li>
+        <li><strong>先拘留再强制隔离戒毒（B卷）：</strong>行政拘留是<span class="kw-blue">行政处罚</span>，强制隔离戒毒是<span class="kw-blue">行政强制/教育矫治措施</span>，性质不同，<span class="kw">不可以折抵</span>！</li>
+      </ul>
+    </article>
+
+    <!-- ==================== 05 高频行为定性与情境 ==================== -->
+    <div class="section-hdr" id="sec-qual"><span class="sec-tag">模块 05</span><h2>高频行为定性与 B 卷实战情境要点</h2></div>
+    <article class="card" data-id="po-09" data-tag="both">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">5.1 必背易混行为定性清单</span>
+          <span class="badge badge-both">A/B 卷高频</span>
+        </div>
+        <button class="check-btn" data-check="po-09" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>连续犯 vs 继续犯：</strong>多次同性质盗窃 = <span class="kw-blue">连续犯</span>（按一案累计情节）；非法拘禁持续一定时间 = <span class="kw-blue">继续犯</span>（短暂拘禁不构成）。</li>
+        <li><strong>非法侵入住宅：</strong>未经同意进入并<span class="kw">拒不退出</span>（入户盗窃定盗窃、入室打人定殴打他人、紧急避险不违法）。</li>
+        <li><strong>养犬 4 种定性（第89条）：</strong>犬吠扰民→制造噪音干扰生活；电梯放任恐吓→放任动物恐吓；遛狗不栓咬人→未采取安全措施致伤害（妨害社会管理）；驱使狗咬人→<span class="kw">殴打他人/故意伤害</span>（侵犯人身权利）。</li>
+        <li><strong>阻碍执行职务（第61条）：</strong>阻碍<span class="kw">人民警察</span>执法→从重处罚；阻碍辅警/消防车/单纯冲闯警戒带→不当然从重；特种车含警车、消防车、救护车、工程抢险车。</li>
+        <li><strong>寻衅滋事 4 表现（第30条）：</strong>结伙斗殴/随意殴打；追逐拦截；强拿硬要或任意损毁占用公私财物；其他无故侵扰。</li>
+        <li><strong>谣言散布者（B卷）：</strong>散布“现在马上要地震”→<span class="kw">谎报险情</span>；散布“过两天要地震”→<span class="kw">虚构事实扰乱公共秩序</span> → 依法行政拘留；不服处罚：60 日复议、6 个月诉讼。</li>
+        <li><strong>共同违法 + 实行过限（B卷）：</strong>甲被打后叫乙去打丙，乙在甲不知情下继续殴打并勒索钱财 → 甲、乙共同构成<span class="kw">共同殴打他人</span>；乙超范围实施的<span class="kw">限制人身自由、敲诈勒索</span>由<span class="kw">乙单独担责</span>。</li>
+        <li><strong>砸人并砸坏热水瓶（B卷）：</strong>定性为<span class="kw">殴打他人</span>，附带损毁热水瓶且因民间纠纷情节较轻的，<span class="kw-blue">可以治安调解</span>。</li>
+      </ul>
+    </article>
+
+    <article class="card" data-id="po-10" data-tag="b">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">5.2 B 卷三大高频情境处置规则</span>
+          <span class="badge badge-b">B 卷情境必背</span>
+        </div>
+        <button class="check-btn" data-check="po-10" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>情境 A（醉酒砸物 / 劝酒口角）：</strong>
+          ① 对醉酒闹事、砸东西的醉酒人，使用<span class="kw">约束带、警绳</span>采取保护性约束至酒醒，<span class="kw">严禁使用手铐/警棍等警械</span>；
+          ② 未抗拒传唤的，<span class="kw">不能强制传唤</span>；
+          ③ 酒醒后愿意调解达成协议，过两天又反悔不履行的，<span class="kw">直接依法作出治安处罚</span>（并告知可就民事赔偿起诉）。
+        </li>
+        <li><strong>情境 B（狗咬人，派出所罚款 500 元）：</strong>
+          ① <span class="kw-blue">可以派出所名义</span>作出（1000 元以下权限）；
+          ② <span class="kw">不能当场处罚</span>；③ <span class="kw">不能作出民事裁决</span>（仅可调解）；④ 不服<span class="kw">不是必须先复议</span>（可直接起诉）。
+        </li>
+        <li><strong>情境 C（办案中发现群众丢失身份证，旁人说风凉话）：</strong>
+          ① 对说风凉话的旁观者：以<span class="kw-blue">批评教育、劝阻疏导</span>为主（不得滥用治安处罚）；
+          ② 对丢失身份证的群众：主动<span class="kw-blue">帮助或指引办理临时身份证/补办身份证</span>。
+        </li>
+      </ul>
+    </article>
+
+    <!-- ==================== 06 简答与论述背诵 ==================== -->
+    <div class="section-hdr" id="sec-essay"><span class="sec-tag">模块 06</span><h2>A 卷简答题 &amp; B 卷论述题满分背诵</h2></div>
+    <article class="card" data-id="po-11" data-tag="a">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">6.1 【A 卷简答 5 分】治安管理处罚听证的适用范围</span>
+          <span class="badge badge-a">A 卷必背</span>
+        </div>
+        <button class="check-btn" data-check="po-11" type="button">○ 掌握</button>
+      </div>
+      <div class="law-box">
+        依据<strong>《治安管理处罚法》第 117 条</strong>（及《程序规定》第 123 条）：
+        <ul>
+          <li>① 公安机关作出<span class="kw">吊销许可证件</span>、<span class="kw">处 4000 元以上罚款</span>的治安管理处罚决定或者采取<span class="kw">责令停业整顿</span>措施前，应当告知违反治安管理行为人有权要求举行听证；行为人要求听证的，应当及时依法举行听证。</li>
+          <li>② 对依照本法第 23 条第 2 款规定<span class="kw">可能执行行政拘留的未成年人</span>，公安机关应当告知未成年人和其监护人有权要求举行听证；要求听证的，应当及时依法举行听证。</li>
+          <li>③ 案情复杂或者具有<span class="kw-blue">重大社会影响</span>的案件，行为人要求听证且公安机关认为有必要的，应当举行听证。</li>
+          <li>④ <strong>特别要求：</strong>对<span class="kw">未成年人案件的听证不公开举行</span>。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card" data-id="po-12" data-tag="b">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">6.2 【B 卷论述题】治安调解的适用范围、条件与六大基本原则（逐条展开）</span>
+          <span class="badge badge-b">B 卷论述必背</span>
+        </div>
+        <button class="check-btn" data-check="po-12" type="button">○ 掌握</button>
+      </div>
+      <p><strong>一、适用范围与三大前提条件：</strong>因<span class="kw-blue">民间纠纷</span>引起的打架斗殴或损毁他人财物等违反治安管理行为，且<span class="kw-blue">情节较轻</span>；须同时满足：① 属于法定调解范围 ② 公安机关选择并主持调解 ③ 当事人双方均愿意接受调解。</p>
+      <p style="margin-top:8px;"><strong>二、治安调解必须遵循的六大基本原则（论述题每条展开写）：</strong></p>
+      <ul>
+        <li><strong>① <span class="kw">合法原则</span>：</strong>调解的适用范围、主持主体、程序步骤以及最终达成的调解协议内容都必须严格符合法律规定，不得突破法定范围（如结伙斗殴、寻衅滋事、雇凶伤害、多次违法不适用调解），不得损害国家利益、社会公共利益及第三人合法权益。</li>
+        <li><strong>② <span class="kw">公正原则</span>：</strong>办案民警必须坚持以事实为根据、以法律为准绳，在查清案件基本事实、分清是非责任的基础上居中调停，不偏袒任何一方、不搞“和稀泥”，做到公平合理，让双方心服口服。</li>
+        <li><strong>③ <span class="kw">自愿原则</span>：</strong>是否接受调解以及调解协议的具体赔偿、赔礼道歉条款，必须出于双方当事人的真实意愿；民警只能耐心疏导劝解，绝不得强迫、变相强迫或威胁当事人接受调解。</li>
+        <li><strong>④ <span class="kw">及时原则</span>：</strong>民间纠纷引发的治安案件若久拖不决极易激化升级，公安机关应当在查明事实后抓住有利时机迅速开展调解，高效化解矛盾、防止事态扩大和“民转刑”。</li>
+        <li><strong>⑤ <span class="kw">教育原则</span>（注重教育与疏导）：</strong>治安调解不仅是经济赔偿，更要把法制宣传、思想教育和情绪疏导贯穿始终，引导违法行为人认识错误、赔礼道歉，增强双方守法意识，真正实现“案结事了人和”。</li>
+        <li><strong>⑥ <span class="kw">公开原则</span>：</strong>调解的依据、程序、事实认定和调解结果应当向双方当事人公开透明（涉及个人隐私、商业秘密或未成年人案件依法不公开），接受当事人及社会监督，防止暗箱操作。</li>
+      </ul>
+      <div class="tip-box"><strong>调解结果衔接：</strong>达成协议并履行的，<strong>不予处罚</strong>；未达成协议或者达成协议后不履行的，公安机关应当依法对违反治安管理行为人<strong>作出处罚</strong>，并告知当事人可就民事争议向人民法院提起民事诉讼。</div>
+    </article>
+
+    <!-- ==================== 07 四大案例分析 ==================== -->
+    <div class="section-hdr" id="sec-cases"><span class="sec-tag">模块 07</span><h2>A 卷 &amp; B 卷四大案例分析满分答题库</h2></div>
+
+    <article class="card" data-id="po-13" data-tag="a">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">7.1 【A 卷案例 25 分】赌博案十大程序性错误改错清单（错 1 分 + 改 2 分）</span>
+          <span class="badge badge-a">A 卷 15 分大题</span>
+        </div>
+        <button class="check-btn" data-check="po-13" type="button">○ 掌握</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:36%">错误点（1 分）</th><th>正确做法（2 分 · 采分大头）</th></tr></thead>
+          <tbody>
+            <tr><td>① <span class="kw">执法主体不合格</span>：1 名民警带辅警办案或辅警参与询问调查</td><td>应由 <span class="kw-blue">2 名以上人民警察</span>办理；辅警仅能做接报案、受案登记、信息采集、送达文书等辅助工作，不得调查取证与执法</td></tr>
+            <tr><td>② <span class="kw">入户检查证件不全</span>：仅出示检查证未出示警察证，或无检查证入户</td><td>检查居民住所须 <span class="kw-blue">2 人以上</span>，同时出示<span class="kw">人民警察证 + 县级以上公安机关检查证</span>，制作检查笔录并由检查人、被检查人、见证人签名</td></tr>
+            <tr><td>③ <span class="kw">赌资赌具直接没收/当场收缴</span>未办扣押</td><td>先依法<span class="kw">扣押</span>（开具扣押决定书与清单，持有人签名），再依法收缴；违法所得追缴；无关合法财物不得扣押</td></tr>
+            <tr><td>④ <span class="kw">向善意第三人追缴 5000 元</span></td><td>债主不知情、系善意取得合法债款，<strong>不得向善意第三人追缴</strong>；应向违法行为人追缴或责令退赔</td></tr>
+            <tr><td>⑤ <span class="kw">在派出所办公室询问</span></td><td>传唤后应在公安机关<span class="kw">办案场所（询问室）</span>个别询问并全程同步录音录像，不得在办公区询问</td></tr>
+            <tr><td>⑥ <span class="kw">询问查证超时</span>（超 8/24 小时）</td><td>一般不超过 <span class="kw">8 小时</span>，情况复杂可能拘留不超过 <span class="kw">24 小时</span>，不得连续传唤变相拘禁</td></tr>
+            <tr><td>⑦ <span class="kw">传唤手续/告知瑕疵</span></td><td>现场口头传唤须出示警察证并在笔录注明；将传唤原因依据告知本人，将原因处所及时通知家属</td></tr>
+            <tr><td>⑧ <span class="kw">处罚前未告知、未听取申辩</span></td><td>拟处罚前告知事实、理由、依据及陈述申辩权（4000 元以上告知听证权），制作告知笔录并复核申辩</td></tr>
+            <tr><td>⑨ <span class="kw">暂缓执行拘留一律当场拒绝</span></td><td>依法复议/诉讼、提出担保人或交每日 200 元保证金且不致发生社会危险的，应当批准暂缓，不得一律拒绝</td></tr>
+            <tr><td>⑩ <strong>决定书送达辨析（防误判）</strong></td><td>应当当场宣告并交付；不能当场交付的在 <span class="kw-blue">2 日内送达</span>（“第二日/次日送达”本身合法，不是错误！）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card" data-id="po-14" data-tag="b">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">7.2 【B 卷案例一】入室盗窃报警：现场处置问题与正确做法</span>
+          <span class="badge badge-b">B 卷大题一</span>
+        </div>
+        <button class="check-btn" data-check="po-14" type="button">○ 掌握</button>
+      </div>
+      <ul>
+        <li><strong>① 管辖与移送问题：</strong>入室盗窃属于刑事案件（入户盗窃不论数额均涉嫌盗窃罪），不属于派出所一般治安管辖范围。<strong>正确做法：</strong>派出所不得推诿拒接，应当先行受理并采取紧急保护措施，在 <span class="kw">24 小时以内</span>移送有管辖权的侦查部门（刑侦大队/有管辖权单位），并告知报案人。</li>
+        <li><strong>② 受案回执送达问题：</strong>接报案后未规范出具和送达受案回执。<strong>正确做法：</strong>如实填写受案登记表，由<span class="kw">派出所规范出具并向报案人送达受案回执</span>。</li>
+        <li><strong>③ 嫌疑人控制与现场保护：</strong>未能第一时间稳妥控制嫌疑人或忽视现场勘查保护。<strong>正确做法：</strong>到达现场后立即依法<span class="kw">控制嫌疑人</span>并进行安全检查，防止逃跑、自伤或毁灭证据；划定警戒范围保护作案现场，固定物证、监控与证人证言，并防止“以罚代刑”。</li>
+      </ul>
+    </article>
+
+    <article class="card" data-id="po-15" data-tag="b">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">7.3 【B 卷案例二】饭店逃单 + 管制刀具 + 盗窃 400 元收银机 + 50 元卖给蔡某</span>
+          <span class="badge badge-b">B 卷大题二</span>
+        </div>
+        <button class="check-btn" data-check="po-15" type="button">○ 掌握</button>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>一、办案程序错误与红线</h4>
+          <ul>
+            <li><span class="kw">证人不能传唤</span>：对饭店店主、服务员、围观证人等只能通知或上门询问，<strong>严禁使用传唤/强制传唤</strong>。</li>
+            <li><span class="kw">辅警不能办理案件</span>：不能由辅警单独或作为执法主体询问、扣押、查证或作决定，须 2 名以上民警主办。</li>
+            <li><span class="kw-blue">管制刀具先扣押</span>：现场查获的管制刀具应先依法安全检查并扣押，事后依法收缴。</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>二、违法行为人及蔡某行为定性</h4>
+          <ul>
+            <li><strong>饭店吃饭不付钱：</strong>以非法占有为目的逃单→<span class="kw">诈骗</span>（若借故赖账强吃滋事→<span class="kw">寻衅滋事</span>）。</li>
+            <li><strong>身携管制刀具进饭店：</strong><span class="kw">非法携带管制器具</span>（妨害公共安全）。</li>
+            <li><strong>偷走 400 元收银机：</strong>数额未达盗窃罪起点→<span class="kw">盗窃</span>（治安违法）。</li>
+            <li><strong>上述多行为合并处理：</strong>分别立案/查清、<span class="kw-blue">分别决定、合并执行</span>（拘留最长不超 20 日）。</li>
+            <li><strong>50 元卖给蔡某：</strong>蔡某<span class="kw">明知是赃物而低价收购</span>→构成<span class="kw">收购/窝藏、转移赃物</span>类妨害社会管理违法行为（依法处罚并追缴收银机返还店主）；若确不知情则不罚、依法追缴并责令违法行为人退赔。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 08 行政处罚决定书模板 ==================== -->
+    <div class="section-hdr" id="sec-doc"><span class="sec-tag">模块 08</span><h2>【A 卷案例二 · 10 分】行政处罚决定书 8 要素满分模板</h2></div>
+    <article class="card" data-id="po-16" data-tag="a">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">8.1 顺序口诀：抬头(人) → 事实 → 证据 → 依据 → 决定 → 履行 → 救济 → 落款</span>
+          <span class="badge badge-a">A 卷 10 分必背</span>
+        </div>
+        <button class="check-btn" data-check="po-16" type="button">○ 掌握</button>
+      </div>
+      <div class="template-doc">
+        <div class="doc-title">××县公安局行政处罚决定书</div>
+        <div class="doc-no">文号：×公（×）行罚决字〔20××〕第××号</div>
+        <p><strong>① 被处罚人基本情况：</strong><span class="kw-blue">违法行为人×××，男/女，××××年××月××日出生，居民身份证号码……，户籍地/现住址……</span>（单位违法写名称、地址、负责人）。</p>
+        <p><strong>② 违法事实：</strong>现查明，××××年××月××日××时许，违法行为人×××在××地点以营利为目的，组织/参与××等人以打麻将方式赌博，现场查获赌资××元、麻将机/麻将等赌具。</p>
+        <p><strong>③ 证据：</strong>以上事实有<span class="kw-blue">违法行为人的陈述和申辩、证人证言、检查笔录、扣押清单、赌资赌具照片</span>等证据证实。</p>
+        <p><strong>④ 法律依据：</strong>根据<span class="kw">《中华人民共和国治安管理处罚法》第××条</span>（按卷面附条文填写；若有教唆、从重或合并情形一并写明）之规定，现决定：</p>
+        <p><strong>⑤ 决定内容：</strong><span class="kw">给予×××行政拘留××日，并处罚款××元</span>（同时写明依法收缴赌资、赌具；多行为写明分别决定、合并执行）。</p>
+        <p><strong>⑥ 履行方式和期限：</strong>执行方式和期限写清——行政拘留送××拘留所执行；罚款自收到本决定书之日起 <span class="kw">15 日内</span>到指定银行或通过电子支付系统缴纳，逾期不缴纳的，每日按罚款数额的 <span class="kw">3%</span> 加处罚款。</p>
+        <p><strong>⑦ 救济途径和期限：</strong>如不服本决定，可以在收到本决定书之日起 <span class="kw">60 日内</span>向××市/县人民政府申请行政复议，或者在 <span class="kw">6 个月内</span>依法向××人民法院提起行政诉讼（复议诉讼期间不停止执行，法律另有规定除外）。</p>
+        <p><strong>⑧ 落款与送达：</strong><span class="kw">××县公安局（加盖公安机关印章）</span>、××××年××月××日；被处罚人签收（另：有被侵害人的，将<span class="kw-blue">决定书复印件抄送被侵害人</span>；决定书以单位盖章为准，不是仅民警签名！）。</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'po_handbook_mastered_v1';
+      let mastered = new Set();
+      try {
+        mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+      } catch (_) {}
+
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const clozeBtn = document.getElementById('clozeBtn');
+      const themeBtn = document.getElementById('themeBtn');
+      const progressText = document.getElementById('progressText');
+      let currentFilter = 'all';
+
+      function syncMasteredUI() {
+        cards.forEach((c) => {
+          const id = c.dataset.id;
+          const isDone = mastered.has(id);
+          c.classList.toggle('mastered', isDone);
+          const btn = c.querySelector('.check-btn');
+          if (btn) {
+            btn.classList.toggle('done', isDone);
+            btn.textContent = isDone ? '✓ 已掌握' : '○ 掌握';
+          }
+        });
+        progressText.textContent = `掌握 ${mastered.size} / ${cards.length}`;
+      }
+
+      function applyFilter() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        searchClear.classList.toggle('show', q.length > 0);
+        cards.forEach((c) => {
+          const tag = c.dataset.tag || 'both';
+          const text = c.textContent.toLowerCase();
+          let ok = true;
+          if (currentFilter === 'unmastered') ok = !mastered.has(c.dataset.id);
+          else if (currentFilter === 'a') ok = tag === 'a' || tag === 'both';
+          else if (currentFilter === 'b') ok = tag === 'b' || tag === 'both';
+          else if (currentFilter === 'both') ok = tag === 'both';
+          if (ok && q) ok = text.includes(q);
+          c.classList.toggle('hidden', !ok);
+        });
+      }
+
+      document.querySelectorAll('.check-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.check;
+          if (mastered.has(id)) mastered.delete(id);
+          else mastered.add(id);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(mastered))); } catch (_) {}
+          syncMasteredUI();
+          applyFilter();
+        });
+      });
+
+      document.querySelectorAll('#filterBar .pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('#filterBar .pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentFilter = pill.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      clozeBtn.addEventListener('click', () => {
+        const on = document.body.classList.toggle('cloze-on');
+        clozeBtn.classList.toggle('active', on);
+        clozeBtn.textContent = on ? '👁️ 显示全部' : '🙈 挖空背诵';
+        if (!on) {
+          document.querySelectorAll('.revealed').forEach((el) => el.classList.remove('revealed'));
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!document.body.classList.contains('cloze-on')) return;
+        const kw = e.target.closest('.kw, .kw-blue');
+        if (kw) kw.classList.toggle('revealed');
+      });
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeBtn.textContent = isDark ? '🌙 夜间' : '☀️ 日间';
+      });
+
+      syncMasteredUI();
+    })();
+  </script>
+</body>
+</html>
