@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qingzhou-quiz-v12';
+const CACHE_NAME = 'qingzhou-quiz-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const ASSETS = [
   './js/powerElectronicsBank.js',
   './js/peCalcDrawBank.js',
   './js/engineeringEthicsBank.js',
+  './js/motionControlBank.js',
   './js/store.js',
   './js/io.js',
   './js/app.js'

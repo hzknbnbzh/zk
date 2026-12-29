@@ -47,6 +47,7 @@ def build():
         "./vendor/xlsx.full.min.js",
         "./vendor/qrcode.js",
         "./js/sampleBanks.js",
+        "./js/motionControlBank.js",
         "./js/ceweilaiCBank.js",
         "./js/powerElectronicsBank.js",
         "./js/peCalcDrawBank.js",
@@ -58,7 +59,7 @@ def build():
     for src in script_files:
         rel = src.lstrip("./")
         content = escape_script_tag(read_text(rel))
-        # Embed diagram PNGs as data URIs for the standalone single-file HTML
+        # Embed diagram PNGs/JPGs as data URIs for the standalone single-file HTML
         if rel == "js/peCalcDrawBank.js":
             diag_dir = os.path.join(APP_DIR, "assets", "pe-diagrams")
             if os.path.isdir(diag_dir):
@@ -69,6 +70,17 @@ def build():
                         content = content.replace(
                             f"assets/pe-diagrams/{fname}",
                             f"data:image/png;base64,{b64}",
+                        )
+        elif rel == "js/motionControlBank.js":
+            mc_dir = os.path.join(APP_DIR, "assets", "motion-diagrams")
+            if os.path.isdir(mc_dir):
+                for fname in sorted(os.listdir(mc_dir)):
+                    if fname.endswith(".jpg"):
+                        with open(os.path.join(mc_dir, fname), "rb") as imgf:
+                            b64 = base64.b64encode(imgf.read()).decode("ascii")
+                        content = content.replace(
+                            f"assets/motion-diagrams/{fname}",
+                            f"data:image/jpeg;base64,{b64}",
                         )
         tag = f'<script src="{src}"></script>'
         assert tag in html, f"Expected tag not found: {tag}"
