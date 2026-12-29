@@ -13,10 +13,11 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DOCX = r"D:\Documents\Codex\2026-12-25\new-chat-2\outputs\电力电子技术_计算题与作图题转录及解答.docx"
-IMG_OUT_DIR = r"D:\quiz-app\assets\pe-diagrams"
-OUT_JS = r"D:\quiz-app\js\peCalcDrawBank.js"
-OUT_JSON = r"D:\quiz-app\exports\电力电子技术_计算题与作图题_9题.json"
+IMG_OUT_DIR = os.path.join(APP_DIR, "assets", "pe-diagrams")
+OUT_JS = os.path.join(APP_DIR, "js", "peCalcDrawBank.js")
+OUT_JSON = os.path.join(APP_DIR, "exports", "电力电子技术_计算题与作图题_9题.json")
 
 # 为每道题核定精准采分/关键数值与要点关键词
 KEYWORDS_MAP = {

@@ -8,12 +8,11 @@
 1. 登录 [GitHub](https://github.com/new)，新建仓库（例如命名 `qingzhou-quiz-app`，公开或私有均可）。
 2. **不要勾选** `Add a README file` / `.gitignore`（保持空仓库即可）。
 
-### 第 2 步：把 `D:\quiz-app` 推送到 GitHub
-在本机 PowerShell 或终端执行下面两条命令（把 `<你的用户名>` 换成你的 GitHub 用户名）：
+### 第 2 步：把 `D:\轻舟刷题` 推送到 GitHub
+在本机 PowerShell 或终端执行下面命令（当前仓库已绑定 `https://github.com/hzknbnbzh/zk.git`）：
 
 ```powershell
-cd D:\quiz-app
-git remote add origin https://github.com/<你的用户名>/qingzhou-quiz-app.git
+cd D:\轻舟刷题
 git push -u origin main
 ```
 

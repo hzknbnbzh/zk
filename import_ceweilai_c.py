@@ -10,9 +10,10 @@ import os
 import re
 import sys
 
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = r"D:\策未来_C语言专项训练"
-OUT_JS = r"D:\quiz-app\js\ceweilaiCBank.js"
-OUT_JSON = r"D:\quiz-app\exports\策未来_C语言专项训练_860题.json"
+OUT_JS = os.path.join(APP_DIR, "js", "ceweilaiCBank.js")
+OUT_JSON = os.path.join(APP_DIR, "exports", "策未来_C语言专项训练_860题.json")
 
 CHAPTER_FILES = [
     ("第1章 程序设计", "第1章_程序设计.md", 56),

@@ -11,9 +11,10 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DOCX = r"C:\Users\黄赞坤\Downloads\电力电子技术期末简答题精简答案.docx"
-OUT_JS = r"D:\quiz-app\js\powerElectronicsBank.js"
-OUT_JSON = r"D:\quiz-app\exports\电力电子技术期末简答题_18题.json"
+OUT_JS = os.path.join(APP_DIR, "js", "powerElectronicsBank.js")
+OUT_JSON = os.path.join(APP_DIR, "exports", "电力电子技术期末简答题_18题.json")
 
 # 为每道题手工核定精准的考试采分关键词（与原文精简答案严格对应）
 KEYWORDS_BY_INDEX = [
