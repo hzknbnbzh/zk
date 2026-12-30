@@ -56,6 +56,9 @@ def build():
     mc_doc_rel = "assets/knowledge/motion-control-doc.html"
     if os.path.isfile(os.path.join(APP_DIR, mc_doc_rel)):
         inline_readers["motion"] = read_text(mc_doc_rel)
+    plc_doc_rel = "assets/plc-atlas/index.html"
+    if os.path.isfile(os.path.join(APP_DIR, plc_doc_rel)):
+        inline_readers["plc"] = read_text(plc_doc_rel)
 
     shared_prelude = (
         "<script>\n"
