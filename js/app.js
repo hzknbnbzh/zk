@@ -17,7 +17,8 @@
     manageSearch: '',
     manageType: 'all',
     manageLimit: 50,
-    atlasLoaded: false,
+    activeReader: 'motion',
+    readerLoaded: { motion: false, plc: false },
     atlasFullscreen: false,
     session: null,
     autoNextTimer: null
@@ -250,12 +251,47 @@
     else if (ui.activeTab === 'atlas') ensureAtlasLoaded();
   }
 
-  function ensureAtlasLoaded() {
-    const iframe = $('#atlas-iframe');
-    if (!iframe) return;
-    if (!ui.atlasLoaded) {
-      iframe.src = './assets/plc-atlas/index.html';
-      ui.atlasLoaded = true;
+  const READER_CONFIG = {
+    motion: {
+      iframeId: '#reader-iframe-motion',
+      btnId: '#btn-reader-motion',
+      url: './assets/knowledge/motion-control-doc.html'
+    },
+    plc: {
+      iframeId: '#reader-iframe-plc',
+      btnId: '#btn-reader-plc',
+      url: './assets/plc-atlas/index.html'
+    }
+  };
+
+  function ensureAtlasLoaded(targetKey) {
+    const key = targetKey && READER_CONFIG[targetKey] ? targetKey : ui.activeReader;
+    ui.activeReader = key;
+
+    Object.keys(READER_CONFIG).forEach((k) => {
+      const cfg = READER_CONFIG[k];
+      const iframe = $(cfg.iframeId);
+      const btn = $(cfg.btnId);
+      const isActive = k === key;
+      if (btn) {
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      }
+      if (iframe) {
+        iframe.classList.toggle('hidden', !isActive);
+      }
+    });
+
+    const activeCfg = READER_CONFIG[key];
+    const activeIframe = $(activeCfg.iframeId);
+    if (activeIframe && !ui.readerLoaded[key]) {
+      const inlineMap = global.__INLINE_READERS__;
+      if (inlineMap && typeof inlineMap[key] === 'string' && inlineMap[key].length > 0) {
+        activeIframe.srcdoc = inlineMap[key];
+      } else {
+        activeIframe.src = activeCfg.url;
+      }
+      ui.readerLoaded[key] = true;
     }
   }
 
@@ -266,7 +302,10 @@
     const fsBtn = $('#btn-atlas-fullscreen');
     if (view) view.classList.toggle('is-fullscreen', ui.atlasFullscreen);
     if (exitBtn) exitBtn.classList.toggle('hidden', !ui.atlasFullscreen);
-    if (fsBtn) fsBtn.textContent = ui.atlasFullscreen ? '退出全屏' : '全屏查看';
+    if (fsBtn) {
+      fsBtn.textContent = ui.atlasFullscreen ? '退出全屏' : '全屏查看';
+      fsBtn.setAttribute('aria-pressed', ui.atlasFullscreen ? 'true' : 'false');
+    }
     document.body.style.overflow = ui.atlasFullscreen ? 'hidden' : '';
   }
 
@@ -561,7 +600,7 @@
         const st = store.getBankStats(b.id);
         const isActive = activeBank && b.id === activeBank.id;
         return `
-          <div class="bank-card ${isActive ? 'active' : ''}">
+          <div class="bank-card ${isActive ? 'active' : ''}" data-bid="${b.id}" data-bank-name="${escapeHtml(b.name)}">
             <div class="bank-card-top">
               <div style="min-width:0;flex:1;">
                 <h3 class="bank-card-name">
@@ -578,10 +617,10 @@
               <span>错题 ${st.mistakes}</span>
             </div>
             <div class="bank-card-actions">
-              ${!isActive ? `<button class="link-btn" data-action="select-bank" data-bid="${b.id}" type="button">切换使用</button>` : ''}
-              <button class="link-btn" data-action="edit-bank" data-bid="${b.id}" type="button">重命名</button>
-              <button class="link-btn" data-action="reset-bank" data-bid="${b.id}" type="button">重置进度</button>
-              <button class="link-btn link-btn-danger" data-action="delete-bank" data-bid="${b.id}" type="button">删除</button>
+              ${!isActive ? `<button class="link-btn" data-action="select-bank" data-bid="${b.id}" aria-label="切换使用 ${escapeHtml(b.name)}" type="button">切换使用</button>` : ''}
+              <button class="link-btn" data-action="edit-bank" data-bid="${b.id}" aria-label="重命名 ${escapeHtml(b.name)}" type="button">重命名</button>
+              <button class="link-btn" data-action="reset-bank" data-bid="${b.id}" aria-label="重置进度 ${escapeHtml(b.name)}" type="button">重置进度</button>
+              <button class="link-btn link-btn-danger" data-action="delete-bank" data-bid="${b.id}" aria-label="删除 ${escapeHtml(b.name)}" type="button">删除</button>
             </div>
           </div>`;
       }).join('');
@@ -917,7 +956,9 @@
 
     // Header controls
     $('#btn-seg-quiz').classList.toggle('active', !isRecite);
+    $('#btn-seg-quiz').setAttribute('aria-pressed', !isRecite ? 'true' : 'false');
     $('#btn-seg-recite').classList.toggle('active', isRecite);
+    $('#btn-seg-recite').setAttribute('aria-pressed', isRecite ? 'true' : 'false');
     syncPracticeChromeControls();
 
     const isFav = store.isFavorite(q.id);
@@ -2638,12 +2679,31 @@
     $('#btn-quick-favorites').addEventListener('click', () => switchTab('favorites'));
     $('#btn-home-add-q').addEventListener('click', () => openQuestionEditorModal(store.state.activeBankId, null));
     $('#btn-home-import').addEventListener('click', openImportModal);
-    const openAtlasHomeBtn = $('#btn-home-open-atlas');
-    if (openAtlasHomeBtn) {
-      openAtlasHomeBtn.addEventListener('click', () => {
+    const openMotionReaderBtn = $('#btn-home-open-reader-motion');
+    if (openMotionReaderBtn) {
+      openMotionReaderBtn.addEventListener('click', () => {
+        ui.activeReader = 'motion';
         switchTab('atlas');
+        ensureAtlasLoaded('motion');
         setAtlasFullscreen(true);
       });
+    }
+    const openPlcReaderBtn = $('#btn-home-open-reader-plc');
+    if (openPlcReaderBtn) {
+      openPlcReaderBtn.addEventListener('click', () => {
+        ui.activeReader = 'plc';
+        switchTab('atlas');
+        ensureAtlasLoaded('plc');
+        setAtlasFullscreen(true);
+      });
+    }
+    const readerMotionTabBtn = $('#btn-reader-motion');
+    if (readerMotionTabBtn) {
+      readerMotionTabBtn.addEventListener('click', () => ensureAtlasLoaded('motion'));
+    }
+    const readerPlcTabBtn = $('#btn-reader-plc');
+    if (readerPlcTabBtn) {
+      readerPlcTabBtn.addEventListener('click', () => ensureAtlasLoaded('plc'));
     }
     const atlasFsBtn = $('#btn-atlas-fullscreen');
     if (atlasFsBtn) {

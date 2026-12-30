@@ -1,9 +1,10 @@
-const CACHE_NAME = 'qingzhou-quiz-v13';
+const CACHE_NAME = 'qingzhou-quiz-v14';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/icon.svg',
+  './assets/knowledge/motion-control-doc.html',
   './assets/plc-atlas/index.html',
   './css/style.css',
   './vendor/xlsx.full.min.js',

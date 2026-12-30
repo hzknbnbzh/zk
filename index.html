@@ -77,14 +77,14 @@
           <span class="nav-label">题库</span>
         </button>
 
-        <button class="nav-btn" data-tab="atlas" type="button">
+        <button class="nav-btn" data-tab="atlas" data-testid="nav-tab-reader" type="button">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <path d="M7 8h10M7 12h4v4h6M14 12h3"/>
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
             </svg>
           </span>
-          <span class="nav-label">PLC图集</span>
+          <span class="nav-label">知识阅读</span>
         </button>
       </div>
 
@@ -247,19 +247,35 @@
             <button class="btn btn-soft" id="btn-home-import" type="button">导入 Excel / CSV / JSON</button>
           </div>
 
-          <button class="atlas-banner-card" id="btn-home-open-atlas" type="button">
-            <div class="atlas-banner-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <path d="M7 8h10M7 12h4v4h6M14 12h3"/>
-              </svg>
-            </div>
-            <div class="atlas-banner-body">
-              <strong>西门子 S7-1200 PLC 全套 12 题图集（独立查看）</strong>
-              <span>接线图 + TIA Portal 梯形图 + I/O 分配表 · 支持搜索与点击放大</span>
-            </div>
-            <span class="atlas-banner-cta">进入图集 →</span>
-          </button>
+          <div class="handbook-banners-grid">
+            <button class="atlas-banner-card atlas-banner-motion" id="btn-home-open-reader-motion" data-testid="btn-home-open-reader-motion" type="button">
+              <div class="atlas-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </div>
+              <div class="atlas-banner-body">
+                <strong>《电力拖动自动控制系统》完整知识点阅读</strong>
+                <span>三页复习单原题 + 全部 37 条教材摘录 + 31 张原图 · 支持目录跳转与搜索</span>
+              </div>
+              <span class="atlas-banner-cta">进入阅读 →</span>
+            </button>
+
+            <button class="atlas-banner-card" id="btn-home-open-reader-plc" data-testid="btn-home-open-reader-plc" type="button">
+              <div class="atlas-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M7 8h10M7 12h4v4h6M14 12h3"/>
+                </svg>
+              </div>
+              <div class="atlas-banner-body">
+                <strong>西门子 S7-1200 PLC 全套 12 题图集（独立查看）</strong>
+                <span>接线图 + TIA Portal 梯形图 + I/O 分配表 · 支持搜索与点击放大</span>
+              </div>
+              <span class="atlas-banner-cta">进入图集 →</span>
+            </button>
+          </div>
         </section>
 
         <!-- TAB 2: MISTAKES BOOK -->
@@ -372,26 +388,27 @@
           <div class="question-list" id="manage-q-list"></div>
         </section>
 
-        <!-- TAB 5: STANDALONE PLC S7-1200 ATLAS VIEWER -->
-        <section class="tab-view atlas-tab-view" id="view-atlas" aria-label="PLC 梯形图独立图集">
+        <!-- TAB 5: KNOWLEDGE READER & STANDALONE PLC ATLAS VIEWER -->
+        <section class="tab-view atlas-tab-view" id="view-atlas" aria-label="知识点阅读与独立图集">
           <div class="atlas-viewer-bar">
             <div class="atlas-bar-left">
-              <button class="icon-btn hidden" id="btn-atlas-exit-fs" type="button" title="退出全屏" aria-label="退出全屏">
+              <button class="icon-btn hidden" id="btn-atlas-exit-fs" data-testid="btn-atlas-exit-fs" type="button" title="退出全屏" aria-label="退出全屏">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 18 9 12 15 6"/>
                 </svg>
               </button>
-              <div class="atlas-bar-title">
-                <strong>S7-1200 PLC 全套 12 题图集</strong>
-                <span>控制电路接线图 + TIA Portal 梯形图 · 独立查阅</span>
+              <div class="handbook-seg-switch" role="tablist" aria-label="切换阅读文档">
+                <button class="hb-seg-btn active" id="btn-reader-motion" data-testid="btn-reader-motion" data-reader="motion" type="button" role="tab" aria-selected="true">电力拖动文档</button>
+                <button class="hb-seg-btn" id="btn-reader-plc" data-testid="btn-reader-plc" data-reader="plc" type="button" role="tab" aria-selected="false">PLC 12题图集</button>
               </div>
             </div>
             <div class="atlas-bar-actions">
-              <button class="btn btn-primary btn-sm" id="btn-atlas-fullscreen" type="button">全屏查看</button>
+              <button class="btn btn-primary btn-sm" id="btn-atlas-fullscreen" data-testid="btn-atlas-fullscreen" aria-pressed="false" type="button">全屏查看</button>
             </div>
           </div>
           <div class="atlas-frame-wrap">
-            <iframe id="atlas-iframe" class="atlas-iframe" title="西门子 S7-1200 PLC 题库全套图集（题1～题12）" src="about:blank"></iframe>
+            <iframe id="reader-iframe-motion" class="atlas-iframe" title="电力拖动自动控制系统 · 完整知识点阅读" src="about:blank"></iframe>
+            <iframe id="reader-iframe-plc" class="atlas-iframe hidden" title="西门子 S7-1200 PLC 题库全套图集（题1～题12）" src="about:blank"></iframe>
           </div>
         </section>
       </main>
@@ -408,8 +425,8 @@
 
         <div class="practice-header-center">
           <div class="practice-mode-switch" role="group" aria-label="切换做题或背题模式">
-            <button class="seg-btn active" id="btn-seg-quiz" type="button">刷题</button>
-            <button class="seg-btn" id="btn-seg-recite" type="button">背题</button>
+            <button class="seg-btn active" id="btn-seg-quiz" data-testid="btn-seg-quiz" aria-pressed="true" type="button">刷题</button>
+            <button class="seg-btn" id="btn-seg-recite" data-testid="btn-seg-recite" aria-pressed="false" type="button">背题</button>
           </div>
           <button class="pill-toggle-btn hidden" id="btn-toggle-dual" type="button" title="切换背题单双栏">双题并排</button>
         </div>
