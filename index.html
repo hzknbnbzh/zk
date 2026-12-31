@@ -247,7 +247,23 @@
             <button class="btn btn-soft" id="btn-home-import" type="button">导入 Excel / CSV / JSON</button>
           </div>
 
-          <div class="handbook-banners-grid">
+          <div class="handbook-banners-grid handbook-banners-3">
+            <button class="atlas-banner-card atlas-banner-online15" id="btn-home-open-reader-online15" data-testid="btn-home-open-reader-online15" type="button">
+              <div class="atlas-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="8" y1="13" x2="16" y2="13"/>
+                  <line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+              </div>
+              <div class="atlas-banner-body">
+                <strong>《电力拖动·学习通15页课件》考点与例题</strong>
+                <span>8 页高清讲义原图 + 文字精讲检索 · 题型/PWM/框图/计算/波形/PI换算</span>
+              </div>
+              <span class="atlas-banner-cta">进入阅读 →</span>
+            </button>
+
             <button class="atlas-banner-card atlas-banner-motion" id="btn-home-open-reader-motion" data-testid="btn-home-open-reader-motion" type="button">
               <div class="atlas-banner-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -398,8 +414,9 @@
                 </svg>
               </button>
               <div class="handbook-seg-switch" role="tablist" aria-label="切换阅读文档">
-                <button class="hb-seg-btn active" id="btn-reader-motion" data-testid="btn-reader-motion" data-reader="motion" type="button" role="tab" aria-selected="true">电力拖动文档</button>
-                <button class="hb-seg-btn" id="btn-reader-plc" data-testid="btn-reader-plc" data-reader="plc" type="button" role="tab" aria-selected="false">PLC 12题图集</button>
+                <button class="hb-seg-btn active" id="btn-reader-online15" data-testid="btn-reader-online15" data-reader="online15" type="button" role="tab" aria-selected="true">学习通15页</button>
+                <button class="hb-seg-btn" id="btn-reader-motion" data-testid="btn-reader-motion" data-reader="motion" type="button" role="tab" aria-selected="false">完整文档</button>
+                <button class="hb-seg-btn" id="btn-reader-plc" data-testid="btn-reader-plc" data-reader="plc" type="button" role="tab" aria-selected="false">PLC图集</button>
               </div>
             </div>
             <div class="atlas-bar-actions">
@@ -407,7 +424,8 @@
             </div>
           </div>
           <div class="atlas-frame-wrap">
-            <iframe id="reader-iframe-motion" class="atlas-iframe" title="电力拖动自动控制系统 · 完整知识点阅读" src="about:blank"></iframe>
+            <iframe id="reader-iframe-online15" class="atlas-iframe" title="电力拖动 · 学习通 15 页课件考点与例题" src="about:blank"></iframe>
+            <iframe id="reader-iframe-motion" class="atlas-iframe hidden" title="电力拖动自动控制系统 · 完整知识点阅读" src="about:blank"></iframe>
             <iframe id="reader-iframe-plc" class="atlas-iframe hidden" title="西门子 S7-1200 PLC 题库全套图集（题1～题12）" src="about:blank"></iframe>
           </div>
         </section>
@@ -514,6 +532,7 @@
   <script src="./vendor/xlsx.full.min.js"></script>
   <script src="./vendor/qrcode.js"></script>
   <script src="./js/sampleBanks.js"></script>
+  <script src="./js/motionOnline15Bank.js"></script>
   <script src="./js/motionControlBank.js"></script>
   <script src="./js/ceweilaiCBank.js"></script>
   <script src="./js/powerElectronicsBank.js"></script>

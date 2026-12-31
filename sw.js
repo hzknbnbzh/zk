@@ -1,15 +1,17 @@
-const CACHE_NAME = 'qingzhou-quiz-v14';
+const CACHE_NAME = 'qingzhou-quiz-v15';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/icon.svg',
+  './assets/knowledge/motion-online15-doc.html',
   './assets/knowledge/motion-control-doc.html',
   './assets/plc-atlas/index.html',
   './css/style.css',
   './vendor/xlsx.full.min.js',
   './vendor/qrcode.js',
   './js/sampleBanks.js',
+  './js/motionOnline15Bank.js',
   './js/ceweilaiCBank.js',
   './js/powerElectronicsBank.js',
   './js/peCalcDrawBank.js',

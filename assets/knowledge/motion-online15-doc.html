@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电力拖动 · 学习通 15 页课件考点与例题</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-sec: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: #f0fdfa;
+      --navy: #16324f;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --fs: 15px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-sec: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --navy: #93c5fd;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+    }
+    [data-font="sm"] { --fs: 13.5px; }
+    [data-font="md"] { --fs: 15px; }
+    [data-font="lg"] { --fs: 17.5px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs);
+      line-height: 1.68;
+      padding-bottom: 56px;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, #0f766e, #2563eb);
+      z-index: 60;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    [data-theme="dark"] .topbar { background: rgba(30, 41, 59, 0.94); }
+
+    .mode-seg {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .mode-btn.active { color: #0f172a; }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 140px;
+      min-width: 120px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 6px 26px 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--primary); }
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+    .search-clear.show { display: inline; }
+
+    .r-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .jump-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 12px 4px;
+      scrollbar-width: none;
+      background: var(--bg);
+    }
+    .jump-bar::-webkit-scrollbar { display: none; }
+    .j-pill {
+      text-decoration: none;
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sec);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .j-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mode 1: High-res PDF Pages */
+    .pdf-page-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      scroll-margin-top: 64px;
+    }
+    .pdf-page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--navy);
+    }
+    .pdf-page-head span.sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .pdf-page-body {
+      background: #ffffff;
+      cursor: zoom-in;
+    }
+    .pdf-page-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Mode 2: Searchable Structured Notes */
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 12px;
+      scroll-margin-top: 64px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .note-card h2 {
+      font-size: 1.08em;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .note-card h3 {
+      font-size: 0.96em;
+      color: var(--primary);
+      margin: 10px 0 4px;
+    }
+    .note-card ul { padding-left: 18px; margin: 5px 0; }
+    .note-card li { margin: 4px 0; }
+    .formula {
+      background: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 7px 0;
+      font-family: "Cambria Math", "Segoe UI", monospace;
+      font-weight: 700;
+      color: var(--navy);
+      overflow-x: auto;
+    }
+    .tip {
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-top: 8px;
+      font-size: 0.9em;
+    }
+    .tbl-wrap { overflow-x: auto; margin: 8px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      text-align: left;
+    }
+    th { background: var(--surface-alt); color: var(--navy); font-weight: 750; }
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 15, 28, 0.94);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .lb-close {
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .lb-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12px;
+    }
+    .lb-stage img {
+      max-width: 98vw;
+      height: auto;
+      background: #fff;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="mode-seg" role="tablist" aria-label="阅读模式">
+      <button class="mode-btn active" id="btn-mode-pdf" type="button" role="tab" aria-selected="true">原版8页高清</button>
+      <button class="mode-btn" id="btn-mode-text" type="button" role="tab" aria-selected="false">文字精讲搜索</button>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="搜索考点（如：习题2-3、例3-1、红框、中、小功率、1 kΩ）..." />
+      <button class="search-clear" id="searchClear" type="button">×</button>
+    </div>
+    <button class="r-btn" id="btn-font" type="button" title="字号">A</button>
+    <button class="r-btn" id="btn-theme" type="button" title="夜间模式">🌙</button>
+  </header>
+
+  <nav class="jump-bar" aria-label="8页快速目录">
+    <a class="j-pill" href="#p1">01 题型与绪论</a>
+    <a class="j-pill" href="#p2">02 PWM辨认与比较</a>
+    <a class="j-pill" href="#p3">03 由式画框图</a>
+    <a class="j-pill" href="#p4">04 调速四道题</a>
+    <a class="j-pill" href="#p5">05 单闭环五环节</a>
+    <a class="j-pill" href="#p6">06 双闭环读图</a>
+    <a class="j-pill" href="#p7">07 两组波形</a>
+    <a class="j-pill" href="#p8">08 PI与单位换算</a>
+  </nav>
+
+  <main class="container">
+    <!-- MODE 1: ORIGINAL 8 HIGH-RES PDF PAGES -->
+    <div id="view-pdf">
+      <section class="pdf-page-card" id="p1" data-kw="题型 分值 65分 绪论 简答题 电力拖动 运动控制 转矩控制 调速公式 调节电枢供电电压 减弱励磁磁通 改变电枢回路电阻">
+        <div class="pdf-page-head"><span>第 1 / 8 页 · 题型分值与绪论三道简答题</span><span class="sub">原课件 01–02 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 1 页 · 题型分值与绪论三道简答题"><img src="../mc15-pages/page01.jpg" data-page-key="page01.jpg" alt="第1页" loading="lazy" /></div>
+      </section>
+      <section class="pdf-page-card" id="p2" data-kw="开关管 PWM 单管 简单不可逆 双管 制动通路 四管 桥式可逆 V-M 比较 中、大功率 中、小功率 占空比 晶闸管 IGBT 全控型">
+        <div class="pdf-page-head"><span>第 2 / 8 页 · 从开关管数量辨认 PWM 电路与 V-M 比较</span><span class="sub">原课件 03–04 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 2 页 · 从开关管数量辨认 PWM 电路"><img src="../mc15-pages/page02.jpg" data-page-key="page02.jpg" alt="第2页" loading="lazy" /></div>
+      </section>
+      <section class="pdf-page-card" id="p3" data-kw="表达式 结构框图 稳态图 动态图 两个减号 反电动势反馈线 电磁时间常数 Tl 机电时间常数 Tm 拉普拉斯">
+        <div class="pdf-page-head"><span>第 3 / 8 页 · 由表达式画稳态与动态结构框图</span><span class="sub">原课件 05–06 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 3 页 · 由表达式画结构框图"><img src="../mc15-pages/page03.jpg" data-page-key="page03.jpg" alt="第3页" loading="lazy" /></div>
+      </section>
+      <section class="pdf-page-card" id="p4" data-kw="调速范围 静差率 四道题 例2-1 例2-2 习题2-3 1500 150 9.09% 例3-1 比例放大系数 46 103.31 45.92">
+        <div class="pdf-page-head"><span>第 4 / 8 页 · 调速范围与静差率的四道题（含习题 2-3 &amp; 例 3-1）</span><span class="sub">原课件 07 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 4 页 · 调速范围与静差率的四道题"><img src="../mc15-pages/page04.jpg" data-page-key="page04.jpg" alt="第4页" loading="lazy" /></div>
+      </section>
+      <section class="pdf-page-card" id="p5" data-kw="转速单闭环 五个环节 红框编号 1 2 3 4 5 给定与电压比较 比例放大器 测速反馈 变换器 直流电动机 稳态框图 抵抗扰动 服从给定">
+        <div class="pdf-page-head"><span>第 5 / 8 页 · 转速单闭环五个环节与红框 1～5 编号</span><span class="sub">原课件 08、09、13 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 5 页 · 转速单闭环的五个环节"><img src="../mc15-pages/page05.jpg" data-page-key="page05.jpg" alt="第5页" loading="lazy" /></div>
+      </section>
+      <section class="pdf-page-card" id="p6" data-kw="转速 电流 双闭环 ASR 外环 ACR 内环 UPE TA TG 限幅关系 Idm 负载扰动 电网电压波动 饱和">
+        <div class="pdf-page-head"><span>第 6 / 8 页 · 转速、电流双闭环读图与调节器限幅作用</span><span class="sub">原课件 10 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 6 页 · 转速、电流双闭环怎么读"><img src="../mc15-pages/page06.jpg" data-page-key="page06.jpg" alt="第6页" loading="lazy" /></div>
+      </section>
+      <section class="pdf-page-card" id="p7" data-kw="两组波形 理想过渡过程 转速梯形 电流台阶 正向恒流 反向恒流 双闭环实际起动 t1 t2 t3 t4 电流上升 恒流升速 转速调节 不饱和 饱和 退饱和">
+        <div class="pdf-page-head"><span>第 7 / 8 页 · 理想过渡过程与双闭环实际起动两组波形</span><span class="sub">原课件 11–12 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 7 页 · 两组波形，分别怎样画"><img src="../mc15-pages/page07.jpg" data-page-key="page07.jpg" alt="第7页" loading="lazy" /></div>
+      </section>
+      <section class="pdf-page-card" id="p8" data-kw="PI 调节器 单位换算 4-23 ACR ASR 正算 反算 40 kΩ 80 kΩ 0.10 μF 0.20 μF 1 kΩ 1 μF 1 ms 量纲检查">
+        <div class="pdf-page-head"><span>第 8 / 8 页 · PI 调节器正反算与工程单位换算</span><span class="sub">原课件 14–15 / 15 · 点击大图</span></div>
+        <div class="pdf-page-body" data-zoom-cap="第 8 页 · PI 调节器与单位换算"><img src="../mc15-pages/page08.jpg" data-page-key="page08.jpg" alt="第8页" loading="lazy" /></div>
+      </section>
+    </div>
+
+    <!-- MODE 2: STRUCTURED SEARCHABLE TEXT NOTES -->
+    <div id="view-text" class="hidden">
+      <article class="note-card" id="t-p1">
+        <h2>01 · 题型分值与绪论三道简答题（课件 01–02）</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>方案</th><th>选择题</th><th>填空题</th><th>综合题</th><th>计算题</th><th>合计</th></tr></thead>
+          <tbody>
+            <tr><td>第一种</td><td>15 题 15 分</td><td>20 空 20 分</td><td>4 题 34 分</td><td>2 题 31 分</td><td>100 分</td></tr>
+            <tr><td>第二种</td><td>15 题 15 分</td><td>20 空 20 分</td><td>5 题 39 分</td><td>2 题 26 分</td><td>100 分</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>核心提示：</strong>两种组合中，综合题与计算题都占 <strong>65 分</strong>，建议先练画图、列式与代数计算。</p>
+        <h3>绪论三道简答题</h3>
+        <ul>
+          <li><strong>1. 什么是电力拖动自动控制系统？</strong>以电动机为控制对象，用控制器、功率变换器和检测装置，使工作机械按给定要求运动的系统。</li>
+          <li><strong>2. 运动控制系统的任务是什么？</strong>控制电动机的电压、电流、频率等输入量，调节机械的转矩、速度和位移。根本问题是<strong>转矩控制</strong>。</li>
+          <li><strong>3. 直流电动机转速公式与三种调速方法：</strong></li>
+        </ul>
+        <div class="formula">n = (U − IR) / (Ke·Φ)，  Ce = Ke·Φ，  n = (U − IR) / Ce</div>
+        <ul>
+          <li><strong>调节电枢供电电压</strong>：改变分子中的 U，常用于基速以下，平滑调速。</li>
+          <li><strong>减弱励磁磁通</strong>：减小分母中的 Φ，配合调压，在基速以上升速。</li>
+          <li><strong>改变电枢回路电阻</strong>：改变压降 IR，串电阻时损耗大，转速受负载影响。</li>
+        </ul>
+      </article>
+
+      <article class="note-card" id="t-p2">
+        <h2>02 · 从开关管数量辨认 PWM 电路 &amp; V-M 比较（课件 03–04）</h2>
+        <p>先找电动机 M，再数受控开关 VT（二极管 VD 不算开关管，C 为滤波电容，Us 为直流电源）：</p>
+        <ul>
+          <li><strong>单管（简单不可逆型）</strong>：只有正向电动；VT 导通由电源供电，关断经 VD 续流；电流不能反向，无反向制动通路。</li>
+          <li><strong>双管（带制动通路不可逆型）</strong>：正向电动 VT1、VD2 交替导通；正向制动 VT2、VD1 交替导通；轻载电动电流过零，平均电流仍正；电流可反向、转速方向不变。</li>
+          <li><strong>四管（桥式可逆型）</strong>：M 接两桥臂中点，电压极性可换；四象限运行（转速与转矩同号为电动、异号为制动）；双极式平均电压 <strong>(2ρ − 1)Us</strong>。</li>
+        </ul>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>比较项目</th><th>V-M 系统</th><th>直流 PWM 调速系统</th></tr></thead>
+          <tbody>
+            <tr><td>适用场合</td><td>中、大功率直流调速</td><td><strong>中、小功率</strong>直流调速（课件原词）</td></tr>
+            <tr><td>调压方式</td><td>改变触发脉冲相位</td><td>改变占空比 ρ = ton / T</td></tr>
+            <tr><td>主要器件</td><td>晶闸管（半控型）</td><td>全控型器件，如 IGBT</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <article class="note-card" id="t-p3">
+        <h2>03 · 由表达式画稳态与动态结构框图（课件 05–06）</h2>
+        <h3>稳态图：先分开画，再合并</h3>
+        <div class="formula">Ud0 = Ks·Uc，   n = (Ud0 − Id·R) / Ce</div>
+        <p>在变换器输出处接电动机输入：先减去压降 IdR 得反电动势 E，再乘 1/Ce 得转速 n。</p>
+        <h3>动态图：两个减号，一条反电动势反馈线（教材 P34–35）</h3>
+        <div class="formula">Id(s) / [Ud0(s) − E(s)] = (1/R) / (Tl·s + 1)，   E(s) / [Id(s) − IdL(s)] = R / (Tm·s)</div>
+        <div class="tip"><strong>检查减号：</strong>第一个比较点算 Ud0 − E，第二个算 Id − IdL；反馈线从 <strong>E</strong> 引出，绝不能从 n 直接接回！Tl = L/R 为电磁时间常数，Tm 为机电时间常数；变换器动态近似分母写 1 + Ts·s。</div>
+      </article>
+
+      <article class="note-card" id="t-p4">
+        <h2>04 · 调速范围与静差率的四道题（课件 07）</h2>
+        <div class="formula">D = nN·s / [ΔnN(1 − s)]，   s = D·ΔnN / (nN + D·ΔnN)，   ΔnN = nN·s / [D(1 − s)]</div>
+        <ul>
+          <li><strong>例 2-1（nN = 1430, ΔnN = 115）</strong>：s ≤ 30% → Dmax ≈ <strong>5.33</strong>；s ≤ 20% → Dmax ≈ <strong>3.11</strong>；D = 10 → s ≈ <strong>44.6%</strong>。</li>
+          <li><strong>例 2-2（305 A, 0.18 Ω, Ce = 0.2, nN = 1000, D = 20, s ≤ 5%）</strong>：实际速降 Δnop = <strong>274.5 r/min</strong>（教材取 275）；允许速降 ≈ <strong>2.63 r/min</strong> → 开环不满足。</li>
+          <li><strong>习题 2-3（最高 1500、最低 150、额定速降 15）</strong>：按额定负载下，D = 1500/150 = <strong>10</strong>，最低速 s = 15/(150+15) ≈ <strong>9.09%</strong>；若 1500 与 150 是理想空载值，先各减 15 得 D = 1485/135 = <strong>11</strong>，s = <strong>10%</strong>。</li>
+          <li><strong>例 3-1（沿用例 2-2，Ks = 30, α = 0.015, Ce = 0.2）</strong>：由 Δncl = Δnop/(1+K) 得 K ≥ 274.5/(50/19) − 1 = <strong>103.31</strong>，反求 Kp ≥ 103.31 × 0.2 / (30 × 0.015) ≈ <strong>45.92</strong> → 比例放大系数取 <strong>46</strong>。</li>
+        </ul>
+      </article>
+
+      <article class="note-card" id="t-p5">
+        <h2>05 · 转速单闭环五个环节与红框 1～5 编号（课件 08/09/13）</h2>
+        <p><strong>读图方向：</strong>主通道按 <strong>1 → 2 → 4 → 5</strong> 读；反馈从 5 经 3 回到 1 的负端；1 和 2 之间是偏差电压，4 和 5 之间是变换器输出。</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>红框编号</th><th>名称与器件</th><th>稳态输入输出关系</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>给定与电压比较</td><td>ΔUn = Un* − Un</td></tr>
+            <tr><td><strong>2</strong></td><td>比例放大器 A</td><td>Uc = Kp·ΔUn</td></tr>
+            <tr><td><strong>3</strong></td><td>测速反馈 TG 与分压器</td><td>Un = α·n（下方返回支路）</td></tr>
+            <tr><td><strong>4</strong></td><td>电力电子变换器 UPE</td><td>Ud0 = Ks·Uc</td></tr>
+            <tr><td><strong>5</strong></td><td>直流电动机 M</td><td>n = (Ud0 − Id·R) / Ce</td></tr>
+          </tbody>
+        </table></div>
+        <div class="formula">K = Kp·Ks·α / Ce，   n = (Kp·Ks·Un* − Id·R) / [Ce·(1 + K)]</div>
+        <p>负载增加后，转速先降→反馈电压减小→偏差增大→变换器升压补偿；单用比例控制仍有静差。</p>
+      </article>
+
+      <article class="note-card" id="t-p6">
+        <h2>06 · 转速、电流双闭环读图与调节器限幅（课件 10）</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>环节</th><th>信号关系</th><th>主要作用</th></tr></thead>
+          <tbody>
+            <tr><td>转速调节器 ASR（外环）</td><td>Un* − Un → ASR → Ui*</td><td>跟随转速给定，抑制负载扰动；PI 稳态无静差；输出限幅定最大电流</td></tr>
+            <tr><td>电流调节器 ACR（内环）</td><td>Ui* − Ui → ACR → Uc</td><td>快速跟随电流给定，抑制电网电压扰动；过载/堵转限流保护</td></tr>
+            <tr><td>变换器 UPE</td><td>Uc → 电枢电压 Ud</td><td>给直流电动机 M 供电</td></tr>
+            <tr><td>电流检测 TA</td><td>电流互感器及整流，Ui = β·Id</td><td>电流信号送回内环负端</td></tr>
+            <tr><td>测速发电机 TG</td><td>转速 n → Un = α·n</td><td>测速信号送回外环负端</td></tr>
+          </tbody>
+        </table></div>
+        <div class="tip"><strong>限幅与抗扰：</strong>最大电流给定 Idm = Uim* / β；突然加负载靠转速环纠正，电网电压波动电流环先响应；ASR 饱和时电流给定固定在限幅值，电流内环仍闭合工作。</div>
+      </article>
+
+      <article class="note-card" id="t-p7">
+        <h2>07 · 两组波形：理想过渡过程与实际起动（课件 11–12）</h2>
+        <ul>
+          <li><strong>理想过渡过程（先画转速梯形，再画电流台阶）</strong>：加速正向恒流 Id = +Idm（转速直线上升）→ 稳速 Id = IdL（转速不变）→ 制动反向恒流 Id = −Idm（转速下降，停车后撤流）。</li>
+          <li><strong>双闭环实际起动（上下两图对齐 t1、t2、t3、t4）</strong>：
+            <br>• Ⅰ 电流上升（0 至 t1）：电流超负载电流开始升速，ASR 从不饱和进入饱和；
+            <br>• Ⅱ 恒流升速（t1 至 t2）：电流保持限流值附近、转速近似直线上升，ASR 饱和；
+            <br>• Ⅲ 转速调节（t2 以后）：转速超调后 ASR 退饱和；在 <strong>t3</strong> 附近电流降到负载电流 IdL、转速达峰值；<strong>t4</strong> 附近趋于稳定。
+          </li>
+        </ul>
+        <div class="tip"><strong>背诵区分：</strong>起动三阶段＝电流上升、恒流升速、转速调节；ASR 三状态＝不饱和、饱和、退饱和。</div>
+      </article>
+
+      <article class="note-card" id="t-p8">
+        <h2>08 · PI 调节器正反算与工程单位换算（课件 14–15）</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>调节器</th><th>比例系数</th><th>积分时间常数</th><th>滤波时间常数</th></tr></thead>
+          <tbody>
+            <tr><td>电流 ACR</td><td>Ki = Ri / R0</td><td>τi = Ri·Ci</td><td>Toi = R0·Coi / 4</td></tr>
+            <tr><td>转速 ASR</td><td>Kn = Rn / R0</td><td>τn = Rn·Cn</td><td>Ton = R0·Con / 4</td></tr>
+          </tbody>
+        </table></div>
+        <div class="formula">反算公式：Rx = Kx·R0，   Cx = τx / Rx，   Cox = 4·Tox / R0</div>
+        <h3>自拟练习（R0 = 40 kΩ, Ki = 2, τi = 8 ms, Toi = 2 ms）</h3>
+        <ul>
+          <li>先算电阻：<strong>Ri = 2 × 40 = 80 kΩ</strong></li>
+          <li>再算积分电容：<strong>Ci = 8 / 80 = 0.10 μF</strong>（除以反馈电阻 Ri）</li>
+          <li>最后算滤波电容：<strong>Coi = 4 × 2 / 40 = 0.20 μF</strong>（用 R0，别漏乘 4）</li>
+        </ul>
+        <div class="tip"><strong>老师强调单位错误不得分：</strong>量纲检查口诀 <strong>1 kΩ × 1 μF = 1 ms</strong>；Ki、Kn 是电阻之比，不带单位。</div>
+      </article>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <span id="lbCap">原版页面</span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭大图">✕</button>
+    </div>
+    <div class="lb-stage" id="lbStage"><img id="lbImg" src="" alt="" /></div>
+  </div>
+
+  <script>
+    (function () {
+      // Reuse parent's embedded base64 map when running inside standalone single-file HTML
+      try {
+        if (window.parent && window.parent.__MC15_PAGE_MAP__) {
+          const map = window.parent.__MC15_PAGE_MAP__;
+          document.querySelectorAll('img[data-page-key]').forEach((img) => {
+            const uri = map[img.dataset.pageKey];
+            if (uri) img.src = uri;
+          });
+        }
+      } catch (_) {}
+
+      const viewPdf = document.getElementById('view-pdf');
+      const viewText = document.getElementById('view-text');
+      const btnPdf = document.getElementById('btn-mode-pdf');
+      const btnText = document.getElementById('btn-mode-text');
+      const jumpLinks = Array.from(document.querySelectorAll('.j-pill'));
+      let mode = 'pdf';
+
+      function setMode(m) {
+        mode = m;
+        const isPdf = m === 'pdf';
+        viewPdf.classList.toggle('hidden', !isPdf);
+        viewText.classList.toggle('hidden', isPdf);
+        btnPdf.classList.toggle('active', isPdf);
+        btnPdf.setAttribute('aria-selected', isPdf ? 'true' : 'false');
+        btnText.classList.toggle('active', !isPdf);
+        btnText.setAttribute('aria-selected', !isPdf ? 'true' : 'false');
+        jumpLinks.forEach((a, i) => {
+          a.href = isPdf ? `#p${i + 1}` : `#t-p${i + 1}`;
+        });
+      }
+      btnPdf.addEventListener('click', () => setMode('pdf'));
+      btnText.addEventListener('click', () => setMode('text'));
+
+      // Font & theme
+      const fonts = ['sm', 'md', 'lg'];
+      const flabels = { sm: 'A-', md: 'A', lg: 'A+' };
+      let fi = 1;
+      const fontBtn = document.getElementById('btn-font');
+      fontBtn.addEventListener('click', () => {
+        fi = (fi + 1) % fonts.length;
+        document.documentElement.setAttribute('data-font', fonts[fi]);
+        fontBtn.textContent = flabels[fonts[fi]];
+      });
+      const themeBtn = document.getElementById('btn-theme');
+      try {
+        if (window.parent && window.parent.document.documentElement.getAttribute('data-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = '☀️';
+        }
+      } catch (_) {}
+      themeBtn.addEventListener('click', () => {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+        themeBtn.textContent = dark ? '🌙' : '☀️';
+      });
+
+      // Search filters PDF page cards OR highlights text cards
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const pdfCards = Array.from(document.querySelectorAll('.pdf-page-card'));
+      const noteCards = Array.from(document.querySelectorAll('.note-card'));
+
+      function runSearch() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        searchClear.classList.toggle('show', q.length > 0);
+        pdfCards.forEach((c) => {
+          const hay = (c.textContent + ' ' + (c.dataset.kw || '')).toLowerCase();
+          c.classList.toggle('hidden', q && !hay.includes(q));
+        });
+        noteCards.forEach((c) => {
+          c.classList.toggle('hidden', q && !c.textContent.toLowerCase().includes(q));
+        });
+      }
+      searchInput.addEventListener('input', runSearch);
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        runSearch();
+        searchInput.focus();
+      });
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCap = document.getElementById('lbCap');
+      viewPdf.addEventListener('click', (e) => {
+        const body = e.target.closest('.pdf-page-body');
+        if (!body) return;
+        const img = body.querySelector('img');
+        if (!img) return;
+        lbImg.src = img.src;
+        lbCap.textContent = body.dataset.zoomCap || '原版页面';
+        lb.classList.add('open');
+      });
+      function closeLb() { lb.classList.remove('open'); lbImg.src = ''; }
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      document.getElementById('lbStage').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+      });
+
+      // Scroll progress
+      const prog = document.getElementById('progressBar');
+      window.addEventListener('scroll', () => {
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        prog.style.width = Math.min(100, (window.scrollY / maxS) * 100).toFixed(1) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

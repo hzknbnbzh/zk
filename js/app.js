@@ -17,8 +17,8 @@
     manageSearch: '',
     manageType: 'all',
     manageLimit: 50,
-    activeReader: 'motion',
-    readerLoaded: { motion: false, plc: false },
+    activeReader: 'online15',
+    readerLoaded: { online15: false, motion: false, plc: false },
     atlasFullscreen: false,
     session: null,
     autoNextTimer: null
@@ -252,6 +252,11 @@
   }
 
   const READER_CONFIG = {
+    online15: {
+      iframeId: '#reader-iframe-online15',
+      btnId: '#btn-reader-online15',
+      url: './assets/knowledge/motion-online15-doc.html'
+    },
     motion: {
       iframeId: '#reader-iframe-motion',
       btnId: '#btn-reader-motion',
@@ -2679,6 +2684,15 @@
     $('#btn-quick-favorites').addEventListener('click', () => switchTab('favorites'));
     $('#btn-home-add-q').addEventListener('click', () => openQuestionEditorModal(store.state.activeBankId, null));
     $('#btn-home-import').addEventListener('click', openImportModal);
+    const openOnline15ReaderBtn = $('#btn-home-open-reader-online15');
+    if (openOnline15ReaderBtn) {
+      openOnline15ReaderBtn.addEventListener('click', () => {
+        ui.activeReader = 'online15';
+        switchTab('atlas');
+        ensureAtlasLoaded('online15');
+        setAtlasFullscreen(true);
+      });
+    }
     const openMotionReaderBtn = $('#btn-home-open-reader-motion');
     if (openMotionReaderBtn) {
       openMotionReaderBtn.addEventListener('click', () => {
@@ -2696,6 +2710,10 @@
         ensureAtlasLoaded('plc');
         setAtlasFullscreen(true);
       });
+    }
+    const readerOnline15TabBtn = $('#btn-reader-online15');
+    if (readerOnline15TabBtn) {
+      readerOnline15TabBtn.addEventListener('click', () => ensureAtlasLoaded('online15'));
     }
     const readerMotionTabBtn = $('#btn-reader-motion');
     if (readerMotionTabBtn) {

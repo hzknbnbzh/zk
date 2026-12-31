@@ -52,7 +52,20 @@ def build():
                     b64 = base64.b64encode(imgf.read()).decode("ascii")
                 mc_img_map[fname] = f"data:image/jpeg;base64,{b64}"
 
+    # Build a shared base64 map for the 8 high-res PDF pages of Xuexitong 15-slide courseware
+    mc15_page_map = {}
+    mc15_pages_dir = os.path.join(APP_DIR, "assets", "mc15-pages")
+    if os.path.isdir(mc15_pages_dir):
+        for fname in sorted(os.listdir(mc15_pages_dir)):
+            if fname.endswith(".jpg"):
+                with open(os.path.join(mc15_pages_dir, fname), "rb") as imgf:
+                    b64 = base64.b64encode(imgf.read()).decode("ascii")
+                mc15_page_map[fname] = f"data:image/jpeg;base64,{b64}"
+
     inline_readers = {}
+    mc15_doc_rel = "assets/knowledge/motion-online15-doc.html"
+    if os.path.isfile(os.path.join(APP_DIR, mc15_doc_rel)):
+        inline_readers["online15"] = read_text(mc15_doc_rel)
     mc_doc_rel = "assets/knowledge/motion-control-doc.html"
     if os.path.isfile(os.path.join(APP_DIR, mc_doc_rel)):
         inline_readers["motion"] = read_text(mc_doc_rel)
@@ -63,6 +76,7 @@ def build():
     shared_prelude = (
         "<script>\n"
         f"window.__MOTION_IMG_MAP__ = {escape_script_tag(json.dumps(mc_img_map, ensure_ascii=False))};\n"
+        f"window.__MC15_PAGE_MAP__ = {escape_script_tag(json.dumps(mc15_page_map, ensure_ascii=False))};\n"
         f"window.__INLINE_READERS__ = {escape_script_tag(json.dumps(inline_readers, ensure_ascii=False))};\n"
         "</script>\n"
     )
@@ -91,6 +105,7 @@ def build():
         "./vendor/xlsx.full.min.js",
         "./vendor/qrcode.js",
         "./js/sampleBanks.js",
+        "./js/motionOnline15Bank.js",
         "./js/motionControlBank.js",
         "./js/ceweilaiCBank.js",
         "./js/powerElectronicsBank.js",
@@ -112,6 +127,17 @@ def build():
                             b64 = base64.b64encode(imgf.read()).decode("ascii")
                         content = content.replace(
                             f"assets/pe-diagrams/{fname}",
+                            f"data:image/png;base64,{b64}",
+                        )
+        elif rel == "js/motionOnline15Bank.js":
+            mc15_diag_dir = os.path.join(APP_DIR, "assets", "mc15-diagrams")
+            if os.path.isdir(mc15_diag_dir):
+                for fname in sorted(os.listdir(mc15_diag_dir)):
+                    if fname.endswith(".png"):
+                        with open(os.path.join(mc15_diag_dir, fname), "rb") as imgf:
+                            b64 = base64.b64encode(imgf.read()).decode("ascii")
+                        content = content.replace(
+                            f"assets/mc15-diagrams/{fname}",
                             f"data:image/png;base64,{b64}",
                         )
         tag = f'<script src="{src}"></script>'
